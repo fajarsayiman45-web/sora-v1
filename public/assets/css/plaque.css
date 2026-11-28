@@ -1,0 +1,78 @@
+/* NESTA-FASE34 - papan nama calon (plakat cokelat berbingkai emas) + deskripsi pemilihan.
+   Dipakai di Surat Suara dan Dashboard Pemilihan Kepala Sekolah. Tanpa style="" di HTML (CSP). */
+:root { --pq-g: #d9b25f; --pq-b1: #5e3722; --pq-b2: #35190f; }
+
+/* ---------- Bentuk papan (dipakai bersama) ---------- */
+.vote-body .cand-m, .board-body .bd-mem {
+  background: linear-gradient(180deg, var(--pq-b1), var(--pq-b2));
+  border: 2px solid var(--pq-g); border-radius: 8px; text-align: center; margin: 0;
+  padding: .3em .45em .35em;
+  box-shadow: inset 0 0 0 2px var(--pq-b2), inset 0 0 0 3px rgba(217, 178, 95, .75), 0 4px 10px rgba(0, 0, 0, .55);
+}
+.vote-body .cand-m + .cand-m, .board-body .bd-mem + .bd-mem { margin-top: 0; }
+
+/* ---------- Surat suara ---------- */
+.vote-body .cand { border: 2px solid var(--pq-g); }
+.vote-body .cand::after {
+  content: ''; position: absolute; inset: 5px; z-index: 2; pointer-events: none;
+  border: 1.5px solid rgba(217, 178, 95, .85); border-radius: 12px;
+}
+.vote-body .cand-info {
+  align-items: stretch; gap: 5px; padding-left: 8px; padding-right: 8px; padding-bottom: 8px;
+  background: linear-gradient(to top, rgba(4, 8, 20, .92) 0%, rgba(4, 8, 20, .55) 60%, rgba(4, 8, 20, 0) 100%);
+}
+.vote-body .cand-sel { align-self: center; }
+.vote-body .cand-mname {
+  text-transform: uppercase; letter-spacing: .05em; font-weight: 800; color: #fff; line-height: 1.15;
+  font-family: Georgia, 'Times New Roman', serif; text-shadow: 0 1px 2px rgba(0, 0, 0, .7);
+}
+.vote-body .cand-role { color: var(--pq-g); }
+.vote-body .cand-mclass { color: #ecdcb8; }
+/* Pasangan: dua papan berdampingan, masing-masing di bawah fotonya */
+.vote-body .cand-photos.pair ~ .cand-info { display: grid; grid-template-columns: 1fr 1fr; column-gap: 6px; row-gap: 5px; }
+.vote-body .cand-photos.pair ~ .cand-info .cand-sel,
+.vote-body .cand-photos.pair ~ .cand-info .cand-vis { grid-column: 1 / -1; justify-self: center; }
+.vote-body .cand-photos.pair ~ .cand-info .cand-vis { justify-self: stretch; }
+
+@supports (width: 1cqw) {
+  .vote-body .cand-mname { font-size: clamp(.58rem, min(5.4cqw, 4.4cqh), 1.35rem); }
+  .vote-body .bl-fill .cand-mname { font-size: clamp(.9rem, min(6.4cqw, 5.2cqh), 2.4rem); }
+  .vote-body .cand-photos.pair ~ .cand-info .cand-mname { font-size: clamp(.5rem, min(3.9cqw, 3.6cqh), 1rem); }
+  .vote-body .bl-fill .cand-photos.pair ~ .cand-info .cand-mname { font-size: clamp(.7rem, min(4.6cqw, 4.2cqh), 1.6rem); }
+}
+
+/* Deskripsi pemilihan di bawah judul (kecil) */
+.vote-body .bl-desc {
+  margin: 2px 0 0; font-size: .72rem; line-height: 1.3; color: #d5deef; max-width: 70ch;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+}
+@media (max-width: 575.98px) { .vote-body .bl-desc { -webkit-line-clamp: 1; line-clamp: 1; } }
+
+/* ---------- Dashboard Pemilihan (Kepala Sekolah) ---------- */
+.board-body .bd-card { border: 2px solid var(--pq-g); }
+.board-body .bd-card::after {
+  content: ''; position: absolute; inset: 5px; z-index: 1; pointer-events: none;
+  border: 1.5px solid rgba(217, 178, 95, .85); border-radius: 12px;
+}
+.board-body .bd-info {
+  display: flex; flex-direction: column; gap: 4px; padding: 30px 8px 8px;
+  background: linear-gradient(to top, rgba(4, 8, 20, .92) 0%, rgba(4, 8, 20, .55) 60%, rgba(4, 8, 20, 0) 100%);
+}
+.board-body .bd-name {
+  text-transform: uppercase; letter-spacing: .05em; font-weight: 800; color: #fff; line-height: 1.15;
+  font-family: Georgia, 'Times New Roman', serif; text-shadow: 0 1px 2px rgba(0, 0, 0, .7);
+}
+.board-body .bd-role { color: var(--pq-g); }
+.board-body .bd-cls { color: #ecdcb8; }
+.board-body .bd-photos.pair ~ .bd-info { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+
+@supports (width: 1cqw) {
+  .board-body .bd-name { font-size: clamp(.56rem, min(5.4cqw, 4.6cqh), 1.3rem); }
+  .board-body .bd-photos.pair ~ .bd-info .bd-name { font-size: clamp(.5rem, min(3.9cqw, 3.4cqh), 1rem); }
+  .board-body .bd-info { padding-top: clamp(22px, 12cqh, 60px); }
+}
+
+.board-body .bd-desc2 {
+  margin: 0 0 3px; font-size: .74rem; line-height: 1.3; color: #d5deef;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}

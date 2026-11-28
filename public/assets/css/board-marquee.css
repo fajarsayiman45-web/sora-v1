@@ -1,0 +1,101 @@
+/* NESTA-FASE38 - ticker mulus (layer GPU), kartu calon muat penuh, nomor jelas. */
+.bd-marquee { flex: 1 1 0; min-height: 120px; min-width: 0; overflow: hidden; padding: 8px 0; }
+.bd-marquee-track {
+  display: flex; width: max-content; height: 100%;
+  animation: bd-marquee-scroll 90s linear infinite; animation-play-state: paused;
+  will-change: transform; backface-visibility: hidden; transform: translate3d(0, 0, 0);
+}
+.bd-marquee-track.run { animation-play-state: running; }
+.bd-marquee:hover .bd-marquee-track, .bd-marquee:focus-within .bd-marquee-track { animation-play-state: paused; }
+.bd-marquee-group { display: flex; flex: 0 0 auto; gap: 14px; padding-right: 14px; height: 100%; }
+@keyframes bd-marquee-scroll { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+
+.bd-marquee-slide {
+  position: relative; flex: 0 0 auto; height: 100%; min-width: 0; overflow: hidden; contain: layout paint style;
+  border: 1px solid rgba(217, 178, 95, .7); border-radius: 22px; color: #fff;
+  background: linear-gradient(135deg, #3a1b10, #5f3220 55%, #1b2a45);
+  box-shadow: inset 0 0 0 2px rgba(217, 178, 95, .15);
+}
+
+/* ---------- Kartu calon (ukuran huruf diatur board.js lewat --mq-fs) ---------- */
+.mq-cand { display: flex; width: 640px; }
+.mq-photos { position: relative; flex: 0 0 auto; height: 100%; aspect-ratio: 4 / 5; display: flex; background: #1b0e08; }
+.mq-pair .mq-photos { aspect-ratio: 5 / 4; }
+.mq-photos img { flex: 1 1 0; min-width: 0; height: 100%; object-fit: cover; object-position: center 18%; }
+.mq-photos img + img, .mq-photos .mq-init + img { border-left: 2px solid #d9b25f; }
+.mq-init { flex: 1 1 0; display: grid; place-items: center; font: 800 4rem Georgia, serif; background: linear-gradient(135deg, #7f1d1d, #b91c1c); }
+
+.mq-copy { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; overflow: hidden; padding: 18px 22px; font-size: var(--mq-fs, 18px); }
+.mq-in { margin: auto 0; display: flex; flex-direction: column; gap: .6em; min-width: 0; }
+.mq-kicker { font-size: .7em; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #f2cc76; }
+
+/* Lencana nomor: besar dan jelas */
+.mq-no {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: .7em; padding: .3em .35em .3em 1.1em;
+  border-radius: 99px; font-size: .95em; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+  color: #2a1604; background: linear-gradient(135deg, #fff1bf, #e2b650 60%, #c99a3c); box-shadow: 0 4px 14px rgba(0, 0, 0, .4);
+}
+.mq-no b {
+  display: grid; place-items: center; min-width: 1.5em; height: 1.5em; padding: 0 .1em; box-sizing: border-box;
+  border-radius: 50%; border: .07em solid #fff; letter-spacing: 0;
+  font: 900 2.3em/1 Georgia, 'Times New Roman', serif; color: #fff6d6; background: #3a1608;
+}
+
+/* Nama: kata tidak dipecah; bila tidak muat, huruf dikecilkan oleh JS */
+.mq-names { display: flex; flex-direction: column; gap: .5em; }
+.mq-mem { display: flex; flex-direction: column; min-width: 0; }
+.mq-mem small { font-size: .65em; letter-spacing: .2em; text-transform: uppercase; color: #f2cc76; }
+.mq-mem strong {
+  font: 800 1.75em/1.1 Georgia, 'Times New Roman', serif; text-transform: uppercase;
+  text-wrap: balance; overflow-wrap: normal; word-break: normal; hyphens: manual;
+}
+.mq-pair .mq-mem strong { font-size: 1.45em; }
+.mq-mem em { font-style: normal; font-size: .75em; opacity: .85; }
+
+/* Visi dan misi: semua muat di dalam border */
+.mq-vm {
+  display: grid; gap: .6em 1.2em; padding-top: .7em; border-top: 1px solid rgba(217, 178, 95, .45);
+  font-size: .85em; line-height: 1.4;
+}
+.mq-vm.two { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+.mq-vm section { min-width: 0; }
+.mq-vm h5 { margin: 0 0 .25em; font-size: .75em; letter-spacing: .2em; text-transform: uppercase; color: #f2cc76; }
+
+/* ---------- Judul pemilihan dan kategori ---------- */
+.mq-election, .mq-category {
+  container-type: size; display: flex; flex-direction: column; justify-content: center; gap: clamp(6px, 2cqh, 16px);
+  padding: clamp(14px, 4cqh, 36px) clamp(16px, 3cqw, 36px); color: #352217;
+  background: linear-gradient(120deg, #efe6d2, #fffaf0 55%, #e6d5b4);
+}
+.mq-election { width: clamp(420px, 38vw, 640px); }
+.mq-category { width: clamp(260px, 22vw, 380px); align-items: center; text-align: center; }
+.mq-election .mq-kicker, .mq-category .mq-kicker { color: #7f1d1d; font-size: clamp(.6rem, 1.9cqh, .82rem); }
+.mq-election h3, .mq-category h3 {
+  margin: 0; font: 800 clamp(1.2rem, min(7cqw, 7cqh), 2.6rem)/1.1 Georgia, 'Times New Roman', serif;
+  text-transform: uppercase; text-wrap: balance; overflow-wrap: break-word;
+}
+.mq-election p, .mq-category p {
+  margin: 0; font-size: clamp(.75rem, 2.4cqh, 1.1rem); line-height: 1.4; color: #5a3a24;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden;
+}
+.mq-election h3 + p { padding-top: clamp(6px, 1.6cqh, 14px); border-top: 1px solid #b2823a; }
+.mq-end { color: #fff; background: linear-gradient(135deg, #3a1b10, #5f3220); }
+.mq-end .mq-kicker { color: #f2cc76; }
+.mq-end p { color: #f3d58f; }
+
+/* ---------- Spanduk gambar: lebar mengikuti rasio gambar sejak awal ---------- */
+.bd-marquee-slide.bd-marquee-img { display: block; width: auto; padding: 0; background: none; border: 0; box-shadow: none; border-radius: 14px; }
+.bd-marquee-img img {
+  display: block; height: 100%; width: auto; max-width: none; border-radius: 14px;
+  outline: 2px solid rgba(217, 178, 95, .62); outline-offset: -2px;
+}
+
+/* ---------- Judul di header dashboard: 2 baris, tidak dipotong "..." ---------- */
+.board-body .bd-title {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; overflow: hidden;
+  text-overflow: clip; line-height: 1.12; font-size: clamp(.95rem, 1.6vw, 1.6rem);
+}
+.board-body .bd-desc2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; }
+
+@media (max-width: 700px) { .mq-election { width: min(86vw, 420px); } }
+@media (prefers-reduced-motion: reduce) { .bd-marquee-track { animation: none; } }

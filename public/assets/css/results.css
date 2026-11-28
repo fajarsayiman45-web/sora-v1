@@ -1,0 +1,34 @@
+/* NESTA-FASE07 - halaman hasil */
+.res-head { padding: 22px 24px; margin-bottom: 20px; }
+.res-kicker { letter-spacing: .35em; font-size: .8rem; color: #7dd3fc; margin-bottom: 6px; }
+.res-cat { padding: 20px 22px; margin-bottom: 22px; }
+.res-col-bar { min-width: 180px; }
+.res-win td { background: rgba(52, 211, 153, .08); }
+.ballot-no-sm { width: 34px; height: 34px; flex-basis: 34px; font-size: 1rem; border-radius: 10px; }
+
+.winner-banner {
+  text-align: center; padding: 16px; margin-bottom: 16px; border-radius: 16px;
+  background: rgba(52, 211, 153, .12); border: 1px solid rgba(52, 211, 153, .5);
+  animation: wbpop .8s ease-out both;
+}
+.winner-banner.tie { background: rgba(250, 204, 21, .12); border-color: rgba(250, 204, 21, .5); }
+.winner-banner.none { background: rgba(255, 255, 255, .05); border-color: rgba(255, 255, 255, .15); color: #9aa7c7; }
+.wb-label { letter-spacing: .35em; font-size: .8rem; color: #6ee7b7; }
+.winner-banner.tie .wb-label { color: #fde68a; }
+.wb-name { font-size: clamp(1.2rem, 3vw, 1.9rem); font-weight: 800; }
+@keyframes wbpop { 0% { transform: scale(.85); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+.chart-box { position: relative; height: 260px; margin-bottom: 16px; }
+
+progress.res-bar {
+  width: 100%; max-width: 220px; height: 12px; border: 0; border-radius: 99px; overflow: hidden;
+  background: rgba(255, 255, 255, .1); appearance: none; -webkit-appearance: none; vertical-align: middle;
+}
+progress.res-bar::-webkit-progress-bar { background: rgba(255, 255, 255, .1); }
+progress.res-bar::-webkit-progress-value { background: linear-gradient(90deg, #38bdf8, #34d399); border-radius: 99px; }
+progress.res-bar::-moz-progress-bar { background: #34d399; border-radius: 99px; }
+
+.confetti-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 50; }
+.confetti { position: absolute; top: -16px; width: 10px; height: 16px; opacity: .9; animation: fall linear forwards; }
+@keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+@media (prefers-reduced-motion: reduce) { .confetti, .winner-banner { animation: none !important; } }

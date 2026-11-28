@@ -1,0 +1,121 @@
+/* NESTA-FASE35 - Pramuka ballot inspired by the supplied Putra/Putri reference boards. */
+:root { --pr-cream:#f7edcf; --pr-cream2:#fff9e9; --pr-brown:#3b180d; --pr-brown2:#572716; --pr-gold:#d7ad55; --pr-red:#d20b12; }
+html:has(#ballot), body:has(#ballot) { width:100%; max-width:100%; overflow:hidden !important; }
+body:has(#ballot) .vote-wrap { overflow:hidden !important; }
+body:has(#ballot) .vote-top, body:has(#ballot) .app-foot { display:none !important; }
+body:has(#ballot) .vote-wrap { padding:clamp(5px,1vh,12px) clamp(5px,1vw,14px) !important; }
+.bl { min-width:0; overflow:hidden; gap:clamp(5px,.8vh,10px); }
+.bl-head { border:3px solid var(--pr-gold); border-radius:clamp(14px,2vw,28px); background:linear-gradient(135deg,#fff8e5,#e9d7aa 45%,#fff8e8); color:var(--pr-brown); box-shadow:inset 0 0 0 3px rgba(255,255,255,.75),0 5px 18px rgba(45,20,8,.18); padding:clamp(7px,1.1vh,14px) clamp(10px,2vw,26px); }
+.bl-head::after { background:linear-gradient(90deg,transparent,var(--pr-gold),transparent); }
+.bl-kicker { color:#8a5a20; letter-spacing:.22em; font-weight:800; }
+.bl-title { color:var(--pr-brown); white-space:normal; font-size:clamp(1rem,2.2vw,2rem); text-align:center; }
+.bl-desc { color:#69432a; margin:3px 0 0; font-size:clamp(.62rem,.9vw,.9rem); text-align:center; }
+.bl-head-main { flex:1 1 auto; text-align:center; }
+.bl-voter { background:#4b2114; border:2px solid var(--pr-gold); color:#fff5dc; border-radius:999px; padding:6px 12px; }
+.bl-voter-l { color:#f1d28c; }
+.bl-voter-n,.bl-voter-c { color:#fff8e9; }
+.bl-cats { display:block; min-height:0; overflow:hidden; }
+.bl-cat { width:100%; height:100%; min-height:0; padding:clamp(5px,.8vh,10px); border:3px solid var(--pr-gold); border-radius:clamp(12px,1.8vw,24px); background:linear-gradient(135deg,#fff9e9,#f2e4c2); box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),0 6px 18px rgba(50,25,8,.16); }
+.bl-cat[hidden] { display:none !important; }
+.bl-cat-head { border-bottom:2px solid rgba(153,104,40,.35); justify-content:center; text-align:center; padding:2px 5px 6px; }
+.bl-cat-title { color:var(--pr-brown); font-family:Georgia,'Times New Roman',serif; font-size:clamp(.9rem,1.6vw,1.4rem); text-transform:uppercase; }
+.bl-cat-sub { color:#79502a; }
+.bl-state { color:#fff7df; background:#6a351d; border:1px solid var(--pr-gold); margin-left:0; }
+.bl-cat.done .bl-state { color:#fff; background:#276344; border-color:#8cc8a2; }
+.bl-cands { flex:1 1 0; overflow:hidden !important; }
+.bl-grid { position:absolute; inset:0; display:grid; gap:clamp(6px,.8vw,12px); align-content:stretch; justify-content:stretch; }
+.cand { border:3px solid var(--pr-gold); border-radius:clamp(8px,1.1vw,16px); background:var(--pr-cream); box-shadow:inset 0 0 0 2px #fff8e6,0 4px 12px rgba(58,27,10,.2); }
+.cand:hover { transform:translateY(-2px); border-color:#9c6b29; }
+.cand:has(.bl-radio:checked) { border-color:#8a5a20; box-shadow:0 0 0 3px rgba(215,173,85,.4),0 0 0 6px rgba(90,45,20,.16); }
+.cand-photos { background:linear-gradient(to bottom,var(--pr-red) 0 53%,#fff 53% 100%); }
+.cand-photos.pair { background:linear-gradient(to bottom,var(--pr-red) 0 53%,#fff 53% 100%); }
+.cand-ph { background:transparent; }
+.cand-ph + .cand-ph { border-left:2px solid rgba(215,173,85,.9); }
+.cand-ph img { object-fit:contain; object-position:center bottom; padding:0 2px; }
+.cand-ph-empty { background:linear-gradient(to bottom,var(--pr-red) 0 53%,#fff 53% 100%); color:var(--pr-brown); }
+.cand-no { top:clamp(5px,.7vw,10px); left:auto; right:clamp(5px,.7vw,10px); width:clamp(27px,4.5vw,58px); height:clamp(27px,4.5vw,58px); border-radius:50%; border:3px solid var(--pr-gold); outline:2px solid rgba(255,255,255,.9); outline-offset:-5px; color:#fff; background:linear-gradient(145deg,#6c351b,#35160d); box-shadow:0 2px 7px rgba(0,0,0,.35); font-family:Georgia,'Times New Roman',serif; font-size:clamp(.9rem,2.4vw,2rem); z-index:2; }
+.cand-info { left:2%; right:2%; bottom:2%; min-height:24%; padding:clamp(5px,1vh,12px) 5px 4px; display:flex; flex-direction:column; justify-content:center; gap:2px; color:var(--pr-brown); text-shadow:none; border:2px solid var(--pr-gold); border-radius:5px; background:linear-gradient(135deg,var(--pr-cream2),#ead6a9); box-shadow:inset 0 0 0 1px #fff; }
+.cand-m + .cand-m { margin-top:1px; }
+.cand-role { color:#86551e; }
+.cand-mname { color:var(--pr-brown); font-family:Georgia,'Times New Roman',serif; font-size:clamp(.62rem,1.2vw,1.3rem); line-height:1.08; text-transform:uppercase; text-shadow:none; }
+.cand-mclass { color:#6b4a2b; }
+.cand-sel { color:#fff; background:#276344; text-shadow:none; }
+.cand-vis { display:none; }
+.cand-vm-btn { top:8px; left:8px; right:auto; color:#fff4d5; background:#4a2114; border:1px solid var(--pr-gold); }
+.bl-nav { flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:5px 10px; border:2px solid var(--pr-gold); border-radius:999px; background:linear-gradient(90deg,#fff7e4,#ead6aa); color:var(--pr-brown); }
+.bl-nav-btn { border:2px solid var(--pr-gold); border-radius:999px; background:#4a2114; color:#fff6df; font-weight:800; padding:clamp(4px,.7vh,8px) clamp(12px,2vw,24px); }
+.bl-nav-btn:disabled { opacity:.35; }
+.bl-nav-btn[hidden] { display:none !important; }
+.bl-page-text { color:var(--pr-brown); font-family:Georgia,serif; }
+.bl-bar { flex:0 0 auto; border:2px solid var(--pr-gold); border-radius:999px; background:linear-gradient(90deg,#fff7e4,#ead6aa); padding:5px 10px; gap:10px; }
+.bl-prog-line { color:var(--pr-brown); font-weight:800; }
+progress.bl-progress { height:8px; }
+.bl-send { flex:0 0 auto; min-width:clamp(110px,16vw,190px); border:2px solid var(--pr-gold); border-radius:999px !important; background:linear-gradient(135deg,#5c2c18,#35160d) !important; color:#fff5dc !important; font-weight:900; padding:7px 18px; }
+.bl-send[hidden] { display:none !important; }
+.bl-error { color:#7f1d1d; background:#fff0e8; border:1px solid #c77b5b; padding:5px 10px; border-radius:8px; }
+@media (max-width:700px) {
+  .bl-head { flex-wrap:wrap; justify-content:center; }
+  .bl-voter { width:100%; justify-content:center; }
+  .bl-nav { border-radius:16px; }
+  .bl-nav-btn { padding:5px 9px; font-size:.72rem; }
+  .bl-page-text { font-size:.75rem; }
+  .bl-bar { border-radius:14px; flex-wrap:wrap; }
+  .bl-prog { flex-basis:100%; }
+  .bl-send { width:100%; }
+  .cand-mname { font-size:clamp(.55rem,2.4vw,.9rem); }
+}
+@media (prefers-reduced-motion:reduce) { .cand { animation:none; } }
+
+/* NESTA-FASE35.1 - one matching ornate plaque frame for election title and candidate-name panel. */
+.bl-head-main {
+  position: relative;
+  min-width: 0;
+  padding: clamp(10px, 1.5vh, 18px) clamp(20px, 3vw, 42px);
+  border: 16px solid transparent;
+  border-image-source: url('../images/pramuka-plaque-frame.svg');
+  border-image-slice: 25 fill;
+  border-image-width: 16px;
+  border-image-repeat: stretch;
+  background: #3b180d;
+  color: #fff8e9;
+}
+.bl-head-main .bl-kicker { color: #f0cf83; }
+.bl-head-main .bl-title {
+  color: #fff8e9;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: .025em;
+  text-shadow: 0 1px 1px rgba(0,0,0,.35);
+}
+.bl-head-main .bl-desc { color: #f3d58f; }
+
+/* Candidate names sit inside the same gold-edged plaque used by the reference boards. */
+.cand-info {
+  border: 14px solid transparent !important;
+  border-image-source: url('../images/pramuka-plaque-frame.svg') !important;
+  border-image-slice: 25 fill !important;
+  border-image-width: 14px !important;
+  border-image-repeat: stretch !important;
+  border-radius: 0 !important;
+  background: #3b180d !important;
+  color: #fff8e9 !important;
+  box-shadow: none !important;
+  text-align: center;
+  padding: clamp(7px, 1vh, 13px) 7px !important;
+}
+.cand-mname {
+  color: #fff8e9 !important;
+  font-family: Georgia, 'Times New Roman', serif !important;
+  font-weight: 900 !important;
+  text-transform: uppercase;
+  letter-spacing: .015em;
+  text-shadow: 0 1px 1px rgba(0,0,0,.35) !important;
+}
+.cand-role, .cand-mclass { color: #f1d28c !important; }
+.cand-sel { align-self: center; }
+
+@media (max-width:700px) {
+  .bl-head-main { border-width: 12px; border-image-width: 12px; padding: 7px 14px; }
+  .cand-info { border-width: 11px !important; border-image-width: 11px !important; }
+}

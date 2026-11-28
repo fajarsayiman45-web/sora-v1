@@ -1,0 +1,33 @@
+/* NESTA-FASE36 - perbaikan surat suara Pramuka */
+
+/* --- 1. Tulisan yang tadinya tidak terbaca --- */
+.bl-page-text,
+.bl-prog-line,
+#vote-progress-text { color: #fff3d6 !important; }
+.bl-cat-sub { color: #ecd9a8 !important; }
+
+/* --- 2. Plakat nama SAMA TINGGI untuk semua calon (NESTA-FASE37) --- */
+.cand-info {
+  height: 27% !important; min-height: 27% !important; box-sizing: border-box;
+  display: flex; flex-direction: column; justify-content: center; overflow: hidden;
+}
+.cand-m { width: 100%; }
+.cand-mname {
+  font-size: clamp(.6rem, 1.05vw, 1rem) !important;
+  line-height: 1.12 !important; letter-spacing: .01em; text-wrap: balance;
+}
+@supports (width: 1cqw) {
+  .cand-mname { font-size: clamp(.58rem, min(5.2cqw, 3.6cqh), 1.05rem) !important; }
+}
+
+/* --- 3. Logo kiri dan kanan di kepala surat suara --- */
+.bl-logo {
+  flex: 0 0 auto; width: auto; max-width: 110px;
+  height: clamp(38px, 8vh, 78px); object-fit: contain;
+}
+
+/* --- 4. Foto calon (kategori 1): format portrait --- */
+.bl-cat:nth-child(1) .cand:nth-child(2) .cand-ph img {
+  object-fit: cover;
+  object-position: center top;
+}

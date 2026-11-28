@@ -1,0 +1,139 @@
+/* NESTA-FASE37 - perbaikan tampilan Surat Suara Pratama (lanjutan Fase 37).
+   Semua aturan diawali "body #ballot" supaya lebih kuat daripada CSS lama, dan tanpa style="" di HTML (CSP).
+   Cara mengubah ukuran/posisi: cari bagian bertanda "UBAH DI SINI". */
+@import url('https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5/700.css');
+
+/* ===================================================================
+   1. KARTU CALON: semua POTRET + foto mengisi penuh (autofit)
+   =================================================================== */
+body #ballot .bl-grid {
+  display: flex !important; flex-wrap: nowrap !important; justify-content: center !important; align-items: center !important;
+  gap: clamp(4px, .7vw, 12px) !important; padding: 0 !important;
+}
+/* UBAH DI SINI: aspect-ratio 3 / 4 = potret biasa. Lebih ramping: 2 / 3. Lebih lebar: 4 / 5. */
+body #ballot .cand:not(:has(.cand-photos.pair)) {
+  height: 100% !important; width: auto !important; aspect-ratio: 3 / 4 !important;
+  flex: 0 1 auto !important; min-width: 0 !important; max-width: 100% !important; margin: 0 !important;
+}
+body #ballot .cand-card { position: absolute !important; inset: 0 !important; }
+body #ballot .cand-photos:not(.pair) { position: absolute !important; inset: 0 !important; display: block !important; }
+/* Foto: penuh (boleh terpotong di pinggir). Digeser sedikit ke BAWAH supaya kepala tidak mepet atas / tertutup nomor.
+   Celah di atas diisi warna merah latar foto (diambil otomatis oleh ballot-nx.js) dan disamarkan halus. */
+body #ballot .cand-photos:not(.pair) .cand-ph {
+  position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; overflow: hidden !important;
+  background: var(--nx-top, #e30000) !important;
+}
+body #ballot .cand-photos:not(.pair) .cand-ph img {
+  position: absolute !important; left: 0 !important; right: auto !important; bottom: auto !important;
+  top: var(--nx-shift, 7%) !important;                       /* UBAH DI SINI: 7% = foto turun 7%. Lebih besar = kepala lebih ke bawah */
+  width: 100% !important; height: 100% !important;
+  object-fit: cover !important; object-position: center top !important;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 5%); mask-image: linear-gradient(to bottom, transparent 0, #000 5%);
+}
+
+/* ===================================================================
+   2. NOMOR URUT: paling atas tengah foto, huruf elegan, tepat di tengah bulatan
+   =================================================================== */
+body #ballot .cand-no {
+  --nx-no: clamp(30px, min(15cqw, 11cqh), 60px);            /* UBAH DI SINI: ukuran bulatan */
+  --nx-no-shift: 0em;                                         /* UBAH DI SINI: angka naik/turun, mis. .06em */
+  position: absolute !important; top: clamp(6px, 3cqh, 16px) !important; left: 50% !important; right: auto !important; bottom: auto !important;
+  transform: translateX(-50%) !important;
+  width: var(--nx-no) !important; height: var(--nx-no) !important; aspect-ratio: 1 !important;
+  border-radius: 50% !important; padding: var(--nx-no-shift) 0 0 0 !important; margin: 0 !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  text-align: center !important; line-height: 1 !important; letter-spacing: 0 !important; text-indent: 0 !important;
+  font-family: 'Cinzel', 'Cormorant Garamond', 'Times New Roman', Times, serif !important;
+  font-weight: 700 !important; font-size: calc(var(--nx-no) * .56) !important;
+  font-variant-numeric: lining-nums !important; font-feature-settings: 'lnum' 1 !important;
+}
+
+/* ===================================================================
+   3. KOTAK JUDUL: rata tengah, judul memanjang ke pinggir (ukuran dihitung ballot-nx.js),
+      lalu Gugus Depan / sekolah / tahun di bawahnya, besar ke kecil
+   =================================================================== */
+body #ballot .bl-head {
+  justify-content: center !important; align-items: center !important; gap: clamp(8px, 1.4vw, 22px) !important;
+  padding: 5px 14px 7px !important;
+}
+body #ballot .bl-head-main {
+  flex: 1 1 0 !important; min-width: 0 !important; text-align: center !important;
+  display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important;
+  padding-top: clamp(3px, .6vh, 8px) !important; padding-bottom: clamp(4px, .8vh, 10px) !important; /* UBAH DI SINI: jarak atas-bawah dalam kotak judul */
+}
+body #ballot .bl-kicker { width: 100% !important; max-width: none !important; text-align: center !important; margin: 0 auto !important; font-size: clamp(.46rem, .75vw, .6rem) !important; line-height: 1.2 !important; }
+body #ballot .bl-title {
+  width: 100% !important; max-width: none !important; text-align: center !important; margin: 0 auto !important;
+  white-space: nowrap !important; overflow: visible !important; text-overflow: clip !important; line-height: 1.05 !important;
+}
+body #ballot .bl-desc {
+  width: 100% !important; max-width: none !important; text-align: center !important; margin: .12em auto 0 !important;
+  display: block !important; overflow: visible !important; -webkit-line-clamp: unset !important; line-clamp: unset !important; line-height: 1.2 !important;
+}
+body #ballot .nx-sub {
+  display: block !important; width: 100% !important; text-align: center !important; white-space: nowrap !important;
+  line-height: 1.12 !important; margin: .06em 0 0 !important; font-size: .8rem; /* ukuran pasti diisi ballot-nx.js */
+}
+body #ballot .nx-sub.nx-s1 { font-weight: 700 !important; letter-spacing: .06em !important; }
+body #ballot .nx-sub.nx-s2 { font-weight: 600 !important; letter-spacing: .05em !important; }
+body #ballot .nx-sub.nx-s3 { font-weight: 500 !important; letter-spacing: .08em !important; opacity: .92; }
+
+/* ===================================================================
+   4. LOGO: sebesar kotak judul, kiri dan kanan sama besar (ukuran pasti diisi ballot-nx.js)
+   =================================================================== */
+body #ballot .nx-logo {
+  flex: 0 0 auto !important; display: flex !important; align-items: center !important; justify-content: center !important;
+  margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; overflow: visible !important;
+}
+body #ballot .nx-logo img, body #ballot .nx-logo svg, body #ballot .nx-logo canvas {
+  width: 100% !important; height: 100% !important; max-width: 100% !important; max-height: 100% !important; object-fit: contain !important; display: block !important;
+}
+
+/* ===================================================================
+   5. NAMA PEMILIH: pindah ke baris yang sama dengan "CALON ... Perorangan - pilih satu - Belum dipilih"
+   =================================================================== */
+body #ballot .nx-voter-moved { display: none !important; }
+body #ballot .bl-cat-head .nx-voter-inline {
+  flex: 0 0 auto !important; display: inline-flex !important; flex-wrap: nowrap !important; align-items: center !important;
+  margin: 0 0 0 10px !important; padding: 3px 14px !important; white-space: nowrap !important;
+}
+body #ballot .bl-cat-head .nx-voter-inline .bl-voter-n { font-size: clamp(.8rem, 1.2vw, 1rem); }
+
+/* Panel kategori lebih rapat supaya foto dapat ruang lebih banyak */
+body #ballot .bl, body #ballot .bl-form, body #ballot .bl-cats { gap: 6px !important; }
+body #ballot .bl-cat { padding: 5px 10px 7px !important; gap: 5px !important; }
+body #ballot .bl-cat-head { padding-bottom: 3px !important; }
+
+/* ===================================================================
+   6. LOGO: animasi kilatan cahaya seperti kaca (menyapu dari kiri ke kanan, berulang)
+   =================================================================== */
+@keyframes nx-glint {
+  0%, 38%   { background-position: 90% 0; }
+  70%, 100% { background-position: 10% 0; }
+}
+@keyframes nx-glow {
+  0%, 36%  { filter: drop-shadow(0 0 0 rgba(255, 226, 160, 0)); }
+  56%      { filter: drop-shadow(0 0 9px rgba(255, 226, 160, .6)); }
+  80%, 100% { filter: drop-shadow(0 0 0 rgba(255, 226, 160, 0)); }
+}
+body #ballot .nx-logo { position: relative !important; animation: nx-glow 4.2s ease-in-out infinite; }
+body #ballot .nx-logo.nx-d2 { animation-delay: .7s; }
+body #ballot .nx-logo[data-nx-src]::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, rgba(255,255,255,0) 42%, rgba(255,255,255,.95) 50%, rgba(255,255,255,0) 58%);
+  background-size: 300% 100%; background-repeat: no-repeat; background-position: 90% 0;
+  -webkit-mask-image: var(--nx-src); mask-image: var(--nx-src);
+  -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: center; mask-position: center;
+  animation: nx-glint 4.2s ease-in-out infinite;
+}
+body #ballot .nx-logo.nx-d2[data-nx-src]::after { animation-delay: .7s; }
+@media (prefers-reduced-motion: reduce) {
+  body #ballot .nx-logo, body #ballot .nx-logo::after { animation: none !important; }
+}
+
+/* ---------- HP ---------- */
+@media (max-width: 575.98px) {
+  body #ballot .bl-head { gap: 6px !important; }
+  body #ballot .bl-cat-head .nx-voter-inline { margin-left: 0 !important; padding: 2px 10px !important; }
+}

@@ -1,0 +1,20 @@
+/* NESTA-FASE26 - tanpa garis geser di layar judul / "Dan pemenangnya adalah", nomor calon tidak terpotong.
+   Dimuat SETELAH reveal-fit.css. */
+@keyframes rvpop  { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
+@keyframes rvbeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+
+/* Tidak ada geser kiri-kanan di semua panel */
+.rv-panel { overflow-x: hidden; }
+
+/* Judul babak dan "Dan pemenangnya adalah": tanpa geser sama sekali, huruf pas di layar */
+.rv-panel[data-step="drum"], .rv-panel[data-step="title"] { overflow: hidden; max-width: 1000px; }
+.rv-panel[data-step="drum"] .rv-bigtitle,
+.rv-panel[data-step="title"] .rv-bigtitle {
+  font-size: clamp(1.8rem, 6vh, 4rem); max-width: 100%; letter-spacing: 0; overflow-wrap: break-word;
+  animation: rvpop .8s ease both;
+}
+.rv-panel[data-step="drum"] .rv-pulse { animation: rvpop .8s ease both, rvbeat 1.1s ease-in-out .8s infinite; }
+
+/* Nomor calon: beri ruang di atas dan kiri supaya lencana tidak terpotong */
+.rv-cands { padding: 24px 14px 6px; }
+.rv-c-no { top: -14px; left: -8px; z-index: 2; }

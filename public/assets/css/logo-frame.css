@@ -1,0 +1,36 @@
+/* NESTA-FASE38 - bingkai kaca untuk Logo 1 dan Logo 2. Logo mengisi bingkai, ukuran mengikuti bingkai. */
+.logo-frame {
+  position: relative; display: inline-grid; place-items: center; flex: 0 0 auto; aspect-ratio: 1;
+  box-sizing: border-box; padding: 9%; overflow: hidden; isolation: isolate; border-radius: 24%;
+  background: linear-gradient(145deg, rgba(255, 255, 255, .94), rgba(226, 236, 255, .62));
+  border: 1px solid rgba(255, 255, 255, .85);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 -8px 14px rgba(120, 150, 210, .25);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.logo-frame img {
+  position: relative; z-index: 1; display: block; object-fit: contain;
+  width: 100% !important; height: 100% !important; max-width: none !important;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .25));
+}
+/* kilau kaca statis di bagian atas */
+.logo-frame::before {
+  content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .38) 0, rgba(255, 255, 255, 0) 42%);
+}
+/* sapuan cahaya berkala */
+.logo-frame::after {
+  content: ''; position: absolute; top: -20%; bottom: -20%; left: 0; width: 45%; z-index: 3; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .85), transparent);
+  transform: translateX(-160%) skewX(-18deg); animation: logoshine 4.5s ease-in-out infinite;
+}
+@keyframes logoshine {
+  0%, 55% { transform: translateX(-160%) skewX(-18deg); }
+  100%    { transform: translateX(330%) skewX(-18deg); }
+}
+
+/* Ukuran bingkai (logo ikut membesar/mengecil mengikuti bingkai) */
+.logo-sm { width: 42px; }                          /* menu atas */
+.logo-lg { width: clamp(76px, 24vw, 112px); }      /* halaman login */
+.logo-bl { width: clamp(52px, 11vh, 104px); }      /* kepala surat suara */
+
+@media (prefers-reduced-motion: reduce) { .logo-frame::after { animation: none; opacity: 0; } }

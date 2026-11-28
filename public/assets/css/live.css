@@ -1,0 +1,58 @@
+/* NESTA-FASE30 - Monitoring Panitia, tombol "Ke Pemilihan Aktif", halaman Reset Login.
+   Tanpa style="" di HTML karena diblokir CSP. Dimuat setelah dash.css. */
+
+/* ---------- Dashboard Panitia: daftar pemilihan berlangsung ---------- */
+.dash-body.live-body { grid-template-columns: minmax(0, 1fr); }
+.live-list {
+  min-height: 0; overflow-y: auto; display: grid; align-content: start; gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 470px), 1fr));
+  padding: 2px 6px 8px 2px;
+}
+.live-card {
+  position: relative; display: flex; flex-direction: column; gap: 10px; overflow: hidden;
+  padding: 16px 20px 16px 22px; border-radius: 22px;
+}
+.live-card::after {
+  content: ''; position: absolute; left: 0; top: 14%; bottom: 14%; width: 4px; border-radius: 0 4px 4px 0;
+  background: linear-gradient(var(--c1), var(--c2));
+}
+.live-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.live-title { min-width: 0; overflow-wrap: anywhere; font-size: clamp(1.05rem, 1.6vw, 1.3rem); font-weight: 800; color: #fff; }
+.live-meta { font-size: .8rem; color: #9fb0d0; }
+.live-card progress.pg { height: 12px; }
+.live-num { font-size: .86rem; color: #cbd5e1; }
+.live-num strong { color: #fff; }
+.live-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 4px; }
+
+.live-empty {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  gap: 8px; padding: 36px 24px; border-radius: 24px; align-self: start;
+}
+.live-empty-ico {
+  width: 68px; height: 68px; display: grid; place-items: center; border-radius: 20px; color: #fff;
+  background: linear-gradient(135deg, #34d399, #059669); box-shadow: 0 10px 24px rgba(0, 0, 0, .35);
+}
+.live-empty-title { margin: 6px 0 0; font-size: 1.25rem; font-weight: 800; color: #fff; }
+.live-empty-text { margin: 0; max-width: 460px; font-size: .9rem; color: #aab6d3; }
+
+/* ---------- Tombol "Ke Pemilihan Aktif / Berlangsung" ---------- */
+.live-back { margin: 0 0 14px; }
+.btn-live-back {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 12px;
+  font-size: .88rem; font-weight: 700; color: #eaf0ff; text-decoration: none;
+  background: linear-gradient(135deg, rgba(37, 99, 235, .40), rgba(124, 58, 237, .40));
+  border: 1px solid rgba(255, 255, 255, .26);
+  transition: transform .15s ease, border-color .15s ease, background-color .15s ease;
+}
+.btn-live-back:hover, .btn-live-back:focus-visible {
+  color: #fff; border-color: #7dd3fc; transform: translateY(-1px); outline: none;
+  background: linear-gradient(135deg, rgba(37, 99, 235, .65), rgba(124, 58, 237, .65));
+}
+
+@media (max-width: 767.98px) {
+  .live-list { grid-template-columns: minmax(0, 1fr); overflow: visible; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-live-back { transition: none; }
+  .btn-live-back:hover { transform: none; }
+}

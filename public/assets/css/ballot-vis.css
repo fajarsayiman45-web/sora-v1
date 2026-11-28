@@ -1,0 +1,23 @@
+/* NESTA-FASE19 - visi di kartu calon, tulisan mengikuti ukuran kartu, mode satu kategori memenuhi layar.
+   Dimuat SETELAH ballot-fit.css. Tanpa style="" di HTML karena diblokir CSP. */
+.cand-info { display: flex; flex-direction: column; align-items: center; }
+.cand-sel { align-self: center; }
+.cand-vis {
+  order: 9; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
+  margin-top: 6px; padding-top: 5px; width: 100%; border-top: 1px solid rgba(242, 210, 139, .45);
+  font-size: .7rem; line-height: 1.35; color: #eef2fa; text-align: center;
+}
+.cand-vis::before { content: 'Visi: '; font-weight: 700; color: var(--gold, #f2d28b); }
+
+@supports (width: 1cqw) {
+  .cand-info { padding-top: clamp(30px, 24cqh, 130px); }
+  .cand-vis  { font-size: clamp(.5rem, min(4.3cqw, 3.4cqh), .95rem); }
+  .bl-fill .cand-mname { font-size: clamp(1rem, min(8cqw, 6.5cqh), 3.2rem); }
+  .bl-fill .cand-mclass { font-size: clamp(.75rem, min(4cqw, 3.2cqh), 1.3rem); }
+  .bl-fill .cand-vis { font-size: clamp(.7rem, min(3.6cqw, 2.8cqh), 1.4rem); }
+  .bl-fill .cand-no { width: clamp(34px, min(12cqw, 10cqh), 80px); height: clamp(34px, min(12cqw, 10cqh), 80px); font-size: clamp(1.1rem, min(7cqw, 6cqh), 2.4rem); }
+}
+@container (min-height: 340px) { .cand-vis { -webkit-line-clamp: 4; line-clamp: 4; } }
+@container (min-height: 480px) { .cand-vis { -webkit-line-clamp: 6; line-clamp: 6; } }
+@container (max-height: 190px) { .cand-vis { display: none; } }
+@container (max-width: 130px)  { .cand-vis { display: none; } }

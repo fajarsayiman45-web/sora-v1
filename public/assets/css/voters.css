@@ -1,0 +1,12 @@
+/* NESTA-FASE05 - gaya halaman pemilih, QR, dan pemeriksaan QR */
+.col-check { width: 42px; }
+.base-url-input { font-family: ui-monospace, Consolas, monospace; font-size: .9rem; }
+
+.qr-state { text-align: center; }
+.qr-icon {
+  width: 76px; height: 76px; margin: 0 auto 16px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 2.2rem; font-weight: 800;
+}
+.qr-icon.ok   { background: #34d39922; color: #34d399; border: 2px solid #34d399; }
+.qr-icon.bad  { background: #f8717122; color: #f87171; border: 2px solid #f87171; }
+.qr-icon.wait { background: #facc1522; color: #facc15; border: 2px solid #facc15; }

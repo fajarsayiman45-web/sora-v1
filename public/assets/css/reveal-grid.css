@@ -1,0 +1,38 @@
+/* NESTA-FASE24 - susunan calon presisi (atas-bawah) dan kartu elegan. Dimuat SETELAH reveal.css. */
+.rv-cands {
+  display: flex; flex-direction: column; gap: 14px; overflow: hidden; padding: 6px 4px;
+  grid-template-columns: none; align-content: normal; justify-content: stretch;
+}
+.rv-row { flex: 1 1 0; min-height: 0; display: flex; justify-content: center; gap: 14px; }
+
+/* Lebar kartu SAMA di semua baris: (100% - jarak) / jumlah kolom. Baris yang calonnya lebih sedikit otomatis di tengah. */
+.rv-c {
+  flex: 0 0 calc((100% - (var(--cols, 3) - 1) * 14px) / var(--cols, 3));
+  min-width: 0; min-height: 0; height: 100%; box-sizing: border-box;
+  padding: 16px 10px 10px; gap: 6px; border-radius: 22px; justify-content: flex-start;
+  background: linear-gradient(160deg, rgba(20, 28, 58, .92), rgba(6, 9, 22, .94));
+  border: 1.5px solid rgba(242, 210, 139, .28); box-shadow: 0 12px 30px rgba(0, 0, 0, .45);
+}
+.rv-c.lead {
+  border-color: #f2d28b; transform: translateY(-3px);
+  box-shadow: 0 0 0 3px rgba(242, 210, 139, .3), 0 0 44px rgba(242, 210, 139, .4), 0 14px 34px rgba(0, 0, 0, .5);
+}
+.rv-c-no { top: -10px; left: -6px; width: 38px; height: 38px; font-size: 1.15rem; border-color: rgba(242, 210, 139, .75); }
+
+/* Foto mengisi sisa tinggi kartu */
+.rv-c-phs { flex: 1 1 0; min-height: 0; width: 100%; gap: 6px; }
+.rv-c-phs .rv-c-ph + .rv-c-ph { margin-left: 0; }
+.rv-c-ph { flex: 1 1 0; min-width: 0; width: auto; height: 100%; object-fit: cover; object-position: center 20%; border-radius: 14px; border: 1.5px solid rgba(242, 210, 139, .45); }
+.rv-c-ph-empty { flex: 1 1 0; min-width: 0; height: 100%; }
+
+.rv-c-name { font-size: clamp(.8rem, 2.1vh, 1.2rem); line-height: 1.2; flex: 0 0 auto; }
+.rv-c-v { font-size: clamp(1.7rem, 5.4vh, 3.4rem); flex: 0 0 auto; }
+.rv-bar { flex: 0 0 auto; height: 10px; }
+.rv-c-pct { flex: 0 0 auto; font-size: clamp(.7rem, 1.8vh, .95rem); }
+
+@media (max-width: 575.98px) {
+  .rv-cands, .rv-row { gap: 8px; }
+  .rv-c { flex-basis: calc((100% - (var(--cols, 3) - 1) * 8px) / var(--cols, 3)); padding: 12px 6px 8px; border-radius: 16px; }
+  .rv-c-no { width: 30px; height: 30px; font-size: .95rem; }
+  .rv-c-name { font-size: .7rem; }
+}

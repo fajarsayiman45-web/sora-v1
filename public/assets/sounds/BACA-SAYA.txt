@@ -1,0 +1,21 @@
+NESTA-FASE24 - Berkas suara untuk layar pembukaan hasil
+=======================================================
+
+Taruh berkas di folder ini (public\assets\sounds\) dengan NAMA PERSIS:
+
+  winner.mp3     Efek suara saat pemenang diumumkan
+                 (unduh dari https://www.evolveaudiofx.com/soundfx , pilih yang pendek 2-6 detik,
+                  mis. fanfare / applause / win, lalu ubah namanya menjadi winner.mp3)
+
+  champions.mp3  Lagu pemenang. DIULANG terus sampai halaman ditutup.
+                 (lagu "We Are The Champions" - Queen)
+
+  ceremony.mp3   (opsional) musik latar tegang selama pembukaan, diulang. Berhenti saat lagu pemenang mulai.
+
+Catatan:
+- Jika berkas tidak ada, aplikasi memakai suara buatan otomatis (dentuman, drumroll, fanfare).
+  Hanya lagu champions yang tidak ada penggantinya.
+- Lagu dan efek suara berhak cipta. Pakai berkas yang Anda punya izin/lisensinya.
+  Cek syarat pemakaian di situs penyedia efek suara.
+- Format .mp3 paling aman di semua HP dan komputer.
+- Setelah menaruh berkas, tekan Ctrl+F5 di browser.

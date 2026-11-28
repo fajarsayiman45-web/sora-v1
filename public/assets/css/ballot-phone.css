@@ -1,0 +1,24 @@
+/* NESTA-FASE21 - Surat suara auto-fit di HP / tablet (layar sentuh atau layar sempit).
+   Dimuat PALING AKHIR supaya menang atas ballot-fit.css dan ballot-vis.css.
+   Inti: body "menempel" pada area layar yang benar-benar terlihat (top 0 + bottom 0), sehingga bilah bawah
+   (tombol Kirim Suara) tidak mungkin tertutup bilah alamat browser. Browser yang menghitung tingginya. */
+@media (pointer: coarse), (max-width: 767.98px) {
+  html:has(#ballot) { height: 100%; overflow: hidden; }
+
+  html body:has(#ballot) {
+    position: fixed !important;
+    top: 0; right: 0; bottom: 0; left: 0;
+    width: auto !important; height: auto !important;
+    min-height: 0 !important; max-height: none !important;
+    margin: 0 !important; overflow: hidden;
+  }
+
+  /* Ruang sekecil mungkin untuk hal di luar kartu */
+  body:has(#ballot) .app-foot { display: none; }
+  body:has(#ballot) .vote-top { padding: 4px 10px; }
+  body:has(#ballot) .vote-wrap { gap: 6px; padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px)); }
+  .bl, .bl-form, .bl-cats { gap: 6px; }
+
+  /* Bilah kirim selalu di paling bawah dan di atas lapisan lain */
+  .bl-bar { position: relative; z-index: 5; }
+}

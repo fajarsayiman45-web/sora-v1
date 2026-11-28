@@ -1,0 +1,2 @@
+/* NESTA-FASE08 - status "perlu perhatian" pada daftar periksa */
+.checklist .warn .mark { background: #facc1522; color: #facc15; border: 1px solid #facc15; }

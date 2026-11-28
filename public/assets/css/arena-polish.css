@@ -1,0 +1,12 @@
+/* NESTA-FASE34 - Arena: garis scroll disembunyikan + gaya "masa misterius". Dimuat SETELAH arena-fix.css. */
+
+/* 1. Garis scroll di Final Result (dan daftar klasemen) hilang. Layar tetap bisa digulung dengan mouse/jari. */
+.ar-final, .ar-boardwrap { scrollbar-width: none; -ms-overflow-style: none; }
+.ar-final::-webkit-scrollbar, .ar-boardwrap::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+/* 2. Masa misterius: angka disamarkan, bar dan urutan diacak */
+.ar-mystery .ar-v, .ar-mystery .ar-p { color: #c4b5fd; animation: arq 1s ease-in-out infinite; }
+@keyframes arq { 0%, 100% { opacity: .4; } 50% { opacity: 1; } }
+.ar-mystery .ar-row { border-color: rgba(167, 139, 250, .65); }
+.ar-mystery .ar-bar span { background: linear-gradient(90deg, #7c3aed, #c4b5fd) !important; }
+.ar-mystery .ar-narr { letter-spacing: .22em; }

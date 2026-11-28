@@ -1,0 +1,33 @@
+/* NESTA-FASE03 - gaya tambahan untuk panel administrator */
+.navbar-nesta .nav-link { color: #b6c1de; transition: color .15s ease; }
+.navbar-nesta .nav-link:hover { color: #fff; }
+.navbar-nesta .nav-link.active { color: #7dd3fc; font-weight: 600; }
+
+.badge-live { background: rgba(52, 211, 153, .16); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, .45); font-weight: 500; }
+
+a.menu-link { display: block; color: inherit; text-decoration: none; height: 100%; }
+a.menu-link:focus-visible { outline: 2px solid var(--nesta-accent); outline-offset: 3px; border-radius: 22px; }
+
+.stat-tile { padding: 18px 20px; }
+.stat-value { font-size: 1.9rem; font-weight: 700; line-height: 1.1; color: #e8ecf7; }
+.stat-label { color: #9aa7c7; font-size: .85rem; margin-top: 4px; }
+
+.table-nesta {
+  --bs-table-bg: transparent;
+  --bs-table-color: #e8ecf7;
+  --bs-table-border-color: rgba(255, 255, 255, .1);
+  --bs-table-hover-bg: rgba(255, 255, 255, .04);
+}
+.table-nesta thead th { color: #9aa7c7; font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
+
+.credential-box {
+  margin-bottom: 1rem; padding: 16px 18px; border-radius: 14px;
+  background: rgba(250, 204, 21, .1); border: 1px solid rgba(250, 204, 21, .5);
+}
+.credential-box code { font-size: 1.05rem; color: #fde68a; }
+
+.action-row {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 0; border-top: 1px solid rgba(255, 255, 255, .1);
+}
+.action-row:first-of-type { border-top: 0; padding-top: 0; }

@@ -1,0 +1,3 @@
+/* NESTA-FASE27 - kolom PIN berupa teks yang ditampilkan sebagai titik (bukan type=password),
+   sehingga browser tidak menawarkan "Simpan password" yang membuat layar penuh keluar. */
+.pin-input.pin-mask { -webkit-text-security: disc; text-security: disc; }

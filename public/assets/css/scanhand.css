@@ -1,0 +1,53 @@
+/* NESTA-FASE23 - scan tangan hologram. Tanpa style="" di HTML karena diblokir CSP. */
+.hx-wrap {
+  position: relative; width: min(80vw, 52vh, 380px); aspect-ratio: 1 / 1; margin: 0 auto;
+}
+.hx-svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+/* Cincin cahaya berputar */
+.hx-ring { fill: none; stroke: #38bdf8; stroke-linecap: round; transform-box: fill-box; transform-origin: center; }
+.hx-r1 { stroke-width: 5; stroke-opacity: .85; animation: hxspin 9s linear infinite; }
+.hx-r2 { stroke-width: 2; stroke-opacity: .55; animation: hxspin 14s linear infinite reverse; }
+.hx-r3 { stroke-width: 3; stroke-opacity: .7; animation: hxspin 6s linear infinite; }
+.hx-r4 { stroke-width: 1.5; stroke-opacity: .35; }
+@keyframes hxspin { to { transform: rotate(360deg); } }
+
+/* Garis sirkuit di sekeliling */
+.hx-circuit { fill: none; stroke: #38bdf8; stroke-width: 1.6; stroke-opacity: .55; animation: hxflick 3s ease-in-out infinite; }
+.hx-node { fill: #7dd3fc; stroke: none; }
+@keyframes hxflick { 0%, 100% { stroke-opacity: .3; } 50% { stroke-opacity: .85; } }
+
+/* Tangan */
+.hx-hand { fill: url(#hxHand); stroke: #bae6fd; stroke-width: 2; stroke-opacity: .8; animation: hxbreath 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes hxbreath { 0%, 100% { opacity: .85; } 50% { opacity: 1; } }
+
+/* Titik bercahaya di ujung jari dan telapak */
+.hx-dot { fill: #e0f2fe; animation: hxdot 1.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.hx-dot:nth-child(2) { animation-delay: .2s; } .hx-dot:nth-child(3) { animation-delay: .4s; }
+.hx-dot:nth-child(4) { animation-delay: .6s; } .hx-dot:nth-child(5) { animation-delay: .8s; }
+.hx-dot:nth-child(6) { animation-delay: 1s; }
+@keyframes hxdot { 0%, 100% { transform: scale(.7); opacity: .6; } 50% { transform: scale(1.5); opacity: 1; } }
+
+/* Garis pemindai naik-turun di atas tangan */
+.hx-line {
+  position: absolute; left: 24%; right: 24%; top: 22%; height: 3px; border-radius: 3px;
+  background: linear-gradient(90deg, transparent, #e0f2fe, transparent);
+  box-shadow: 0 0 16px 5px rgba(125, 211, 252, .85);
+  animation: hxscan 1.5s ease-in-out infinite alternate;
+}
+@keyframes hxscan { from { top: 22%; } to { top: 78%; } }
+
+/* Persen dan bar progres */
+.hx-pct { font-size: clamp(2.6rem, 9vw, 4.6rem); font-weight: 900; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; text-shadow: 0 0 28px rgba(56, 189, 248, .8); }
+.hx-pct small { font-size: .5em; font-weight: 700; color: #7dd3fc; }
+progress.hx-prog {
+  display: block; width: min(86vw, 380px); height: 12px; border: 0; border-radius: 99px; overflow: hidden;
+  background: rgba(255, 255, 255, .12); appearance: none; -webkit-appearance: none;
+}
+progress.hx-prog::-webkit-progress-bar { background: rgba(255, 255, 255, .12); }
+progress.hx-prog::-webkit-progress-value { background: linear-gradient(90deg, #38bdf8, #67e8f9); border-radius: 99px; box-shadow: 0 0 14px rgba(103, 232, 249, .8); }
+progress.hx-prog::-moz-progress-bar { background: linear-gradient(90deg, #38bdf8, #67e8f9); border-radius: 99px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-ring, .hx-circuit, .hx-hand, .hx-dot, .hx-line { animation: none !important; }
+}

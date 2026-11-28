@@ -1,0 +1,5 @@
+/* NESTA-FASE26 - tangan scan digambar sebagai satu bentuk utuh (jari + jempol). */
+.hx-hand-out { fill: #7dd3fc; stroke: #e0f2fe; stroke-width: 8; stroke-linejoin: round; stroke-opacity: .9; }
+.hx-hand-in  { fill: url(#hxHandG); stroke: none; }
+.hx-handg { opacity: .5; transition: opacity .2s ease; }
+.hx-wrap.holding .hx-handg { opacity: 1; }

@@ -1,0 +1,29 @@
+/* NESTA-FASE12 - halaman Belum Memilih */
+.pend-col-bar { min-width: 190px; }
+.pend-num {
+  display: inline-block; min-width: 40px; padding: 2px 10px; border-radius: 99px; font-weight: 800; text-align: center;
+  color: #fde68a; background: rgba(250, 204, 21, .14); border: 1px solid rgba(250, 204, 21, .45);
+}
+.pend-num.zero { color: #6ee7b7; background: rgba(52, 211, 153, .14); border-color: rgba(52, 211, 153, .5); }
+.pend-warn { color: #fde68a; }
+
+progress.pend-bar {
+  width: 100%; max-width: 220px; height: 12px; border: 0; border-radius: 99px; overflow: hidden; vertical-align: middle;
+  background: rgba(255, 255, 255, .1); appearance: none; -webkit-appearance: none;
+}
+progress.pend-bar-lg { display: block; max-width: none; height: 16px; }
+progress.pend-bar::-webkit-progress-bar { background: rgba(255, 255, 255, .1); }
+progress.pend-bar::-webkit-progress-value { background: linear-gradient(90deg, #38bdf8, #34d399); border-radius: 99px; }
+progress.pend-bar::-moz-progress-bar { background: #34d399; border-radius: 99px; }
+
+.pend-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.pend-chip {
+  display: inline-flex; align-items: baseline; gap: 6px; padding: 6px 12px; border-radius: 99px; font-size: .85rem;
+  color: #e2e8f0; text-decoration: none; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .16);
+}
+.pend-chip:hover { border-color: rgba(56, 189, 248, .7); color: #fff; }
+.pend-chip.active { background: linear-gradient(135deg, #2563eb, #7c3aed); border-color: transparent; color: #fff; }
+.pend-chip.done { opacity: .65; }
+.pend-chip strong { color: #fde68a; }
+.pend-chip.active strong { color: #fff; }
+.pend-chip-of { font-size: .72rem; color: #94a3b8; }

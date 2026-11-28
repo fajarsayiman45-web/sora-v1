@@ -1,0 +1,11 @@
+/* NESTA-FASE25 - agar scan tangan bisa ditahan dengan jari / telapak tangan di layar sentuh.
+   Kelas "scan-lock" dipasang oleh ceremony.js hanya saat layar HAND SCAN tampil. */
+.stage.scan-lock,
+.stage.scan-lock * {
+  touch-action: none;
+  -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none; -webkit-user-drag: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.stage.scan-lock a, .stage.scan-lock button { touch-action: manipulation; }
+.stage.scan-lock .hx-svg, .stage.scan-lock .hx-svg * { pointer-events: none; }

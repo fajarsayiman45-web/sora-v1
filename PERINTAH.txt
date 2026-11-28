@@ -1,0 +1,1 @@
+powershell -ExecutionPolicy Bypass -File .\setup-fase34-perbaikan-arena-papan.ps1 -PhpPath "C:\laragon\bin\php\php-8.3.37-Win32-vs16-x64\php.exe" -MysqlPath "C:\laragon\bin\mysql\mysql-8.4.3-winx64\bin\mysql.exe"

@@ -1,0 +1,29 @@
+/* NESTA-FASE32 - menu atas berkelompok, banner admin, pengaturan berita acara. Tanpa style="" di HTML (CSP). */
+.navbar-nesta .nav-grp-toggle { width: auto !important; padding: 0 12px !important; gap: 7px; display: inline-flex; align-items: center; white-space: nowrap; }
+.navbar-nesta .nav-grp-toggle::after { display: none !important; }
+.nav-grp-toggle .nav-label { font-weight: 700; font-size: .9rem; }
+.nav-grp-toggle .nav-caret { display: inline-flex; opacity: .85; transition: transform .15s ease; }
+.nav-grp-toggle.show .nav-caret { transform: rotate(90deg); }
+
+.nav-grp-menu {
+  min-width: 240px; padding: 6px; border-radius: 14px; background: rgba(7, 11, 25, .97);
+  border: 1px solid rgba(255, 255, 255, .16); box-shadow: 0 16px 36px rgba(0, 0, 0, .5);
+}
+.nav-grp-menu .dropdown-item {
+  display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 9px; font-weight: 600; color: #e2e8f0;
+}
+.nav-grp-menu .dropdown-item:hover, .nav-grp-menu .dropdown-item:focus { background: rgba(255, 255, 255, .12); color: #fff; }
+.nav-grp-menu .dropdown-item.active { background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff; }
+@media (max-width: 1199.98px) {
+  .nav-grp-menu { position: static !important; transform: none !important; min-width: 0; margin: 2px 0 6px 14px; background: transparent; border: 0; box-shadow: none; }
+  .navbar-nesta .nav-grp-toggle { width: 100% !important; }
+}
+
+.bn-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.bn-item { display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 14px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .16); }
+.bn-thumb { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; border-radius: 10px; background: rgba(0, 0, 0, .35); }
+.bn-meta { display: flex; justify-content: space-between; align-items: center; }
+.bn-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+
+.sg-row { padding: 12px 0; border-top: 1px solid rgba(255, 255, 255, .1); }
+.sg-row:first-of-type { border-top: 0; }

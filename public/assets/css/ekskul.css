@@ -1,0 +1,200 @@
+/* NESTA-FASE31 - tema ekstrakurikuler. Warna datang dari /tema.css (variabel --nt-*).
+   Dimuat PALING AKHIR di <head>. Tanpa style="" di HTML karena diblokir CSP.
+   Singkatan di komentar:  NT = .app-body / .auth-body / .vote-body / .board-body
+                           PN = panel (.glass .tile .bd-panel .bl-panel) */
+
+html:root { --gold: var(--nt-glow); --gold2: var(--nt-glow2); color-scheme: light; }
+
+/* ================= Dasar halaman ================= */
+:is(.app-body, .auth-body, .vote-body, .board-body) { color: var(--nt-ink); text-shadow: none; }
+:is(.app-body, .auth-body, .vote-body, .board-body) main { text-shadow: none; }
+
+/* Lapisan lembut di atas gambar latar (nilai --nt-wash diatur /tema.css) */
+body.app-body:not(.print-body):not(.stage-body)::before,
+body.auth-body:not(.print-body):not(.stage-body)::before,
+body.vote-body:not(.print-body):not(.stage-body)::before,
+body.board-body:not(.print-body):not(.stage-body)::before { background: rgba(var(--nt-bg-rgb), var(--nt-wash)); }
+
+/* ================= Panel / kartu ================= */
+:is(.app-body, .auth-body, .vote-body, .board-body) :is(.glass, .tile, .bd-panel, .bl-panel) {
+  background:
+    linear-gradient(90deg, var(--nt-p), var(--nt-s)) top left / 100% 3px no-repeat,
+    linear-gradient(160deg, rgba(var(--nt-panel2-rgb), .95), rgba(var(--nt-panel-rgb), .95));
+  border-color: rgba(var(--nt-glow-rgb), .24);
+  border-radius: var(--nt-r);
+  color: #eef2fa;
+  color-scheme: dark;
+  box-shadow: 0 16px 38px rgba(var(--nt-dark-rgb), .32);
+}
+:is(.app-body, .auth-body, .vote-body, .board-body) .tile:hover,
+:is(.app-body, .auth-body, .vote-body, .board-body) .tile:focus-visible {
+  border-color: var(--nt-glow);
+  box-shadow: 0 22px 46px rgba(var(--nt-dark-rgb), .45), 0 0 0 1px var(--nt-glow);
+}
+
+/* ================= Teks: di luar panel (terang) dan di dalam panel (gelap) ================= */
+:is(.app-body, .auth-body, .vote-body, .board-body) :is(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6) { color: var(--nt-ink); }
+:is(.app-body, .auth-body, .vote-body, .board-body) :is(.glass, .tile, .bd-panel, .bl-panel, .modal-content) :is(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6):not(.brand-title) { color: #f4f6fb; }
+
+:is(.app-body, .auth-body, .vote-body, .board-body) :is(.text-secondary, .text-body-secondary, .text-muted) { color: var(--nt-muted) !important; }
+:is(.app-body, .auth-body, .vote-body, .board-body) :is(.glass, .tile, .bd-panel, .bl-panel, .modal-content) :is(.text-secondary, .text-body-secondary, .text-muted) { color: #c3cee4 !important; }
+
+/* Tautan */
+:is(.app-body, .auth-body, .vote-body) main a:not(.btn):not(.btn-live-back):not(.tile):not(.stat-card):not(.stat-link):not(.el-item):not(.menu-link):not(.pend-chip):not(.nav-link):not(.alert-link) { color: var(--nt-link) !important; }
+:is(.app-body, .auth-body, .vote-body) main :is(.glass, .tile, .bd-panel, .bl-panel, .modal-content) a:not(.btn):not(.btn-live-back):not(.tile):not(.stat-card):not(.stat-link):not(.el-item):not(.menu-link):not(.pend-chip):not(.nav-link):not(.alert-link) { color: var(--nt-glow) !important; }
+
+.credential-box code { color: var(--nt-ink); }
+:is(.app-body, .auth-body, .vote-body, .board-body) .app-foot { color: var(--nt-muted); text-shadow: none; }
+.stage-body .app-foot { color: rgba(255, 255, 255, .7); }
+
+/* ================= Menu atas (banner) ================= */
+.app-body .navbar-nesta {
+  background: linear-gradient(100deg, var(--nt-nav1), var(--nt-nav2));
+  border-bottom: 3px solid var(--nt-a);
+  box-shadow: 0 8px 22px rgba(var(--nt-dark-rgb), .28);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.app-body .navbar-nesta .navbar-brand { color: var(--nt-onnav); }
+.app-body .navbar-nesta .navbar-toggler { border-color: rgba(var(--nt-onnav-rgb), .5); }
+.app-body .navbar-nesta .navbar-toggler-icon { filter: var(--nt-tfilter); }
+.app-body .navbar-nesta .nav-ico { color: rgba(var(--nt-onnav-rgb), .84); border-radius: min(14px, calc(var(--nt-r) * .6)); }
+.app-body .navbar-nesta .nav-ico:hover,
+.app-body .navbar-nesta .nav-ico:focus-visible { background: rgba(var(--nt-onnav-rgb), .16); color: var(--nt-onnav); }
+.app-body .navbar-nesta .nav-ico.active {
+  background: rgba(var(--nt-onnav-rgb), .22); color: var(--nt-onnav);
+  box-shadow: inset 0 -3px 0 var(--nt-a), 0 6px 14px rgba(0, 0, 0, .18);
+}
+.app-body .navbar-nesta .nav-ico::after { background: rgba(var(--nt-dark-rgb), .97); color: #fff; }
+.app-body .navbar-nesta .user-name { color: var(--nt-onnav); }
+.app-body .navbar-nesta .badge-role { background: rgba(var(--nt-onnav-rgb), .18); color: var(--nt-onnav); border-color: rgba(var(--nt-onnav-rgb), .45); }
+.app-body .navbar-nesta .user-avatar { background: var(--nt-a); color: var(--nt-ona); box-shadow: 0 0 0 2px rgba(var(--nt-onnav-rgb), .5); }
+
+:is(.app-body, .auth-body, .vote-body, .board-body) .badge-role { background: rgba(var(--nt-p-rgb), .14); color: var(--nt-link); border: 1px solid rgba(var(--nt-p-rgb), .45); }
+:is(.app-body, .auth-body, .vote-body, .board-body) .brand-dot { background: linear-gradient(135deg, var(--nt-p), var(--nt-s)); color: var(--nt-onps); }
+
+/* ================= Tombol ================= */
+:is(.app-body, .auth-body, .vote-body, .board-body) .btn-nesta {
+  background: linear-gradient(135deg, var(--nt-p), var(--nt-p2)); color: var(--nt-onbtn); border: 0;
+  border-radius: var(--nt-rb); box-shadow: 0 6px 16px rgba(var(--nt-p-rgb), .35); text-shadow: none;
+}
+:is(.app-body, .auth-body, .vote-body, .board-body) .btn-nesta:hover,
+:is(.app-body, .auth-body, .vote-body, .board-body) .btn-nesta:focus-visible {
+  color: var(--nt-onbtn); filter: brightness(1.1); box-shadow: 0 10px 22px rgba(var(--nt-p-rgb), .45);
+}
+:is(.app-body, .auth-body, .vote-body, .board-body) .btn-outline-light {
+  background: var(--nt-s); border: 1px solid var(--nt-sedge); color: var(--nt-ons); border-radius: var(--nt-rb);
+}
+:is(.app-body, .auth-body, .vote-body, .board-body) .btn-outline-light:hover,
+:is(.app-body, .auth-body, .vote-body, .board-body) .btn-outline-light:focus-visible,
+:is(.app-body, .auth-body, .vote-body, .board-body) .btn-outline-light:active {
+  background: var(--nt-sh); border-color: var(--nt-sedge); color: var(--nt-onsh);
+}
+:is(.app-body, .auth-body, .vote-body, .board-body) .btn-live-back {
+  background: linear-gradient(135deg, var(--nt-p), var(--nt-p2)); color: var(--nt-onbtn); border: 0; border-radius: var(--nt-rb);
+}
+:is(.app-body, .auth-body, .vote-body, .board-body) .btn-live-back:hover { color: var(--nt-onbtn); filter: brightness(1.1); }
+:is(.app-body, .auth-body, .vote-body, .board-body) .form-control:focus,
+:is(.app-body, .auth-body, .vote-body, .board-body) .form-select:focus {
+  border-color: var(--nt-glow); box-shadow: 0 0 0 .2rem rgba(var(--nt-glow-rgb), .24);
+}
+
+/* ================= Judul dengan font tema ================= */
+:is(.app-body, .auth-body, .vote-body, .board-body) :is(.dash-title, .tile-title, .brand-title, .live-title, .bl-title, .bl-cat-title, .bd-title, .cand-mname, .bd-cat-head h2, main h2.h3) {
+  font-family: var(--nt-hf); text-transform: var(--nt-tt); letter-spacing: var(--nt-ls);
+}
+.stage-body :is(.stage-election, .count-num, .rv-election, .rv-bigtitle, .rv-cat) { font-family: var(--nt-hf); }
+.app-body .dash-title { color: var(--nt-ink); }
+.app-body .dash-title .grad {
+  background: linear-gradient(90deg, var(--nt-link), var(--nt-link2));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.app-body .dash-sub, .app-body .dash-date { color: var(--nt-muted); }
+
+/* ================= Dashboard: kartu angka dan menu ================= */
+.app-body .tone-blue, .app-body .tone-orange                  { --c1: var(--nt-p);  --c2: var(--nt-p2); --ico-on: var(--nt-onbtn); }
+.app-body .tone-violet, .app-body .tone-rose, .app-body .tone-indigo { --c1: var(--nt-s);  --c2: var(--nt-sh); --ico-on: var(--nt-ons); }
+.app-body .tone-teal, .app-body .tone-amber, .app-body .tone-emerald { --c1: var(--nt-a);  --c2: var(--nt-glow2); --ico-on: var(--nt-ona); }
+.app-body .stat-ico, .app-body .tile-ico {
+  color: var(--ico-on, #fff);
+  box-shadow: 0 0 0 2px rgba(var(--nt-glow-rgb), .55), 0 8px 18px rgba(0, 0, 0, .35);
+}
+.app-body .stat-card::after { background: linear-gradient(var(--nt-glow), var(--nt-glow2)); }
+.app-body a.stat-card:hover { border-color: var(--nt-glow); }
+.app-body .tile:hover .tile-go { background: var(--nt-glow); color: var(--nt-dark); }
+.app-body .tile::before { background: radial-gradient(circle, var(--nt-glow), transparent 70%); }
+.app-body .live-card::after { background: linear-gradient(var(--nt-glow), var(--nt-glow2)); }
+.app-body .steps li::before { background: linear-gradient(135deg, var(--nt-p), var(--nt-s)); color: var(--nt-onps); }
+.app-body .side-link, .app-body a.mon-link, .app-body .stat-open, .app-body .res-kicker,
+.app-body .el-item:hover .el-name { color: var(--nt-glow); }
+.app-body .pend-chip.active { background: linear-gradient(135deg, var(--nt-p), var(--nt-s)); color: var(--nt-onps); }
+.app-body .pend-chip:hover { border-color: var(--nt-glow); }
+.app-body .ballot-no { background: linear-gradient(135deg, var(--nt-p), var(--nt-s)); color: var(--nt-onps); }
+
+/* Batang progres */
+.nt-progress-dummy { color: inherit; }
+progress.pg::-webkit-progress-value, progress.monitor-progress::-webkit-progress-value, progress.pend-bar::-webkit-progress-value,
+progress.bd-bar::-webkit-progress-value, progress.res-bar::-webkit-progress-value { background: linear-gradient(90deg, var(--nt-glow), var(--nt-glow2)); }
+progress.pg::-moz-progress-bar, progress.monitor-progress::-moz-progress-bar, progress.pend-bar::-moz-progress-bar,
+progress.bd-bar::-moz-progress-bar, progress.res-bar::-moz-progress-bar { background: var(--nt-glow); }
+
+/* ================= Login ================= */
+.auth-body .bg-orb { opacity: .30; }
+.auth-body .orb-1 { background: var(--nt-p); }
+.auth-body .orb-2 { background: var(--nt-s); }
+.auth-body .orb-3 { background: var(--nt-a); }
+.auth-body .brand-title {
+  background-image: linear-gradient(90deg, #ffffff 0%, var(--nt-glow) 45%, var(--nt-glow2) 75%, #ffffff 100%);
+  filter: drop-shadow(0 2px 12px rgba(var(--nt-glow-rgb), .45));
+}
+.auth-body .brand-school { color: #ffffff; }
+.auth-body .brand-school::after { background: linear-gradient(90deg, var(--nt-p), var(--nt-glow)); }
+.auth-body .brand-sub, .auth-body .brand-sub-s { color: var(--nt-glow2); }
+.auth-body .brand-mark { background: linear-gradient(135deg, var(--nt-p), var(--nt-s)); color: var(--nt-onps); }
+.auth-body .role-tabs { background: rgba(var(--nt-dark-rgb), .65); border-color: rgba(var(--nt-glow-rgb), .28); }
+.auth-body .role-tab { color: #dbe4f5; }
+.auth-body .role-tab.active { background: linear-gradient(135deg, var(--nt-p), var(--nt-p2)); color: var(--nt-onbtn); }
+.auth-body .scan-frame { border-color: var(--nt-glow); }
+
+/* ================= Halaman memilih ================= */
+.vote-body .vote-top {
+  background: linear-gradient(100deg, var(--nt-nav1), var(--nt-nav2)); color: var(--nt-onnav);
+  border-bottom: 3px solid var(--nt-a); box-shadow: 0 8px 20px rgba(var(--nt-dark-rgb), .25);
+}
+.vote-body .vote-top .vote-tag { color: rgba(var(--nt-onnav-rgb), .85); }
+.vote-body .cand-no, .vote-body .bl-dlg-no { background: linear-gradient(135deg, var(--nt-p), var(--nt-s)); color: var(--nt-onps); }
+.vote-body .bl-send { background: linear-gradient(135deg, var(--nt-p), var(--nt-p2)); color: var(--nt-onbtn); border: 0; border-radius: var(--nt-rb); }
+.vote-body .bl-send:hover, .vote-body .bl-send:focus-visible { color: var(--nt-onbtn); filter: brightness(1.1); }
+.vote-body .bl-kicker, .vote-body .bl-dlg-cat { color: var(--nt-glow); }
+
+/* ================= Dashboard Pemilihan (Kepala Sekolah) ================= */
+.board-body .bd-kicker, .board-body .bd-role, .board-body .bd-dlg-cat, .board-body .bd-more, .board-body .bd-chip { color: var(--nt-glow); }
+.board-body .bd-timer-time { background: linear-gradient(135deg, var(--nt-glow), var(--nt-glow2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.board-body .bd-no, .board-body .bd-no-static { background: linear-gradient(135deg, var(--nt-p), var(--nt-s)); color: var(--nt-onps); }
+.board-body .bd-ring-fg { stroke: var(--nt-glow); }
+.board-body .bd-card:hover, .board-body .bd-card:focus-visible, .board-body .bd-cand:hover, .board-body .bd-cand:focus-visible { border-color: var(--nt-glow); }
+.board-body progress.bd-bar::-webkit-progress-value { background: linear-gradient(90deg, var(--nt-glow), var(--nt-glow2)); }
+
+/* ================= Layar upacara dan perhitungan (gelap dramatis) ================= */
+.stage-body .stage-bg {
+  background: radial-gradient(circle at 50% 35%, rgba(var(--nt-p-rgb), .5), transparent 55%),
+              radial-gradient(circle at 85% 95%, rgba(var(--nt-s-rgb), .38), transparent 45%);
+}
+.stage-body .rv-bg {
+  background: radial-gradient(circle at 50% 30%, rgba(var(--nt-p-rgb), .5), transparent 55%),
+              radial-gradient(circle at 85% 95%, rgba(var(--nt-glow-rgb), .24), transparent 45%), var(--nt-dark);
+}
+.stage-body .stage-kicker, .stage-body .count-label, .stage-body .stage-state.scanning, .stage-body .hx-pct small { color: var(--nt-glow); }
+.stage-body .count-num { background: linear-gradient(135deg, var(--nt-glow), var(--nt-glow2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stage-body .lock-ring { border-color: var(--nt-glow); background: rgba(var(--nt-glow-rgb), .1); }
+.stage-body .lock-svg { stroke: var(--nt-glow); }
+.stage-body .hx-ring, .stage-body .hx-circuit { stroke: var(--nt-glow); }
+.stage-body .hx-node, .stage-body .hx-dot { fill: var(--nt-glow2); }
+.stage-body .scan-line, .stage-body .hx-line { background: linear-gradient(90deg, transparent, var(--nt-glow), transparent); }
+.stage-body progress.hx-prog::-webkit-progress-value { background: linear-gradient(90deg, var(--nt-glow), var(--nt-glow2)); }
+.stage-body .pin-input:focus { border-color: var(--nt-glow); box-shadow: 0 0 0 .2rem rgba(var(--nt-glow-rgb), .25); }
+.stage-body .rv-c-no { background: linear-gradient(135deg, var(--nt-p), var(--nt-s)); color: var(--nt-onps); }
+.stage-body .btn-nesta { background: linear-gradient(135deg, var(--nt-p), var(--nt-p2)); color: var(--nt-onbtn); border: 0; }
+
+@media print {
+  body::before, body::after { display: none !important; }
+}

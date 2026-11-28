@@ -1,0 +1,49 @@
+/* NESTA-FASE37 - Arena: Juara 1 foto besar + mahkota emas beranimasi. Dimuat SETELAH arena-polish.css. */
+.ar-rcard.ar-champ { gap: 6px; }
+.ar-champ .ar-w-ph {
+  height: clamp(170px, 40vh, 440px); max-width: 46vw; border-width: 5px; border-radius: 24px;
+  animation: archampglow 2.2s ease-in-out infinite;
+}
+.ar-champ .ar-w-init { width: clamp(150px, 32vh, 320px); height: clamp(150px, 32vh, 320px); font-size: 6rem; }
+.ar-champ .ar-w-name { font-size: clamp(1.6rem, 5.4vh, 3.6rem); }
+@keyframes archampglow {
+  0%, 100% { box-shadow: 0 0 30px rgba(242, 210, 139, .45); }
+  50%      { box-shadow: 0 0 70px rgba(242, 210, 139, .9); }
+}
+
+/* Mahkota */
+.ar-crown {
+  position: relative; width: clamp(80px, 11vh, 140px); height: clamp(52px, 7.2vh, 92px); margin-bottom: -2px;
+  filter: drop-shadow(0 0 14px rgba(242, 210, 139, .95));
+  animation: arcrownin 1s cubic-bezier(.2, .9, .3, 1.35) both, arcrownfloat 2.4s ease-in-out 1s infinite;
+}
+.ar-crown-shape {
+  position: absolute; inset: 0;
+  background: linear-gradient(110deg, #fff6cf, #f2c24a 30%, #b8862b 50%, #f2c24a 70%, #fff6cf);
+  background-size: 250% 100%;
+  clip-path: polygon(0 100%, 0 28%, 20% 58%, 35% 10%, 50% 48%, 65% 10%, 80% 58%, 100% 28%, 100% 100%);
+  animation: arcrownshine 2.6s linear infinite;
+}
+.ar-crown-gem {
+  position: absolute; bottom: 14%; width: 13%; aspect-ratio: 1 / 1; border-radius: 50%; border: 2px solid #fff3c4;
+  background: radial-gradient(circle at 35% 35%, #ffffff, #e11d48 55%, #7f1d1d);
+  animation: arcrowngem 1.6s ease-in-out infinite;
+}
+.ar-crown-gem:nth-of-type(1) { left: 14%; }
+.ar-crown-gem:nth-of-type(2) { left: 43.5%; background: radial-gradient(circle at 35% 35%, #ffffff, #2563eb 55%, #1e3a8a); animation-delay: .4s; }
+.ar-crown-gem:nth-of-type(3) { left: 73%; animation-delay: .8s; }
+@keyframes arcrownin {
+  0%   { opacity: 0; transform: translateY(-120px) rotate(-25deg) scale(.4); }
+  70%  { opacity: 1; transform: translateY(8px) rotate(6deg) scale(1.1); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes arcrownfloat { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-10px) rotate(3deg); } }
+@keyframes arcrownshine { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+@keyframes arcrowngem { 0%, 100% { transform: scale(1); filter: brightness(1); } 50% { transform: scale(1.25); filter: brightness(1.5); } }
+
+/* Podium sedikit dikecilkan saat Juara 1 tampil agar foto besar tetap muat satu layar */
+.ar-center:has(.ar-champ) .ar-podium { transform: scale(.85); transform-origin: center top; }
+@media (max-height: 700px) { .ar-champ .ar-w-ph { height: clamp(140px, 34vh, 300px); } }
+@media (prefers-reduced-motion: reduce) {
+  .ar-crown, .ar-crown-shape, .ar-crown-gem, .ar-champ .ar-w-ph { animation: none !important; }
+}

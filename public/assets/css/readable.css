@@ -1,0 +1,81 @@
+/* NESTA-FASE15 - tulisan terbaca di semua halaman.
+   File ini dimuat PALING AKHIR sehingga menimpa warna lama. Tanpa style="" di HTML karena diblokir CSP.
+
+   Cara mengatur:
+   --nesta-dim   : keredupan gambar latar (0 = tidak diredupkan, .7 = sangat gelap)
+   --nesta-panel : warna panel/kotak tempat tulisan berada
+*/
+:root {
+  --nesta-dim: .40;
+  --nesta-panel: rgba(8, 13, 30, .86);
+  --nesta-soft: #d5deef;      /* pengganti abu-abu redup */
+  --nesta-strong: #f1f5f9;    /* tulisan utama */
+}
+
+/* 1. Gambar latar diredupkan lewat lapisan tipis di belakang semua isi halaman */
+body:not(.stage-body):not(.print-body)::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: rgba(4, 7, 20, var(--nesta-dim));
+}
+
+/* 2. Panel/kotak: gelap hampir solid, bukan kaca transparan */
+.glass { background: var(--nesta-panel); border-color: rgba(255, 255, 255, .18); }
+.navbar-nesta { background: rgba(7, 11, 25, .92); }
+.vote-top { background: rgba(7, 11, 25, .85); }
+.tile { background: linear-gradient(150deg, rgba(10, 16, 36, .92), rgba(10, 16, 36, .82)); }
+.bd-panel { background: rgba(7, 11, 25, .88); }
+
+/* 3. Warna tulisan abu-abu dicerahkan */
+.text-secondary, .text-body-secondary, .text-muted,
+.form-text:not(.text-warning) { color: var(--nesta-soft) !important; }
+.form-label, .form-check-label, label { color: var(--nesta-strong); }
+.table-nesta { --bs-table-color: var(--nesta-strong); }
+.table-nesta thead th { color: #cbd5e1; }
+.stat-label { color: #e2e8f0; }
+.stat-hint, .el-meta, .side-empty, .act-desc, .act-time, .steps span, .side-title { color: #cbd5e1; }
+.tile-desc, .dash-sub { color: #dbe4f5; }
+.brand-sub, .vote-tag, .brand-school { color: #dbe4f5; }
+.foot-note, .cat-sub, .ballot-voter-label, .pend-chip-of { color: #cbd5e1; }
+.stage-sub, .count-label { color: #cbd5e1; }
+
+/* 4. Papan Kepala Sekolah */
+.bd-meta, .bd-desc, .bd-cat-head span, .bd-empty, .bd-timer-label, .bd-side-title, .bd-ring-sub,
+.bd-stat-l, .bd-cls, .bd-class-row, .bd-updated, .bd-bar-label, .bd-credit { color: #dbe4f5; }
+
+/* 5. Kolom isian: gelap solid dengan tulisan putih */
+.form-control:not(.form-control-color), .form-select {
+  background-color: rgba(8, 13, 30, .9); border-color: rgba(255, 255, 255, .3); color: #fff;
+}
+.form-control:not(.form-control-color):focus, .form-select:focus { background-color: rgba(8, 13, 30, .96); color: #fff; }
+.form-control::placeholder { color: #a9b8d6; opacity: 1; }
+.pend-chip { background: rgba(8, 13, 30, .85); }
+
+/* 6. Tulisan yang berada langsung di atas gambar diberi bayangan tipis */
+.app-body main, .vote-body main, .auth-body main, .board-body {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .75), 0 0 8px rgba(0, 0, 0, .45);
+}
+.btn, input, select, textarea, code, .badge, .vcard, .vcard * { text-shadow: none; }
+
+/* Tautan (contoh: "Kembali ke ...") dibuat lebih terang */
+.app-body main a:not(.btn):not(.tile):not(.stat-card):not(.stat-link):not(.el-item):not(.menu-link):not(.pend-chip):not(.nav-link),
+.vote-body main a:not(.btn) { color: #8fd3ff; }
+
+/* Footer */
+.app-foot { color: #dbe4f5; text-shadow: 0 1px 3px rgba(0, 0, 0, .9); }
+.app-foot-fixed { opacity: 1; }
+
+/* 7. Kartu angka di Monitoring yang bisa diklik */
+a.stat-link { display: block; color: inherit; text-decoration: none; cursor: pointer;
+  transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
+a.stat-link:hover, a.stat-link:focus-visible {
+  border-color: #38bdf8; transform: translateY(-2px); outline: none; box-shadow: 0 0 0 3px rgba(56, 189, 248, .25);
+}
+.stat-open { margin-top: 6px; font-size: .72rem; color: #7dd3fc; }
+a.mon-link { color: #8fd3ff; text-decoration: none; }
+a.mon-link:hover { text-decoration: underline; }
+
+@media print {
+  body::before { display: none !important; }
+  * { text-shadow: none !important; }
+}
+@media (prefers-reduced-motion: reduce) { a.stat-link { transition: none; } a.stat-link:hover { transform: none; } }

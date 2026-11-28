@@ -1,0 +1,23 @@
+/* NESTA-FASE33 - perbaikan Arena. Dimuat SETELAH arena.css. */
+
+/* 1. Kotak "PERUBAHAN PERINGKAT" selalu berada DI ATAS grafik (tidak tertutup) */
+.ar-over {
+  position: fixed; z-index: 500; top: 66px; right: 16px; width: min(340px, 88vw);
+  background: rgba(8, 12, 28, .98);
+}
+
+/* 4. Kata-kata yang tampil bergantian mengikuti winner.mp3 */
+.ar-w-words {
+  min-height: 3.4em; max-width: 920px; display: flex; align-items: center; justify-content: center; text-align: center;
+  font-weight: 900; color: #fff; line-height: 1.15; overflow-wrap: anywhere;
+  font-size: clamp(1.4rem, 5vh, 3.2rem); font-family: var(--nt-hf, Georgia, serif);
+  text-shadow: 0 0 34px rgba(242, 210, 139, .55);
+}
+.ar-w-words.say { animation: arsay .6s cubic-bezier(.2, .9, .3, 1.2) both; }
+@keyframes arsay {
+  0%   { opacity: 0; transform: scale(.6); filter: blur(8px); }
+  60%  { opacity: 1; transform: scale(1.06); filter: blur(0); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@media (max-width: 767.98px) { .ar-over { top: 58px; right: 8px; } }
+@media (prefers-reduced-motion: reduce) { .ar-w-words.say { animation: none; } }

@@ -1,0 +1,54 @@
+/* NESTA-FASE37 - logo tanpa bingkai kaca + animasi berkilau (glossy). Tanpa style="" (CSP). */
+
+/* Pembungkus logo (dibuat oleh BrandService dan surat suara) */
+.logo-shine { position: relative; display: inline-flex; flex: 0 0 auto; line-height: 0; vertical-align: middle; }
+
+/* 1. Hapus semua bingkai / latar / bayangan kaca pada gambar logo */
+.logo-shine img,
+.brand-logo-img, .brand-logo-lg, .bl-logo {
+  border: 0 !important; outline: 0 !important; background: none !important; box-shadow: none !important;
+  padding: 0 !important; border-radius: 0 !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  object-fit: contain;
+}
+
+/* 2. Kilau: pita cahaya miring yang lewat di atas logo.
+   Bentuk kilau dipotong mengikuti bentuk logo (mask), jadi tidak muncul kotak.
+   Baru aktif setelah logo-shine.js menambahkan kelas "ready". */
+.logo-shine.ready::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, .95) 50%, transparent 62%);
+  background-size: 260% 100%; background-position: 130% 0; background-repeat: no-repeat;
+  -webkit-mask-image: var(--logo-url); mask-image: var(--logo-url);
+  -webkit-mask-size: contain; mask-size: contain;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: center; mask-position: center;
+  animation: logoshine 3.6s ease-in-out infinite;
+}
+.logo-shine img { animation: logoglow 3.6s ease-in-out infinite; }
+@keyframes logoshine { 0% { background-position: 130% 0; } 55%, 100% { background-position: -30% 0; } }
+@keyframes logoglow {
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(255, 255, 255, 0)); }
+  30%      { filter: drop-shadow(0 0 7px rgba(255, 236, 170, .7)) brightness(1.12); }
+}
+
+/* 3. Ukuran logo */
+/* Navbar / header (sebesar bulatan akun = 38px) */
+.brand-logo-img { height: 38px; width: auto; max-width: 120px; }
+/* Dashboard Pemilihan (Kepala Sekolah): sedikit lebih besar */
+.board-body .brand-logo-img { height: 56px; max-width: 170px; }
+/* Layar pembukaan hasil */
+.stage-body .brand-logo-img { height: 44px; }
+/* Halaman login */
+.brand-logos { gap: 18px; margin-bottom: 16px; }
+.brand-logo-lg { height: 96px; width: auto; max-width: 190px; }
+/* Surat suara: ukuran TIDAK diubah (tetap dari ballot-pramuka-fix.css), hanya bingkainya dihapus */
+.bl-head > .logo-shine { flex: 0 0 auto; }
+
+@media (max-width: 575.98px) {
+  .brand-logo-lg { height: 78px; max-width: 150px; }
+  .board-body .brand-logo-img { height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-shine.ready::after, .logo-shine img { animation: none !important; }
+}

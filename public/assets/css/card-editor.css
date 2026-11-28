@@ -1,0 +1,33 @@
+/* NESTA-FASE31 - tampilan editor geser bebas. Tanpa style="" di HTML karena diblokir CSP. */
+.vcard-editing { touch-action: none; -webkit-user-select: none; user-select: none; }
+.vcard-editing [data-role="logo"],
+.vcard-editing [data-role="title"],
+.vcard-editing [data-role="subtitle"],
+.vcard-editing [data-role="name"],
+.vcard-editing [data-role="meta"],
+.vcard-editing [data-role="election"],
+.vcard-editing [data-role="qr"],
+.vcard-editing [data-role="footer"] {
+  cursor: move; touch-action: none; outline: 1px dashed rgba(255, 255, 255, .5); outline-offset: 2px;
+}
+.vcard-editing .ce-sel { outline: 2px solid #38bdf8 !important; outline-offset: 2px; }
+
+.ce-handle {
+  position: absolute; z-index: 30; width: 16px; height: 16px; border-radius: 4px; cursor: nwse-resize; touch-action: none;
+  background: #38bdf8; border: 2px solid #ffffff; transform: translate(-50%, -50%); box-shadow: 0 2px 8px rgba(0, 0, 0, .6);
+}
+
+.ce-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.ce-chip {
+  padding: 4px 12px; border-radius: 99px; font-size: .8rem; font-weight: 600; cursor: pointer;
+  color: #dbe4f5; background: rgba(8, 13, 30, .85); border: 1px solid rgba(255, 255, 255, .25);
+}
+.ce-chip:hover { border-color: #7dd3fc; color: #fff; }
+.ce-chip.active { color: #fff; border-color: transparent; background: linear-gradient(135deg, #2563eb, #7c3aed); }
+
+.ce-tools { padding: 12px; margin-bottom: 4px; border-radius: 14px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .14); }
+.ce-sel-name { font-weight: 800; color: #7dd3fc; }
+.ce-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.ce-btns .btn.active { color: #fff; border-color: transparent; background: linear-gradient(135deg, #2563eb, #7c3aed); }
+.ce-out { font-variant-numeric: tabular-nums; color: #7dd3fc; }
+input.ce-color { width: 52px; height: 34px; padding: 2px; }

@@ -1,0 +1,53 @@
+/* NESTA-FASE04C - bentuk kartu login. Satuan em: 1em = 3.2mm saat dicetak, sehingga kartu = 85.6 x 54 mm. */
+.vcard {
+  position: relative; box-sizing: border-box; overflow: hidden;
+  width: 26.75em; height: 16.875em; font-size: 3.2mm; line-height: 1.25;
+  border-radius: .6em; background-color: #0b1020; color: #ffffff;
+  font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.vcard-portrait { width: 16.875em; height: 26.75em; }
+.vcard-bgimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vcard-overlay { position: absolute; inset: 0; }
+.vcard-body { position: relative; box-sizing: border-box; height: 100%; padding: 1em 1.1em; display: flex; flex-direction: column; }
+
+.vcard-head { display: flex; align-items: center; gap: .7em; padding-bottom: .6em; border-bottom-width: .12em; border-bottom-style: solid; border-bottom-color: #38bdf8; }
+.vcard-logo { height: 2.6em; max-width: 5em; object-fit: contain; }
+.vcard-title { font-weight: 800; font-size: 1.15em; letter-spacing: .06em; text-transform: uppercase; }
+.vcard-sub { font-size: .8em; opacity: .9; }
+
+.vcard-main { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: space-between; gap: 1em; padding: .5em 0; }
+.vcard-landscape.vcard-qr-left .vcard-main { flex-direction: row-reverse; }
+.vcard-portrait .vcard-main { flex-direction: column; justify-content: center; text-align: center; }
+.vcard-portrait.vcard-qr-left .vcard-main { flex-direction: column-reverse; }
+
+.vcard-info { flex: 1; min-width: 0; }
+.vcard-name { font-size: 1.25em; font-weight: 700; overflow-wrap: anywhere; }
+.vcard-meta { font-size: .9em; opacity: .9; margin-top: .2em; }
+.vcard-election { font-size: .78em; font-weight: 600; margin-top: .6em; color: #38bdf8; }
+
+.vcard-qr {
+  flex: 0 0 auto; box-sizing: border-box; width: 7.6em; height: 7.6em; padding: .35em;
+  background: #ffffff; border-radius: .4em; border-width: .15em; border-style: solid; border-color: #38bdf8;
+}
+.vcard-portrait .vcard-qr { width: 8.6em; height: 8.6em; }
+.vcard-qr svg, .vcard-qr img { display: block; width: 100%; height: 100%; }
+
+.vcard-foot { font-size: .62em; opacity: .9; text-align: center; padding-top: .5em; }
+
+/* Editor */
+.vcard-preview { display: flex; justify-content: center; }
+.vcard-preview .vcard { font-size: min(14px, 3.4vw); box-shadow: 0 10px 30px rgba(0, 0, 0, .4); }
+@media (min-width: 992px) { .card-sticky { position: sticky; top: 16px; } }
+
+/* Halaman cetak */
+@page { size: A4; margin: 6mm; }
+.print-body { background: #ffffff; }
+.vsheet { display: grid; gap: 3mm; justify-content: center; padding: 4mm 0; }
+.vsheet-landscape { grid-template-columns: repeat(2, 85.6mm); }
+.vsheet-portrait  { grid-template-columns: repeat(3, 54mm); }
+.vcard-cell { width: max-content; break-inside: avoid; outline: .1mm dashed #bbbbbb; }
+@media print {
+  .no-print { display: none !important; }
+  .vsheet { padding: 0; }
+}

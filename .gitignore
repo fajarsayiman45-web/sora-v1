@@ -1,0 +1,12 @@
+.env
+/vendor/
+/storage/uploads/*
+/storage/qr/*
+/storage/reports/*
+/storage/logs/*
+/storage/backups/*
+/storage/cache/*
+!.gitkeep
+Thumbs.db
+.DS_Store
+.vscode/

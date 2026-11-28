@@ -1,0 +1,310 @@
+꠹оᏒ⩜ - PETA PROJECT (2026-11-24 16:44)
+
+== FILE (path | KB | fase terakhir) ==
+app\Controllers\AppearanceController.php | 5.9 | fase 9
+app\Controllers\AuditController.php | 0.8 | fase 3
+app\Controllers\AuthController.php | 5.2 | fase 30
+app\Controllers\BackgroundController.php | 4.8 | fase 10
+app\Controllers\BackupController.php | 2.4 | fase 8
+app\Controllers\BoardController.php | 1.7 | fase 12
+app\Controllers\CandidateController.php | 10.4 | fase 4
+app\Controllers\CardController.php | 10.4 | fase 4
+app\Controllers\CategoryController.php | 5.2 | fase 4
+app\Controllers\CeremonyController.php | 6.9 | fase 22
+app\Controllers\DashboardController.php | 0.4 | fase 3
+app\Controllers\ElectionController.php | 9.7 | fase 4
+app\Controllers\ElectionVoterController.php | 8.7 | fase 5
+app\Controllers\LoginResetController.php | 2.1 | fase 30
+app\Controllers\MediaController.php | 1.3 | fase 7
+app\Controllers\MinutesController.php | 1.6 | fase 9
+app\Controllers\MonitorController.php | 1.1 | fase 6
+app\Controllers\ParticipantController.php | 1.5 | fase 15
+app\Controllers\PendingController.php | 3.1 | fase 12
+app\Controllers\PinController.php | 2.1 | fase 3
+app\Controllers\QrController.php | 1.7 | fase 6
+app\Controllers\ReportController.php | 3.1 | fase 8
+app\Controllers\ResetController.php | 2.1 | fase 19
+app\Controllers\ResultController.php | 3.9 | fase 22
+app\Controllers\SystemController.php | 1 | fase 8
+app\Controllers\UserController.php | 6.4 | fase 3
+app\Controllers\VoterController.php | 12.6 | fase 5
+app\Controllers\VotingController.php | 4.7 | fase 6
+app\Helpers\Icon.php | 3.7 | fase 14
+app\Helpers\Input.php | 1.5 | fase 4
+app\Helpers\Router.php | 2.1 | fase 2
+app\Helpers\View.php | 1 | fase 2
+app\Middleware\AuthMiddleware.php | 2.1 | fase 30
+app\Middleware\CsrfMiddleware.php | 0.4 | fase 2
+app\Middleware\RoleMiddleware.php | 0.6 | fase 2
+app\Models\Account.php | 3.7 | fase 3
+app\Models\AuditLog.php | 2.1 | fase 3
+app\Models\Candidate.php | 7.4 | fase 4
+app\Models\CardDesign.php | 5.2 | fase 4
+app\Models\Category.php | 2.7 | fase 4
+app\Models\Election.php | 8.7 | fase 4
+app\Models\User.php | 1.6 | fase 2
+app\Models\Vote.php | 0.2 | fase 0
+app\Models\Voter.php | 13.7 | fase 5
+app\Services\AreaBgService.php | 5.5 | fase 10
+app\Services\AuditService.php | 1.2 | fase 2
+app\Services\AuthService.php | 4.3 | fase 30
+app\Services\BackupService.php | 6.6 | fase 8
+app\Services\BoardService.php | 1.9 | fase 12
+app\Services\BrandService.php | 9.9 | fase 9
+app\Services\CardAssetService.php | 5.5 | fase 4
+app\Services\CeremonyService.php | 5.8 | fase 7
+app\Services\ElectionService.php | 1.9 | fase 4
+app\Services\MinutesService.php | 11.7 | fase 9
+app\Services\MonitorService.php | 2.7 | fase 6
+app\Services\ParticipantService.php | 3.2 | fase 15
+app\Services\PendingService.php | 4.5 | fase 12
+app\Services\QRService.php | 9.7 | fase 5
+app\Services\ReportService.php | 18.2 | fase 8
+app\Services\ResetService.php | 3.3 | fase 19
+app\Services\ResultService.php | 3.6 | fase 7
+app\Services\SessionGuard.php | 5.1 | fase 30
+app\Services\SettingService.php | 0.9 | fase 8
+app\Services\StatsService.php | 1.6 | fase 3
+app\Services\SystemCheckService.php | 6.3 | fase 8
+app\Services\UploadService.php | 3.9 | fase 4
+app\Services\VotingService.php | 5.4 | fase 6
+app\Views\appearance\index.php | 6.8 | fase 9
+app\Views\audit\index.php | 2.5 | fase 3
+app\Views\auth\change_password.php | 1.9 | fase 2
+app\Views\auth\login.php | 3.8 | fase 10
+app\Views\backgrounds\index.php | 3.9 | fase 10
+app\Views\backup\index.php | 3.6 | fase 8
+app\Views\board\index.php | 1.6 | fase 12
+app\Views\board\show.php | 7.5 | fase 13
+app\Views\candidates\form.php | 4.8 | fase 4
+app\Views\cards\edit.php | 8.9 | fase 4
+app\Views\cards\print.php | 0.8 | fase 4
+app\Views\cards\_card.php | 2.6 | fase 4
+app\Views\categories\form.php | 2.2 | fase 4
+app\Views\ceremony\index.php | 2.2 | fase 7
+app\Views\ceremony\stage.php | 7.6 | fase 7
+app\Views\dashboard\index.php | 13.7 | fase 30
+app\Views\elections\create.php | 0.5 | fase 4
+app\Views\elections\edit.php | 0.6 | fase 4
+app\Views\elections\index.php | 1.9 | fase 4
+app\Views\elections\show.php | 9.8 | fase 4
+app\Views\elections\_form.php | 4.1 | fase 4
+app\Views\errors\error.php | 0.3 | fase 2
+app\Views\evoters\add.php | 4.2 | fase 5
+app\Views\evoters\index.php | 8.9 | fase 5
+app\Views\layouts\auth.php | 0.9 | fase 2
+app\Views\layouts\board.php | 0.7 | fase 13
+app\Views\layouts\main.php | 6.7 | fase 30
+app\Views\layouts\print.php | 0.6 | fase 4
+app\Views\layouts\stage.php | 0.8 | fase 7
+app\Views\layouts\vote.php | 1.2 | fase 6
+app\Views\loginreset\index.php | 3.5 | fase 30
+app\Views\monitor\list.php | 4.5 | fase 15
+app\Views\monitor\show.php | 5.2 | fase 15
+app\Views\pending\index.php | 2 | fase 12
+app\Views\pending\show.php | 5.3 | fase 12
+app\Views\pin\form.php | 1.8 | fase 3
+app\Views\qr\print.php | 1.2 | fase 5
+app\Views\qr\status.php | 1.9 | fase 5
+app\Views\reports\index.php | 3 | fase 9
+app\Views\reset\index.php | 2.9 | fase 19
+app\Views\results\reveal.php | 3.8 | fase 22
+app\Views\results\show.php | 4.7 | fase 7
+app\Views\system\check.php | 2.3 | fase 8
+app\Views\users\create.php | 2.1 | fase 3
+app\Views\users\edit.php | 3.7 | fase 3
+app\Views\users\index.php | 2.1 | fase 3
+app\Views\voters\form.php | 2.3 | fase 5
+app\Views\voters\import.php | 1.8 | fase 5
+app\Views\voters\index.php | 5 | fase 5
+app\Views\voting\ballot.php | 7 | fase 17
+app\Views\voting\message.php | 0.5 | fase 11
+bootstrap\app.php | 1.1 | fase 0
+bootstrap\database.php | 0.5 | fase 0
+bootstrap\helpers.php | 0.8 | fase 0
+bootstrap\web.php | 1.7 | fase 2
+config\app.php | 0.3 | fase 0
+config\database.php | 0.3 | fase 0
+config\permissions.php | 0.4 | fase 0
+config\security.php | 0.5 | fase 0
+database\schema.sql | 11 | fase 0
+database\seeds\001_roles.sql | 0.5 | fase 0
+public\assets\css\admin.css | 1.5 | fase 3
+public\assets\css\app.css | 5 | fase 2
+public\assets\css\ballot-fit.css | 12.4 | fase 20
+public\assets\css\ballot-phone.css | 1.1 | fase 21
+public\assets\css\ballot-vis.css | 1.5 | fase 19
+public\assets\css\ballot.css | 6.7 | fase 11
+public\assets\css\board.css | 8.8 | fase 13
+public\assets\css\brand.css | 2.1 | fase 9
+public\assets\css\card.css | 2.9 | fase 4
+public\assets\css\ceremony.css | 4.2 | fase 7
+public\assets\css\dash.css | 11.2 | fase 14
+public\assets\css\elections.css | 1.1 | fase 4
+public\assets\css\live.css | 2.8 | fase 30
+public\assets\css\pending.css | 1.7 | fase 12
+public\assets\css\polish.css | 3.4 | fase 16
+public\assets\css\readable.css | 3.8 | fase 15
+public\assets\css\results.css | 2.1 | fase 7
+public\assets\css\reveal-fit.css | 2 | fase 25
+public\assets\css\reveal-fix.css | 1.1 | fase 26
+public\assets\css\reveal-grid.css | 2.1 | fase 24
+public\assets\css\reveal-say.css | 0.6 | fase 27
+public\assets\css\reveal-winner.css | 5.1 | fase 29
+public\assets\css\reveal.css | 8.6 | fase 22
+public\assets\css\scan.css | 1.3 | fase 10
+public\assets\css\scanfinger.css | 1.8 | fase 28
+public\assets\css\scanfix.css | 0.3 | fase 26
+public\assets\css\scanhand.css | 3.2 | fase 23
+public\assets\css\scanhold.css | 1.2 | fase 24
+public\assets\css\scanlock.css | 0.5 | fase 25
+public\assets\css\scanquiet.css | 0.3 | fase 27
+public\assets\css\system.css | 0.2 | fase 8
+public\assets\css\vote.css | 2 | fase 6
+public\assets\css\voters.css | 0.6 | fase 5
+public\assets\js\admin.js | 1.3 | fase 3
+public\assets\js\app.js | 1.7 | fase 2
+public\assets\js\appearance.js | 0.3 | fase 9
+public\assets\js\backgrounds.js | 0.4 | fase 10
+public\assets\js\board.js | 5.7 | fase 13
+public\assets\js\card.js | 3.3 | fase 4
+public\assets\js\ceremony.js | 14.7 | fase 28
+public\assets\js\live.js | 0.4 | fase 30
+public\assets\js\monitor.js | 2.9 | fase 15
+public\assets\js\pending.js | 0.5 | fase 12
+public\assets\js\results.js | 2.6 | fase 7
+public\assets\js\reveal.js | 22.7 | fase 29
+public\assets\js\scan.js | 6.2 | fase 10
+public\assets\js\vote.js | 9.3 | fase 20
+public\assets\js\voters.js | 1.3 | fase 5
+routes\api.php | 0.1 | fase 0
+routes\web.php | 13.2 | fase 4
+bin\backup.php | 0.8 | fase 8
+
+== RUTE (metode alamat -> controller) ==
+GET / -> AuthController@home
+GET /login -> AuthController@showLogin
+POST /login -> AuthController@login
+POST /logout -> AuthController@logout
+GET /password/change -> AuthController@showChangePassword
+POST /password/change -> AuthController@changePassword
+GET /dashboard -> DashboardController@index
+GET /users -> UserController@index
+GET /users/create -> UserController@create
+POST /users -> UserController@store
+GET /users/{id}/edit -> UserController@edit
+POST /users/{id}/update -> UserController@update
+POST /users/{id}/toggle -> UserController@toggle
+POST /users/{id}/reset-password -> UserController@resetPassword
+POST /users/{id}/clear-pin -> UserController@clearPin
+GET /audit -> AuditController@index
+GET /pin -> PinController@show
+POST /pin -> PinController@save
+GET /elections -> ElectionController@index
+GET /elections/create -> ElectionController@create
+POST /elections -> ElectionController@store
+GET /elections/{id} -> ElectionController@show
+GET /elections/{id}/edit -> ElectionController@edit
+POST /elections/{id}/update -> ElectionController@update
+POST /elections/{id}/status -> ElectionController@status
+POST /elections/{id}/delete -> ElectionController@destroy
+GET /elections/{id}/categories/create -> CategoryController@create
+POST /elections/{id}/categories -> CategoryController@store
+GET /elections/{id}/categories/{cid}/edit -> CategoryController@edit
+POST /elections/{id}/categories/{cid}/update -> CategoryController@update
+POST /elections/{id}/categories/{cid}/delete -> CategoryController@destroy
+GET /elections/{id}/categories/{cid}/options/create -> CandidateController@create
+POST /elections/{id}/categories/{cid}/options -> CandidateController@store
+GET /elections/{id}/options/{oid}/edit -> CandidateController@edit
+POST /elections/{id}/options/{oid}/update -> CandidateController@update
+POST /elections/{id}/options/{oid}/delete -> CandidateController@destroy
+GET /media/{name} -> MediaController@show
+GET /elections/{id}/card -> CardController@edit
+POST /elections/{id}/card -> CardController@save
+POST /elections/{id}/card/copy -> CardController@copy
+POST /elections/{id}/card/reset -> CardController@reset
+GET /elections/{id}/card/print -> CardController@printSample
+GET /elections/{id}/card.css -> CardController@css
+GET /cards/media/{name} -> CardController@media
+GET /voters -> VoterController@index
+GET /voters/create -> VoterController@create
+POST /voters -> VoterController@store
+GET /voters/import -> VoterController@importForm
+POST /voters/import -> VoterController@import
+GET /voters/template.csv -> VoterController@template
+GET /voters/{id}/edit -> VoterController@edit
+POST /voters/{id}/update -> VoterController@update
+POST /voters/{id}/toggle -> VoterController@toggle
+POST /voters/{id}/delete -> VoterController@destroy
+GET /elections/{id}/voters -> ElectionVoterController@index
+GET /elections/{id}/voters/add -> ElectionVoterController@addForm
+POST /elections/{id}/voters/add -> ElectionVoterController@add
+POST /elections/{id}/voters/{evid}/remove -> ElectionVoterController@remove
+POST /elections/{id}/qr/generate -> ElectionVoterController@generate
+GET /v/{token} -> QrController@landing
+GET /vote -> VotingController@ballot
+POST /vote -> VotingController@store
+GET /vote/done -> VotingController@done
+GET /elections/{id}/monitor -> MonitorController@show
+GET /elections/{id}/monitor.json -> MonitorController@data
+GET /ceremony -> CeremonyController@index
+GET /ceremony/{id} -> CeremonyController@stage
+POST /ceremony/{id}/authorize -> CeremonyController@authorize
+POST /ceremony/{id}/open -> CeremonyController@open
+GET /results/{id} -> ResultController@show
+GET /reports -> ReportController@index
+GET /reports/{id}/participation.pdf -> ReportController@participationPdf
+GET /reports/{id}/participation.xlsx -> ReportController@participationXlsx
+GET /reports/{id}/results.pdf -> ReportController@resultsPdf
+GET /reports/{id}/results.xlsx -> ReportController@resultsXlsx
+GET /backup -> BackupController@index
+POST /backup/create -> BackupController@create
+GET /backup/download/{name} -> BackupController@download
+POST /backup/delete/{name} -> BackupController@delete
+GET /system -> SystemController@index
+POST /system/school -> SystemController@saveSchool
+GET /theme.css -> AppearanceController@theme
+GET /brand/{name} -> AppearanceController@media
+GET /appearance -> AppearanceController@index
+POST /appearance -> AppearanceController@save
+POST /appearance/reset -> AppearanceController@reset
+GET /reports/{id}/minutes.pdf -> MinutesController@pdf
+GET /area.css -> BackgroundController@css
+GET /bg/{name} -> BackgroundController@media
+GET /backgrounds -> BackgroundController@index
+POST /backgrounds -> BackgroundController@save
+POST /backgrounds/reset -> BackgroundController@reset
+GET /pending -> PendingController@index
+GET /elections/{id}/pending -> PendingController@show
+GET /elections/{id}/pending.csv -> PendingController@csv
+GET /board -> BoardController@index
+GET /board/{id} -> BoardController@show
+GET /board/{id}/data -> BoardController@data
+GET /elections/{id}/participants -> ParticipantController@show
+GET /reset -> ResetController@index
+POST /reset/{id} -> ResetController@run
+GET /ceremony/{id}/replay -> CeremonyController@replay
+GET /login-reset -> LoginResetController@index
+POST /login-reset/{id} -> LoginResetController@reset
+POST /login-reset-all -> LoginResetController@resetAll
+
+== DATABASE (tabel: kolom) ==
+audit_logs: id,user_id,action,entity_type,entity_id,description,ip_address,user_agent,created_at
+backup_logs: id,file_name,file_size,status,created_by,created_at
+ballot_options: id,election_id,category_id,ballot_number,option_name,option_photo,vision,mission,is_active
+candidate_members: id,ballot_option_id,full_name,position,photo,class_name,biography
+card_designs: id,election_id,orientation,bg_color,text_color,accent_color,overlay_pct,background_path,logo_path,title,subtitle,footer_text,qr_side,show_name,show_class,show_nis,show_election,created_at,updated_at
+election_categories: id,election_id,category_name,category_type,sort_order,created_at
+election_designs: id,election_id,logo_path,background_path,banner_path,primary_color,secondary_color,created_at,updated_at
+election_settings: id,election_id,result_public,countdown_seconds,enable_scan_sound,enable_music,enable_effects,show_winner_anim,fullscreen_mode,updated_at
+election_voters: id,election_id,voter_id,created_at
+elections: id,election_code,election_name,election_type,description,start_at,end_at,status,created_by,created_at,updated_at
+login_attempts: id,identifier,attempt_type,ip_address,success,created_at
+qr_tokens: id,election_voter_id,token_hash,expires_at,revoked_at,created_at
+result_openings: id,election_id,authorized_by,opened_at,ip_address,status,note
+roles: id,role_code,role_name,description
+system_settings: id,setting_key,setting_value,updated_at
+users: id,role_id,full_name,username,email,password_hash,pin_hash,must_change_password,is_active,last_login_at,session_token,session_seen_at,created_at,updated_at
+voter_participation: id,election_voter_id,used_at,status
+voters: id,student_number,full_name,class_name,is_active
+votes: id,election_id,ballot_option_id,cast_hour
