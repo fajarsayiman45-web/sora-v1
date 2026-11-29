@@ -1,0 +1,35 @@
+/* SORA - pratinjau Berita Acara (panel kanan halaman Atur Berita Acara).
+   Semua kelas berawalan "mp-" supaya tidak bentrok dengan Bootstrap / app.css. */
+.mp-side{position:sticky;top:16px;display:flex;flex-direction:column;height:calc(100vh - 32px);min-height:420px}
+.mp-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:4px}
+.mp-h{font-size:1.3rem;font-weight:700;margin:0}
+.mp-hint{font-size:.85rem;opacity:.75;margin-bottom:8px}
+.mp-frame{flex:1;min-height:0;overflow:auto;background:#e6e9f1;border:1px solid #cfd5e3;border-radius:18px;padding:12px}
+
+/* kertas */
+.mp-paper{background:#fff;color:#111;font:14px/1.7 "Times New Roman",Georgia,serif;padding:32px 36px;min-height:100%}
+.mp-paper *{color:#111}
+.mp-uji{border:2px solid #d11;text-align:center;font:700 .85rem system-ui,sans-serif;padding:8px;margin-bottom:16px}
+.mp-paper .mp-uji{color:#d11}
+.mp-kop{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mp-mid{flex:1;text-align:center;font-weight:700;text-transform:uppercase;line-height:1.5}
+.mp-logo{height:auto;max-width:200px}
+.mp-ph{display:grid;place-items:center;border:1px dashed #999;font:.7rem system-ui,sans-serif}
+.mp-garis{border-top:3px solid #111;border-bottom:1px solid #111;height:5px;margin:8px 0 16px}
+.mp-judul{text-align:center;font-weight:700;font-size:1.1rem;text-decoration:underline;margin:0 0 8px}
+.mp-nomor{text-align:center;margin:0 0 10px}
+.mp-paper p{text-align:justify;margin:10px 0}
+.mp-paper table{width:100%;border-collapse:collapse;margin:8px 0 12px}
+.mp-paper td,.mp-paper th{border:1px solid #111;padding:4px 10px;text-align:left;background:transparent}
+.mp-paper th{background:#eee}
+.mp-paper .mp-r{text-align:right}
+.mp-kat{font-weight:700;margin:14px 0 2px}
+.mp-status{border:1px solid #555;padding:6px 10px;margin:10px 0}
+.mp-tgl{text-align:right;margin-top:18px}
+.mp-ttd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:center}
+.mp-col{min-width:0;overflow-wrap:anywhere}
+.mp-cell{margin-top:10px;font-size:.9rem;line-height:1.5}
+.mp-ttd .mp-one{grid-column:1 / -1}
+.mp-ttd .mp-sp{height:64px}
+
+@media (max-width:1199.98px){.mp-side{position:static;height:auto}.mp-frame{max-height:75vh}}

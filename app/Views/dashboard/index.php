@@ -1,19 +1,20 @@
-<?php // NESTA-FASE30
-$role   = (string) $user['role'];
-$u      = $stats['users'];
-$elec   = $stats['elections'];
-$elTotal  = array_sum($elec);
-$elActive = (int) ($elec['active'] ?? 0);
-$elClosed = (int) ($elec['closed'] ?? 0);
+<?php // NESTA-FASE40 - dashboard sebagai halaman pengenalan SORA (semua akun)
+$role      = (string) $user['role'];
+$u         = $stats['users'];
+$elec      = $stats['elections'];
+$elTotal   = array_sum($elec);
+$elActive  = (int) ($elec['active'] ?? 0);
+$elClosed  = (int) ($elec['closed'] ?? 0);
 $isPanitia = $role === 'admin';
 $ic = static fn(string $n, int $s = 22): string => \App\Helpers\Icon::svg($n, $s);
+$fmt = static fn(string $dt): string => date('d/m/Y H:i', strtotime($dt));
+$hasLogo = is_file(base_path('public/assets/images/sora-logo.png'));
 
 $hari  = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
 $bulan = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 $tanggal = $hari[(int) date('w')] . ', ' . date('j') . ' ' . $bulan[(int) date('n') - 1] . ' ' . date('Y');
-$fmt = static fn(string $dt): string => date('d/m/Y H:i', strtotime($dt));
 
-// ---- Panitia: hanya pemilihan yang sedang BERLANGSUNG ----
+// ---- Pemilihan berlangsung (Panitia, dengan tombol aksi) ----
 $liveRows = [];
 if ($isPanitia) {
     try {
@@ -22,156 +23,234 @@ if ($isPanitia) {
             $eid = (int) $er['id'];
             $sm  = \App\Services\PendingService::summary($eid);
             $liveRows[] = [
-                'id'      => $eid,
-                'code'    => (string) $er['election_code'],
-                'name'    => (string) $er['election_name'],
-                'status'  => (string) $er['status'],
-                'start'   => (string) $er['start_at'],
-                'end'     => (string) $er['end_at'],
-                'active'  => (int) $sm['active'],
-                'voted'   => (int) $sm['voted'],
-                'pending' => (int) $sm['pending'],
-                'pct'     => (float) $sm['pct'],
+                'id' => $eid, 'code' => (string) $er['election_code'], 'name' => \App\Models\Election::displayName($er),
+                'status' => (string) $er['status'], 'start' => (string) $er['start_at'], 'end' => (string) $er['end_at'],
+                'active' => (int) $sm['active'], 'voted' => (int) $sm['voted'], 'pending' => (int) $sm['pending'], 'pct' => (float) $sm['pct'],
             ];
         }
-    } catch (\Throwable $ex) {
-        $liveRows = [];
-    }
+    } catch (\Throwable $ex) { $liveRows = []; }
 }
 $sumActive  = (int) array_sum(array_column($liveRows, 'active'));
 $sumVoted   = (int) array_sum(array_column($liveRows, 'voted'));
 $sumPending = (int) array_sum(array_column($liveRows, 'pending'));
 $sumPct     = $sumActive > 0 ? round($sumVoted / $sumActive * 100, 1) : 0.0;
 
-// Kartu angka: [ikon, nilai, judul, penjelasan singkat, warna, alamat (null = tidak bisa diklik)]
-$statsRow = [
-    'super_admin' => [
-        ['users',      (string) ($u['admin'] ?? 0),          'Admin / Panitia',  'Akun panitia yang aktif',                   'blue',    null],
-        ['user-check', (string) ($u['kepala_sekolah'] ?? 0), 'Kepala Sekolah',   'Akun Kepala Sekolah yang aktif',            'violet',  null],
-        ['check',      (string) $elTotal,                    'Total pemilihan',  'Semua pemilihan yang pernah dibuat',        'teal',    null],
-        ['alert',      (string) $stats['failed24'],          'Gagal login (24 jam)', 'Percobaan masuk yang gagal. Makin banyak, makin perlu dicek', ((int) $stats['failed24'] > 0 ? 'amber' : 'emerald'), null],
-    ],
-    'admin' => [
-        ['activity', (string) count($liveRows), 'Pemilihan berlangsung', 'Pemilih bisa memilih saat ini',              'emerald', null],
-        ['users',    (string) $sumActive,       'Pemilih aktif',         'Total di pemilihan yang berlangsung',        'blue',    null],
-        ['check',    (string) $sumVoted,        'Sudah memilih',         $sumPct . '% dari seluruh pemilih aktif',     'teal',    null],
-        ['clock',    (string) $sumPending,      'Belum memilih',         'Klik untuk melihat daftarnya',               'amber',   '/pending'],
-    ],
-    'kepala_sekolah' => [
-        ['lock',     $stats['has_pin'] ? 'Sudah' : 'Belum', 'PIN rahasia', $stats['has_pin'] ? 'PIN siap dipakai membuka hasil' : 'Klik untuk membuat PIN', $stats['has_pin'] ? 'emerald' : 'amber', $stats['has_pin'] ? null : '/pin'],
-        ['activity', (string) $elActive,          'Sedang berlangsung',  'Pemilih sedang memberikan suara',     'blue',    null],
-        ['award',    (string) $elClosed,          'Siap dibuka',         'Sudah ditutup, hasil menunggu Anda',  'rose',    null],
-        ['check',    (string) $elTotal,           'Total pemilihan',     'Semua pemilihan yang pernah dibuat',  'teal',    null],
-    ],
-];
-
-// Kartu menu: [ikon, judul, penjelasan, alamat, warna]  (Panitia memakai daftar pemilihan berlangsung, bukan kartu menu)
-$menus = [
-    'super_admin' => [
-        ['check',      'Pemilihan',      'Buat pemilihan baru, atur kategori dan calon di surat suara.',  '/elections',   'blue'],
-        ['user-check', 'Akun Pengguna',  'Tambah akun panitia dan Kepala Sekolah, reset password.',       '/users',       'violet'],
-        ['refresh',    'Reset Login',    'Lepas login Panitia dan Kepala Sekolah yang tertahan di perangkat lain.', '/login-reset', 'orange'],
-        ['clipboard',  'Audit',          'Lihat siapa melakukan apa di sistem (login, perubahan, dll).',  '/audit',       'amber'],
-        ['file',       'Laporan',        'Unduh laporan partisipasi dan hasil dalam PDF atau Excel.',     '/reports',     'teal'],
-        ['database',   'Backup',         'Salin data ke berkas cadangan agar aman bila ada masalah.',     '/backup',      'emerald'],
-        ['server',     'Sistem',         'Cek kesiapan sebelum website dibuka untuk umum.',               '/system',      'rose'],
-        ['droplet',    'Tampilan',       'Atur logo, tagline, tema warna, dan identitas sekolah.',        '/appearance',  'orange'],
-        ['image',      'Latar Halaman',  'Ganti gambar latar tiap halaman (komputer dan HP).',            '/backgrounds', 'indigo'],
-        ['palette',    'Tema Ekskul',    'Pilih tema warna sesuai ekstrakurikuler (16 pilihan).',          '/ekskul-tema', 'violet'],
-    ],
-    'kepala_sekolah' => [
-        ['monitor', 'Dashboard Pemilihan', 'Layar penuh untuk proyektor: jadwal, partisipasi, dan calon.', '/board',    'blue'],
-        ['award',   'Pembukaan Hasil',     'Buka hasil dengan PIN rahasia, scan tangan, dan hitung mundur.', '/ceremony', 'rose'],
-        ['file',    'Laporan Hasil',       'Unduh hasil resmi setelah hasil dibuka (PDF dan Excel).',        '/reports',  'teal'],
-        ['lock',    'PIN Rahasia',         'Buat atau ganti PIN 6 angka untuk membuka hasil.',               '/pin',      'amber'],
-    ],
-];
-$tiles = $menus[$role] ?? [];
-$n     = count($tiles);
-$cols  = $n <= 4 ? 'c2' : (($n <= 6 || $n === 9) ? 'c3' : 'c4');
-
-// Pemilihan terkini (dari Fase 12) untuk panel samping Super Admin dan Kepala Sekolah.
-$live = [];
+// ---- Pemilihan terkini (Super Admin dan Kepala Sekolah) ----
+$recent = [];
 if (!$isPanitia) {
     try {
-        $live = \App\Services\PendingService::overview();
-        usort($live, static fn($a, $b) => (int) ($b['status'] === 'active') <=> (int) ($a['status'] === 'active'));
-        $live = array_slice($live, 0, 3);
-    } catch (\Throwable $ex) {
-        $live = [];
-    }
+        $recent = \App\Services\PendingService::overview();
+        usort($recent, static fn($a, $b) => (int) ($b['status'] === 'active') <=> (int) ($a['status'] === 'active'));
+        $recent = array_slice($recent, 0, 3);
+    } catch (\Throwable $ex) { $recent = []; }
 }
 $elBase = $role === 'kepala_sekolah' ? '/board/' : '/elections/';
 
-$steps = [
+// Angka sekilas: [nilai, judul, alamat atau null]
+$glance = [
+    'super_admin' => [
+        [(string) $elTotal, 'Pemilihan dibuat', null],
+        [(string) $elActive, 'Sedang berlangsung', null],
+        [(string) (($u['admin'] ?? 0) + ($u['kepala_sekolah'] ?? 0)), 'Akun panel aktif', null],
+    ],
+    'admin' => [
+        [(string) count($liveRows), 'Pemilihan berlangsung', '#aktif'],
+        [(string) $sumVoted . '/' . $sumActive, 'Sudah memilih', null],
+        [(string) $sumPending, 'Belum memilih', '/pending'],
+    ],
     'kepala_sekolah' => [
-        ['Buat PIN rahasia',        'Hanya Anda yang mengetahui PIN ini.'],
-        ['Tunggu pemilihan ditutup', 'Panitia menutup pemilihan setelah waktunya habis.'],
-        ['Buka hasil',              'Masukkan PIN, lalu tunggu scan dan hitung mundur.'],
-        ['Unduh laporan',           'Simpan hasil resmi dalam PDF atau Excel.'],
+        [$stats['has_pin'] ? 'Siap' : 'Belum', 'PIN rahasia', $stats['has_pin'] ? null : '/pin'],
+        [(string) $elActive, 'Sedang berlangsung', null],
+        [(string) $elClosed, 'Menunggu dibuka', null],
     ],
 ];
-?>
-<div class="dash"<?= $isPanitia ? ' data-live-refresh="30"' : '' ?>>
 
-  <section class="dash-head">
-    <div>
-      <?php if ($isPanitia): ?>
-        <h1 class="dash-title"><span class="grad">Monitoring</span> Pemilihan Berlangsung</h1>
-      <?php else: ?>
-        <h1 class="dash-title">Selamat datang, <span class="grad"><?= e($user['name']) ?></span></h1>
-      <?php endif; ?>
-      <div class="dash-sub">
+$intro = [
+    'super_admin'    => 'Anda mengatur seluruh sistem: pemilihan, akun, tampilan, dan keamanan.',
+    'admin'          => 'Anda menjalankan pemilihan di lapangan: pemilih, kartu QR, dan pemantauan partisipasi.',
+    'kepala_sekolah' => 'Anda memegang kunci hasil. Hasil hanya terbuka dengan PIN rahasia Anda.',
+];
+$cta = [
+    'super_admin'    => ['/elections', 'Kelola Pemilihan'],
+    'admin'          => ['#aktif', 'Lihat Pemilihan Berlangsung'],
+    'kepala_sekolah' => ['/board', 'Buka Dashboard Pemilihan'],
+];
+$ctaHref = $cta[$role][0] ?? '#aktif';
+$ctaHref = $ctaHref[0] === '#' ? $ctaHref : url($ctaHref);
+
+// Kartu "yang bisa dilakukan": [ikon, judul, penjelasan, alamat]
+$menus = [
+    'super_admin' => [
+        ['check',      'Pemilihan',     'Buat pemilihan, atur kategori dan calon di surat suara.',      '/elections'],
+        ['user-check', 'Akun Pengguna', 'Tambah akun panitia dan Kepala Sekolah, reset password.',      '/users'],
+        ['palette',    'Tema Ekskul',   'Ubah warna seluruh aplikasi sesuai ekstrakurikuler.',          '/ekskul-tema'],
+        ['droplet',    'Tampilan',      'Atur logo, identitas sekolah, dan latar halaman.',             '/appearance'],
+        ['file',       'Laporan',       'Unduh laporan partisipasi, hasil, dan berita acara.',          '/reports'],
+        ['database',   'Backup',        'Simpan cadangan data agar aman bila ada masalah.',             '/backup'],
+        ['server',     'Sistem',        'Periksa kesiapan sebelum website dibuka untuk umum.',          '/system'],
+        ['clipboard',  'Audit',         'Lihat siapa melakukan apa di sistem.',                         '/audit'],
+    ],
+    'admin' => [
+        ['check', 'Pemilihan',     'Lihat pemilihan, kategori, dan calon di surat suara.',     '/elections'],
+        ['users', 'Data Pemilih',  'Tambah siswa, impor CSV, dan terbitkan kartu QR.',         '/voters'],
+        ['clock', 'Belum Memilih', 'Pantau siapa yang belum memakai hak pilihnya.',            '/pending'],
+        ['file',  'Laporan',       'Unduh laporan partisipasi dan berita acara.',              '/reports'],
+    ],
+    'kepala_sekolah' => [
+        ['monitor', 'Dashboard Pemilihan', 'Layar penuh untuk proyektor: jadwal, partisipasi, calon.', '/board'],
+        ['award',   'Pembukaan Hasil',     'Buka hasil dengan PIN, scan, dan hitung mundur.',          '/ceremony'],
+        ['file',    'Laporan Hasil',       'Unduh hasil resmi dan berita acara setelah dibuka.',       '/reports'],
+        ['lock',    'PIN Rahasia',         'Buat atau ganti PIN 6 angka pembuka hasil.',               '/pin'],
+    ],
+];
+$tiles = $menus[$role] ?? [];
+
+$philosophy = [
+    ['S', 'Sistem',       'Sistem pemilihan digital yang terstruktur, mudah diakses, dan efisien.',                'grid'],
+    ['O', 'Organisasi',   'Wadah pemilihan bagi OSIS, MPK, dan seluruh ekstrakurikuler.',                          'users'],
+    ['R', 'Representasi', 'Mewakili suara dan pilihan siswa dalam menentukan pemimpin mereka.',                    'user-check'],
+    ['A', 'Aspirasi',     'Menyalurkan aspirasi, partisipasi, dan semangat demokrasi pelajar.',                    'activity'],
+];
+$why = [
+    ['clock', 'Cepat dan efisien',   'Tanpa surat suara kertas dan tanpa hitung manual. Siswa cukup scan QR, pilih, lalu kirim.'],
+    ['lock',  'Suara tetap rahasia', 'Satu kartu hanya untuk satu suara. Sistem tidak menyimpan siapa memilih siapa.'],
+    ['check', 'Adil dan transparan', 'Hasil terkunci sampai Kepala Sekolah membukanya dengan PIN. Setiap tindakan tercatat di audit.'],
+];
+$flow = [
+    ['Siapkan pemilihan', 'Panitia membuat kategori, calon, dan daftar pemilih.'],
+    ['Bagikan kartu QR',  'Setiap siswa menerima kartu dengan QR Code pribadi.'],
+    ['Siswa memilih',     'Scan QR, pilih calon di surat suara digital, kirim.'],
+    ['Hasil dibuka',      'Kepala Sekolah membuka hasil dengan PIN rahasia.'],
+];
+?>
+<link rel="stylesheet" href="<?= e(url('/assets/css/intro-dash.css')) ?>?v=42">
+
+<div class="sx"<?= $isPanitia ? ' data-live-refresh="30"' : '' ?>>
+
+  <!-- ================= HERO ================= -->
+  <section class="sx-hero sx-rv">
+    <div class="sx-hero-txt">
+      <div class="sx-chips-top">
         <span class="badge badge-role"><?= e(\App\Services\AuthService::roleLabel($role)) ?></span>
-        <?php if ($isPanitia): ?><span><?= e($user['name']) ?></span><?php endif; ?>
-        <span class="dash-date"><?= e($tanggal) ?></span>
+        <span class="sx-date"><?= e($tanggal) ?></span>
       </div>
+      <p class="sx-kicker">Halo, <?= e($user['name']) ?></p>
+      <h1 class="sx-h1">Satu platform untuk <span class="sx-grad">suara seluruh siswa</span></h1>
+      <p class="sx-lead">
+        <strong>SORA</strong> adalah sistem pemilihan digital sekolah untuk OSIS, MPK, dan seluruh ekstrakurikuler.
+        Aman, rahasia, dan hasilnya transparan.
+      </p>
+      <p class="sx-role"><?= e($intro[$role] ?? '') ?></p>
+      <div class="sx-cta">
+        <a class="btn btn-nesta btn-lg" href="<?= e($ctaHref) ?>"><?= e($cta[$role][1] ?? 'Mulai') ?></a>
+        <a class="btn btn-outline-light btn-lg" href="#filosofi">Kenali SORA</a>
+      </div>
+      <div class="sx-glance">
+        <?php foreach (($glance[$role] ?? []) as $g): ?>
+          <?php $tag = $g[2] !== null ? 'a' : 'div'; $href = $g[2] !== null ? ($g[2][0] === '#' ? $g[2] : url($g[2])) : ''; ?>
+          <<?= $tag ?> class="sx-gl"<?= $g[2] !== null ? ' href="' . e($href) . '"' : '' ?>>
+            <b><?= e($g[0]) ?></b><span><?= e($g[1]) ?></span>
+          </<?= $tag ?>>
+        <?php endforeach; ?>
+      </div>
+    </div>
+
+    <div class="sx-hero-art" aria-hidden="true">
+      <?php if ($hasLogo): ?>
+        <div class="sx-logo-card"><img src="<?= e(url('/assets/images/sora-logo.png')) ?>" alt="Logo SORA"></div>
+      <?php else: ?>
+        <svg class="sx-art" viewBox="0 0 320 300" focusable="false">
+          <defs>
+            <linearGradient id="sxg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22e5d3"/><stop offset="1" stop-color="#0b6fd6"/></linearGradient>
+            <linearGradient id="sxg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d8bf0"/><stop offset="1" stop-color="#0a3a8a"/></linearGradient>
+            <clipPath id="sxslot"><path d="M-20 -60H280V75H190L160 88L88 73H-20Z"/></clipPath>
+          </defs>
+          <circle cx="160" cy="160" r="135" fill="url(#sxg1)" opacity=".14"/>
+          <g transform="translate(45 30) scale(0.8984)">
+            <image href="<?= e(url('/assets/images/sora-kotak.png')) ?>" x="0" y="0" width="256" height="256"/>
+            <g clip-path="url(#sxslot)">
+              <g class="sx-card"><image href="<?= e(url('/assets/images/sora-surat.png')) ?>" x="0" y="0" width="256" height="256"/></g>
+            </g>
+          </g>
+        </svg>
+      <?php endif; ?>
     </div>
   </section>
 
-  <section class="dash-stats">
-    <?php foreach (($statsRow[$role] ?? []) as $s): ?>
-      <?php $tag = $s[5] !== null ? 'a' : 'div'; ?>
-      <<?= $tag ?> class="stat-card glass tone-<?= e($s[4]) ?>"<?= $s[5] !== null ? ' href="' . e(url($s[5])) . '"' : '' ?>>
-        <span class="stat-ico"><?= $ic($s[0], 24) ?></span>
-        <span class="stat-txt">
-          <span class="stat-value"><?= e($s[1]) ?></span>
-          <span class="stat-label"><?= e($s[2]) ?></span>
-          <span class="stat-hint"><?= e($s[3]) ?></span>
-        </span>
-      </<?= $tag ?>>
-    <?php endforeach; ?>
+  <!-- ================= FILOSOFI ================= -->
+  <section class="sx-sec sx-rv" id="filosofi">
+    <header class="sx-sec-head">
+      <p class="sx-kicker">Filosofi nama</p>
+      <h2 class="sx-h2">Apa arti <span class="sx-grad">SORA</span>?</h2>
+    </header>
+    <div class="sx-phil">
+      <?php foreach ($philosophy as $i => $p): ?>
+        <article class="sx-pcard sx-rv sx-d<?= $i ?>">
+          <span class="sx-letter"><?= e($p[0]) ?></span>
+          <h3><?= e($p[1]) ?></h3>
+          <p><?= e($p[2]) ?></p>
+        </article>
+      <?php endforeach; ?>
+    </div>
   </section>
 
-<?php if ($isPanitia): ?>
-  <section class="dash-body live-body">
-    <?php if (!$liveRows): ?>
-      <div class="live-empty glass">
-        <span class="live-empty-ico"><?= $ic('activity', 34) ?></span>
-        <h2 class="live-empty-title">Belum ada pemilihan yang berlangsung</h2>
-        <p class="live-empty-text">Pemilihan akan tampil di sini otomatis setelah berstatus Berlangsung. Halaman ini diperbarui tiap 30 detik.</p>
-      </div>
-    <?php else: ?>
-      <div class="live-list">
+  <!-- ================= MENGAPA ================= -->
+  <section class="sx-sec sx-rv">
+    <header class="sx-sec-head">
+      <p class="sx-kicker">Mengapa SORA dibuat</p>
+      <h2 class="sx-h2">Pemilihan yang lebih <span class="sx-grad">adil dan mudah</span></h2>
+    </header>
+    <div class="sx-why">
+      <?php foreach ($why as $i => $w): ?>
+        <article class="sx-wcard sx-rv sx-d<?= $i ?>">
+          <span class="sx-ico"><?= $ic($w[0], 26) ?></span>
+          <h3><?= e($w[1]) ?></h3>
+          <p><?= e($w[2]) ?></p>
+        </article>
+      <?php endforeach; ?>
+    </div>
+  </section>
+
+  <!-- ================= ALUR ================= -->
+  <section class="sx-sec sx-rv">
+    <header class="sx-sec-head">
+      <p class="sx-kicker">Cara kerja</p>
+      <h2 class="sx-h2">Empat langkah dari persiapan sampai hasil</h2>
+    </header>
+    <ol class="sx-flow">
+      <?php foreach ($flow as $i => $f): ?>
+        <li class="sx-rv sx-d<?= $i ?>"><span class="sx-no"><?= $i + 1 ?></span><strong><?= e($f[0]) ?></strong><span><?= e($f[1]) ?></span></li>
+      <?php endforeach; ?>
+    </ol>
+  </section>
+
+  <!-- ================= PEMILIHAN BERLANGSUNG ================= -->
+  <section class="sx-sec sx-rv" id="aktif">
+    <header class="sx-sec-head">
+      <p class="sx-kicker"><?= $isPanitia ? 'Sedang berlangsung' : 'Pemilihan terkini' ?></p>
+      <h2 class="sx-h2"><?= $isPanitia ? 'Pantau pemilihan yang berjalan' : 'Kondisi pemilihan saat ini' ?></h2>
+    </header>
+
+    <?php if ($isPanitia): ?>
+      <?php if (!$liveRows): ?>
+        <p class="sx-empty">Belum ada pemilihan yang berlangsung. Pemilihan tampil di sini otomatis setelah berstatus Berlangsung.</p>
+      <?php endif; ?>
+      <div class="sx-live">
         <?php foreach ($liveRows as $r): ?>
           <?php $id = (int) $r['id']; ?>
-          <article class="live-card glass tone-emerald">
-            <header class="live-head">
-              <div class="live-title"><?= e($r['name']) ?></div>
+          <article class="sx-lcard">
+            <div class="sx-lhead">
+              <strong><?= e($r['name']) ?></strong>
               <span class="badge <?= e(\App\Models\Election::statusBadge($r['status'])) ?>"><?= e(\App\Models\Election::statusLabel($r['status'])) ?></span>
-            </header>
-            <div class="live-meta"><code><?= e($r['code']) ?></code> &middot; <?= e($fmt($r['start'])) ?> s/d <?= e($fmt($r['end'])) ?></div>
-            <progress class="pg" max="100" value="<?= e((string) $r['pct']) ?>"></progress>
-            <div class="live-num">
-              <strong><?= (int) $r['voted'] ?></strong> dari <strong><?= (int) $r['active'] ?></strong> pemilih sudah memilih
-              (<strong><?= e((string) $r['pct']) ?>%</strong>) &middot; belum memilih: <strong><?= (int) $r['pending'] ?></strong>
             </div>
-            <div class="live-actions">
+            <div class="sx-lmeta"><code><?= e($r['code']) ?></code> &middot; <?= e($fmt($r['start'])) ?> s/d <?= e($fmt($r['end'])) ?></div>
+            <progress class="pg" max="100" value="<?= e((string) $r['pct']) ?>"></progress>
+            <div class="sx-lnum"><b><?= (int) $r['voted'] ?></b> dari <b><?= (int) $r['active'] ?></b> sudah memilih (<b><?= e((string) $r['pct']) ?>%</b>) &middot; belum: <b><?= (int) $r['pending'] ?></b></div>
+            <div class="sx-lact">
               <a class="btn btn-sm btn-nesta" href="<?= e(url('/elections/' . $id . '/monitor')) ?>">Monitoring</a>
               <a class="btn btn-sm btn-outline-light" href="<?= e(url('/elections/' . $id . '/voters')) ?>">Pemilih dan QR</a>
               <a class="btn btn-sm btn-outline-light" href="<?= e(url('/elections/' . $id . '/pending')) ?>">Belum Memilih</a>
               <a class="btn btn-sm btn-outline-light" href="<?= e(url('/results/' . $id)) ?>">Hasil</a>
-              <a class="btn btn-sm btn-outline-light" href="<?= e(url('/reports')) ?>">Laporan</a>
               <a class="btn btn-sm btn-outline-light" href="<?= e(url('/elections/' . $id . '/edit')) ?>">Ubah</a>
               <form method="post" action="<?= e(url('/elections/' . $id . '/status')) ?>" class="m-0"
                     data-confirm="Tutup pemilihan? Setelah ditutup tidak ada suara yang dapat masuk dan tidak bisa dibuka kembali.">
@@ -183,69 +262,41 @@ $steps = [
           </article>
         <?php endforeach; ?>
       </div>
-    <?php endif; ?>
-  </section>
-  <script src="<?= e(url('/assets/js/live.js')) ?>?v=30"></script>
-
-<?php else: ?>
-  <section class="dash-body">
-    <div class="dash-tiles <?= e($cols) ?>">
-      <?php foreach ($tiles as $t): ?>
-        <a class="tile tone-<?= e($t[4]) ?>" href="<?= e(url($t[3])) ?>">
-          <div class="tile-top">
-            <span class="tile-ico"><?= $ic($t[0], 28) ?></span>
-            <span class="tile-go"><?= $ic('chevron', 18) ?></span>
-          </div>
-          <h3 class="tile-title"><?= e($t[1]) ?></h3>
-          <p class="tile-desc"><?= e($t[2]) ?></p>
-        </a>
-      <?php endforeach; ?>
-    </div>
-
-    <aside class="dash-side">
-      <div class="side-card glass">
-        <div class="side-title"><?= $ic('activity', 16) ?> Pemilihan terkini</div>
-        <?php if (!$live): ?>
-          <p class="side-empty">Belum ada pemilihan yang dijadwalkan atau berlangsung.</p>
-        <?php endif; ?>
-        <?php foreach ($live as $r): ?>
-          <a class="el-item" href="<?= e(url($elBase . (int) $r['id'])) ?>">
-            <span class="el-row">
-              <span class="el-name"><?= e($r['name']) ?></span>
+    <?php else: ?>
+      <?php if (!$recent): ?><p class="sx-empty">Belum ada pemilihan yang dijadwalkan atau berlangsung.</p><?php endif; ?>
+      <div class="sx-live">
+        <?php foreach ($recent as $r): ?>
+          <a class="sx-lcard sx-lcard-link" href="<?= e(url($elBase . (int) $r['id'])) ?>">
+            <div class="sx-lhead">
+              <strong><?= e($r['name']) ?></strong>
               <span class="badge <?= e(\App\Models\Election::statusBadge($r['status'])) ?>"><?= e(\App\Models\Election::statusLabel($r['status'])) ?></span>
-            </span>
+            </div>
             <progress class="pg" max="100" value="<?= e((string) $r['pct']) ?>"></progress>
-            <span class="el-meta"><?= (int) $r['voted'] ?> dari <?= (int) $r['active'] ?> pemilih sudah memilih (<?= e((string) $r['pct']) ?>%)</span>
+            <div class="sx-lnum"><b><?= (int) $r['voted'] ?></b> dari <b><?= (int) $r['active'] ?></b> pemilih sudah memilih (<b><?= e((string) $r['pct']) ?>%</b>)</div>
           </a>
         <?php endforeach; ?>
       </div>
-
-      <?php if ($role === 'super_admin'): ?>
-        <div class="side-card glass side-grow">
-          <div class="side-title"><?= $ic('clipboard', 16) ?> Aktivitas terbaru
-            <a class="side-link" href="<?= e(url('/audit')) ?>">Semua</a></div>
-          <?php if (!$stats['recent']): ?><p class="side-empty">Belum ada aktivitas.</p><?php endif; ?>
-          <?php foreach (array_slice($stats['recent'], 0, 4) as $r): ?>
-            <div class="act-item">
-              <div class="act-row">
-                <span class="badge <?= e(\App\Models\AuditLog::badgeClass($r['action'])) ?>"><?= e($r['action']) ?></span>
-                <span class="act-time"><?= e(date('H:i d/m', strtotime((string) $r['created_at']))) ?></span>
-              </div>
-              <div class="act-desc"><strong><?= e($r['username'] ?? '-') ?></strong> &middot; <?= e(mb_strimwidth((string) ($r['description'] ?? ''), 0, 56, '...')) ?></div>
-            </div>
-          <?php endforeach; ?>
-        </div>
-      <?php else: ?>
-        <div class="side-card glass side-grow">
-          <div class="side-title"><?= $ic('check', 16) ?> Alur kerja singkat</div>
-          <ol class="steps">
-            <?php foreach (($steps[$role] ?? []) as $st): ?>
-              <li><strong><?= e($st[0]) ?></strong><span><?= e($st[1]) ?></span></li>
-            <?php endforeach; ?>
-          </ol>
-        </div>
-      <?php endif; ?>
-    </aside>
+    <?php endif; ?>
   </section>
-<?php endif; ?>
+
+  <!-- ================= YANG BISA DILAKUKAN ================= -->
+  <section class="sx-sec sx-rv">
+    <header class="sx-sec-head">
+      <p class="sx-kicker">Mulai dari sini</p>
+      <h2 class="sx-h2">Apa yang bisa Anda <span class="sx-grad">lakukan</span></h2>
+    </header>
+    <div class="sx-tiles">
+      <?php foreach ($tiles as $i => $t): ?>
+        <a class="sx-tile sx-rv sx-d<?= $i % 4 ?>" href="<?= e(url($t[3])) ?>">
+          <span class="sx-ico"><?= $ic($t[0], 24) ?></span>
+          <h3><?= e($t[1]) ?></h3>
+          <p><?= e($t[2]) ?></p>
+          <span class="sx-go"><?= $ic('chevron', 18) ?></span>
+        </a>
+      <?php endforeach; ?>
+    </div>
+  </section>
+
 </div>
+<script src="<?= e(url('/assets/js/intro-dash.js')) ?>?v=40"></script>
+<?php if ($isPanitia): ?><script src="<?= e(url('/assets/js/live.js')) ?>?v=31"></script><?php endif; ?>

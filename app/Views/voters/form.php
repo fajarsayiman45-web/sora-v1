@@ -12,11 +12,12 @@ $classVal = $hasOld ? old('class_name')     : (string) ($row['class_name'] ?? ''
       <h2 class="h4 mb-3"><?= $isEdit ? 'Ubah Pemilih' : 'Tambah Pemilih' ?></h2>
       <form method="post" action="<?= e(url($action)) ?>" novalidate>
         <?= csrf_field() ?>
+        <input type="hidden" name="return_to" value="<?= e($returnTo) ?>">
         <div class="mb-3">
-          <label for="student_number" class="form-label">NIS</label>
+          <label for="student_number" class="form-label">NISN/NIP <span class="text-secondary">(boleh kosong)</span></label>
           <input type="text" class="form-control" id="student_number" name="student_number" maxlength="30"
-                 value="<?= e($nisVal) ?>" required autofocus autocomplete="off">
-          <div class="form-text">3-30 karakter: huruf, angka, titik, strip, atau garis miring. Harus unik.</div>
+                 value="<?= e($nisVal) ?>" autofocus autocomplete="off">
+          <div class="form-text">Isi jika tersedia. Jika diisi, gunakan 3-30 karakter: huruf, angka, titik, strip, atau garis miring; nilainya harus unik.</div>
         </div>
         <div class="mb-3">
           <label for="full_name" class="form-label">Nama lengkap</label>
@@ -33,7 +34,7 @@ $classVal = $hasOld ? old('class_name')     : (string) ($row['class_name'] ?? ''
         </div>
         <div class="d-flex gap-2">
           <button type="submit" class="btn btn-nesta" data-loading-text="Menyimpan...">Simpan</button>
-          <a class="btn btn-outline-light" href="<?= e(url('/voters')) ?>">Batal</a>
+          <a class="btn btn-outline-light" href="<?= e(url($returnTo)) ?>">Batal</a>
         </div>
       </form>
     </div>

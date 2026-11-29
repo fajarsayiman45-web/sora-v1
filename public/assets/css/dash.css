@@ -1,5 +1,5 @@
 /* NESTA-FASE14 - dashboard satu layar dan menu ikon. Tanpa style="" di HTML karena diblokir CSP. */
-html { overflow-x: hidden; }
+html { overflow-x: clip; }
 .ico { display: block; flex: 0 0 auto; }
 
 /* ---------- Warna kartu ---------- */

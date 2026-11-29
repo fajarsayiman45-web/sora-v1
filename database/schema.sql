@@ -1,5 +1,5 @@
 -- =====================================================================
--- ꠹оᏒ⩜ - schema.sql (17 tabel)  MySQL 8 / InnoDB / utf8mb4
+-- ꠹оᏒ⩜ - schema.sql (18 tabel)  MySQL 8 / InnoDB / utf8mb4
 -- Aman dijalankan berulang kali (CREATE ... IF NOT EXISTS)
 -- =====================================================================
 CREATE DATABASE IF NOT EXISTS nesta_evoting CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -41,6 +41,7 @@ CREATE TABLE IF NOT EXISTS elections (
     start_at      DATETIME NOT NULL,
     end_at        DATETIME NOT NULL,
     status        ENUM('draft','scheduled','active','closed','published') NOT NULL DEFAULT 'draft',
+    is_demo       TINYINT(1) NOT NULL DEFAULT 0,
     created_by    INT UNSIGNED NOT NULL,
     created_at    DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at    DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -94,7 +95,7 @@ CREATE TABLE IF NOT EXISTS candidate_members (
 
 CREATE TABLE IF NOT EXISTS voters (
     id             INT UNSIGNED NOT NULL AUTO_INCREMENT,
-    student_number VARCHAR(30)  NOT NULL,
+    student_number VARCHAR(30)  NULL,
     full_name      VARCHAR(120) NOT NULL,
     class_name     VARCHAR(30)  NULL,
     is_active      TINYINT(1) NOT NULL DEFAULT 1,
@@ -144,10 +145,24 @@ CREATE TABLE IF NOT EXISTS votes (
     election_id      INT UNSIGNED NOT NULL,
     ballot_option_id INT UNSIGNED NOT NULL,
     cast_hour        DATETIME NOT NULL,
+    vote_source      ENUM('real','demo') NOT NULL DEFAULT 'real',
     PRIMARY KEY (id),
     KEY idx_votes_count (election_id, ballot_option_id),
     CONSTRAINT fk_votes_election FOREIGN KEY (election_id)      REFERENCES elections (id)      ON DELETE RESTRICT,
     CONSTRAINT fk_votes_option   FOREIGN KEY (ballot_option_id) REFERENCES ballot_options (id) ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS demo_vote_runs (
+    id            INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    election_id   INT UNSIGNED NOT NULL,
+    created_by    INT UNSIGNED NULL,
+    sample_votes  SMALLINT UNSIGNED NOT NULL,
+    results_json  JSON NOT NULL,
+    created_at    DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    KEY idx_demo_runs_election (election_id, id),
+    CONSTRAINT fk_demo_runs_election FOREIGN KEY (election_id) REFERENCES elections (id) ON DELETE CASCADE,
+    CONSTRAINT fk_demo_runs_user FOREIGN KEY (created_by) REFERENCES users (id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS result_openings (

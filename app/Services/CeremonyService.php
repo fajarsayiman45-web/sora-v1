@@ -17,7 +17,7 @@ final class CeremonyService
 
     public static function listForCeremony(): array
     {
-        $sql = "SELECT e.id, e.election_code, e.election_name, e.status, e.end_at,
+        $sql = "SELECT e.id, e.election_code, e.election_name, e.is_demo, e.status, e.end_at,
                   (SELECT COUNT(*) FROM voter_participation p JOIN election_voters ev ON ev.id = p.election_voter_id WHERE ev.election_id = e.id) AS voted,
                   (SELECT MAX(r.opened_at) FROM result_openings r WHERE r.election_id = e.id AND r.status = 'success') AS opened_at
                 FROM elections e WHERE e.status IN ('active', 'closed', 'published')

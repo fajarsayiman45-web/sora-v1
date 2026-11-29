@@ -29,7 +29,7 @@ final class BoardController
         }
         $eid = (int) $e['id'];
         View::render('board/show', [
-            'title'   => (string) $e['election_name'],
+            'title'   => Election::displayName($e),
             'e'       => $e,
             'cats'    => BoardService::categories($eid),
             'live'    => BoardService::live($e),

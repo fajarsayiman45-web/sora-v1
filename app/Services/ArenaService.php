@@ -86,7 +86,7 @@ final class ArenaService
             ];
         }
         return [
-            'mode' => $mode, 'election' => (string) $e['election_name'], 'code' => (string) $e['election_code'],
+            'mode' => $mode, 'election' => \App\Models\Election::displayName($e), 'code' => (string) $e['election_code'],
             'status' => (string) $e['status'], 'active' => (int) $t['active'], 'voted' => (int) $t['voted'], 'pct' => (float) $t['pct'],
             'closed' => self::fdt((string) $e['end_at']), 'opened' => $mode === 'count' ? ResultService::openedAt($eid) : null,
             'cats' => $cats, 'settings' => self::settings(),

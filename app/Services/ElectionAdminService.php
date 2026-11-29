@@ -6,18 +6,23 @@ namespace App\Services;
 
 use App\Models\Candidate;
 use App\Models\CardDesign;
+use App\Models\Election;
 
 /** Ubah, lanjutkan, dan hapus pemilihan (khusus Super Admin; hak akses diatur di routes/web.php). */
 final class ElectionAdminService
 {
     public static function all(): array
     {
-        $sql = "SELECT e.id, e.election_code, e.election_name, e.status, e.start_at, e.end_at,
+        $sql = "SELECT e.id, e.election_code, e.election_name, e.is_demo, e.status, e.start_at, e.end_at,
                   (SELECT COUNT(*) FROM election_voters ev WHERE ev.election_id = e.id) AS voter_count,
                   (SELECT COUNT(*) FROM voter_participation p JOIN election_voters ev ON ev.id = p.election_voter_id
                     WHERE ev.election_id = e.id) AS voted
-                FROM elections e ORDER BY e.created_at DESC, e.id DESC";
-        return db()->query($sql)->fetchAll();
+                FROM elections e
+                WHERE e.election_code <> :protected_code
+                ORDER BY e.created_at DESC, e.id DESC";
+        $st = db()->prepare($sql);
+        $st->execute(['protected_code' => Election::PRAMUKA_DEMO_ELECTION_CODE]);
+        return $st->fetchAll();
     }
 
     /** Memperpanjang masa berlaku QR bila waktu selesai diundur (QR tidak pernah dipendekkan). */
@@ -81,9 +86,71 @@ final class ElectionAdminService
         return null;
     }
 
+    /** Reset hanya pemilihan DEMO Pratama yang telah ditetapkan; konfigurasi dan materi calon tetap ada. */
+    public static function resetPramukaDemo(array $e): array
+    {
+        if (!Election::isPramukaDemo($e)) {
+            return ['ok' => false, 'message' => 'Reset hanya tersedia untuk pemilihan DEMO Pratama yang ditetapkan.'];
+        }
+
+        $eid = (int) $e['id'];
+        $pdo = db();
+        $pdo->beginTransaction();
+        try {
+            $lock = $pdo->prepare('SELECT election_code, is_demo FROM elections WHERE id = :e FOR UPDATE');
+            $lock->execute(['e' => $eid]);
+            $current = $lock->fetch();
+            if (!$current || !Election::isPramukaDemo($current)) {
+                $pdo->rollBack();
+                return ['ok' => false, 'message' => 'Pemilihan DEMO Pratama tidak ditemukan atau identitasnya berubah.'];
+            }
+
+            $votes = $pdo->prepare('DELETE FROM votes WHERE election_id = :e');
+            $votes->execute(['e' => $eid]);
+            $votesRemoved = $votes->rowCount();
+
+            $participation = $pdo->prepare(
+                'DELETE FROM voter_participation WHERE election_voter_id IN
+                 (SELECT id FROM election_voters WHERE election_id = :e)'
+            );
+            $participation->execute(['e' => $eid]);
+            $participationRemoved = $participation->rowCount();
+
+            $pdo->prepare('DELETE FROM result_openings WHERE election_id = :e')->execute(['e' => $eid]);
+            $pdo->prepare('DELETE FROM demo_vote_runs WHERE election_id = :e')->execute(['e' => $eid]);
+            $registrations = $pdo->prepare('DELETE FROM election_voters WHERE election_id = :e');
+            $registrations->execute(['e' => $eid]);
+            $votersRemoved = $registrations->rowCount();
+
+            $pdo->prepare('DELETE FROM system_settings WHERE setting_key = :k')
+                ->execute(['k' => 'arena_live_' . $eid]);
+            $pdo->prepare("UPDATE elections SET status = 'draft', is_demo = 1 WHERE id = :e")
+                ->execute(['e' => $eid]);
+            $pdo->commit();
+            CeremonySafe::disarm();
+
+            return [
+                'ok' => true,
+                'message' => '',
+                'votes_removed' => $votesRemoved,
+                'participation_removed' => $participationRemoved,
+                'voters_removed' => $votersRemoved,
+            ];
+        } catch (\Throwable $ex) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            error_log('[pramuka-demo-reset] ' . $ex->getMessage());
+            return ['ok' => false, 'message' => 'Reset gagal dan dibatalkan. Tidak ada data yang berubah.'];
+        }
+    }
+
     /** Menghapus pemilihan BESERTA suara, calon, daftar pemilih, QR, dan desain kartunya. Data master pemilih tidak ikut terhapus. */
     public static function delete(array $e): ?string
     {
+        if (Election::isPramukaDemo($e)) {
+            return 'Pemilihan DEMO Pratama dilindungi dan tidak dapat dihapus.';
+        }
         $eid    = (int) $e['id'];
         $photos = Candidate::photosOfElection($eid);
         $cards  = CardDesign::files($eid);

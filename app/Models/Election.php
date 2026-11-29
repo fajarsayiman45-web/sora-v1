@@ -6,6 +6,8 @@ namespace App\Models;
 
 final class Election
 {
+    public const PRAMUKA_DEMO_ELECTION_CODE = 'PEM-EA9BE6';
+
     public const STATUS_LABELS = [
         'draft'     => 'Draf',
         'scheduled' => 'Terjadwal',
@@ -39,6 +41,12 @@ final class Election
         return self::TYPE_LABELS[$t] ?? $t;
     }
 
+    public static function displayName(array $e): string
+    {
+        $name = (string) ($e['election_name'] ?? '');
+        return (int) ($e['is_demo'] ?? 0) === 1 ? 'DEMO - ' . $name : $name;
+    }
+
     public static function statusBadge(string $s): string
     {
         return [
@@ -50,13 +58,28 @@ final class Election
         ][$s] ?? 'text-bg-secondary';
     }
 
-    public static function all(): array
+    public static function all(bool $pramukaDemoLast = false): array
     {
+        $demoOrder = $pramukaDemoLast
+            ? "CASE WHEN e.election_code = '" . self::PRAMUKA_DEMO_ELECTION_CODE . "' THEN 1 ELSE 0 END, "
+            : '';
         $sql = 'SELECT e.*,
                   (SELECT COUNT(*) FROM ballot_options b WHERE b.election_id = e.id AND b.is_active = 1) AS option_count,
                   (SELECT COUNT(*) FROM election_voters ev WHERE ev.election_id = e.id) AS voter_count
-                FROM elections e ORDER BY e.created_at DESC, e.id DESC';
+                FROM elections e ORDER BY ' . $demoOrder . 'e.created_at DESC, e.id DESC';
         return db()->query($sql)->fetchAll();
+    }
+
+    public static function isPramukaDemo(array $election): bool
+    {
+        return (string) ($election['election_code'] ?? '') === self::PRAMUKA_DEMO_ELECTION_CODE;
+    }
+
+    public static function firstActiveId(): ?int
+    {
+        $st = db()->query("SELECT id FROM elections WHERE status = 'active' ORDER BY created_at DESC, id DESC LIMIT 1");
+        $id = $st->fetchColumn();
+        return $id === false ? null : (int) $id;
     }
 
     public static function find(int $id): ?array
@@ -183,8 +206,11 @@ final class Election
     /** Hanya pemilihan berstatus draft yang boleh dihapus. */
     public static function deleteDraft(int $id): bool
     {
-        $st = db()->prepare("DELETE FROM elections WHERE id = :id AND status = 'draft'");
-        $st->execute(['id' => $id]);
+        $st = db()->prepare(
+            "DELETE FROM elections
+             WHERE id = :id AND status = 'draft' AND election_code <> :protected_code"
+        );
+        $st->execute(['id' => $id, 'protected_code' => self::PRAMUKA_DEMO_ELECTION_CODE]);
         return $st->rowCount() === 1;
     }
 

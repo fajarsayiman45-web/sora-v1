@@ -14,6 +14,7 @@ $flashError = flash('error');
 <link href="<?= e(url('/assets/css/vote.css')) ?>" rel="stylesheet">
 <?= \App\Services\BrandService::head() ?>
 <link rel="stylesheet" href="<?= e(url('/assets/css/ballot-nx.css')) ?>?v=37">
+<link rel="stylesheet" href="<?= e(url('/assets/css/mobile-fix.css')) ?>?v=1">
 </head>
 <body class="vote-body">
 <header class="vote-top"><?= \App\Services\BrandService::navMarks() ?> <?= e(\App\Services\BrandService::APP_NAME) ?><?= \App\Services\BrandService::voteTag() ?></header>
@@ -25,7 +26,7 @@ $flashError = flash('error');
 </main>
 <?= \App\Services\BrandService::footer('page') ?>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="<?= e(url('/assets/js/vote.js')) ?>?v=20"></script>
-<script src="<?= e(url('/assets/js/ballot-nx.js')) ?>?v=37"></script>
+<script src="<?= e(url('/assets/js/vote.js')) ?>?v=21"></script>
+<script src="<?= e(url('/assets/js/ballot-nx.js')) ?>?v=38"></script>
 </body>
 </html>

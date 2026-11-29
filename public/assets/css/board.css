@@ -123,24 +123,33 @@ progress.bd-bar::-moz-progress-bar { background: linear-gradient(90deg, #38bdf8,
 
 /* ---------- Jendela visi dan misi ---------- */
 .bd-dialog {
-  width: min(92vw, 640px); max-height: 86vh; padding: 0; border: 1px solid rgba(255, 255, 255, .2);
-  border-radius: 22px; background: #0b1224; color: #e2e8f0;
+  width: min(92vw, 640px); max-height: 86vh; padding: 0;
+  border: 1px solid rgba(var(--nt-glow-rgb, 255, 255, 255), .58);
+  border-radius: var(--nt-r, 22px); background: var(--nt-panel, #0b1224) !important; color: #f8fafc !important;
 }
 .bd-dialog::backdrop { background: rgba(0, 0, 0, .72); }
-.bd-dlg-head { display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-bottom: 1px solid rgba(255, 255, 255, .12); }
+.bd-dlg-head {
+  display: flex; align-items: center; gap: 14px; padding: 18px 20px;
+  border-bottom: 1px solid rgba(var(--nt-glow-rgb, 255, 255, 255), .3);
+  background: linear-gradient(120deg, var(--nt-p, #2563eb), var(--nt-s, #7c3aed));
+}
 .bd-no-static {
   flex: 0 0 auto; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px;
-  font-size: 1.4rem; font-weight: 800; color: #fff; background: linear-gradient(135deg, #2563eb, #7c3aed);
+  font-size: 1.4rem; font-weight: 800; color: var(--nt-onps, #fff);
+  background: linear-gradient(135deg, var(--nt-p, #2563eb), var(--nt-s, #7c3aed));
 }
-.bd-dlg-cat { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: #7dd3fc; }
-.bd-dlg-name { font-family: Georgia, serif; font-size: 1.3rem; font-weight: 700; color: #fff; }
-.bd-dlg-body { max-height: 52vh; overflow: auto; padding: 14px 20px; line-height: 1.6; }
-.bd-dlg-body h4 { margin: 14px 0 4px; font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: #94a3b8; }
+.bd-dlg-cat { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--nt-glow, #7dd3fc); }
+.bd-dlg-name { font-family: var(--nt-hf, Georgia, serif); font-size: 1.3rem; font-weight: 700; color: #fff; }
+.bd-dlg-body { max-height: 52vh; overflow: auto; padding: 14px 20px; line-height: 1.6; color: #f8fafc !important; }
+.bd-dlg-body h4 { margin: 14px 0 4px; font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; color: var(--nt-glow2, #ffe08a) !important; }
+.bd-dlg-body .vm-li, .bd-dlg-body .vm-p, .bd-dlg-body .vm-t { color: #f8fafc !important; }
+.bd-dlg-body .vm-n { color: #211a0a !important; background: #ffe08a !important; border-color: #fff3c4 !important; }
 .bd-dlg-foot { margin: 0; padding: 12px 20px 18px; text-align: right; }
 
 @media (max-width: 900px) {
   .bd-top { flex-wrap: wrap; gap: 6px 12px; padding: 6px 12px; }
   .bd-headtext { flex-basis: 60%; }
+  .bd-tools { flex-wrap: wrap; }
   .bd-timer { display: none; }
   .bd-credit { display: none; }
 }

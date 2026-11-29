@@ -48,6 +48,7 @@ final class VoterController
             'row'     => null,
             'classes' => Voter::classes(),
             'action'  => '/voters',
+            'returnTo' => '/voters',
         ], 'main');
     }
 
@@ -55,8 +56,8 @@ final class VoterController
     {
         $errors = [];
         [$nis, $name, $class] = self::readForm($errors);
-        if (!$errors && Voter::numberExists($nis, null)) {
-            $errors[] = 'NIS ' . $nis . ' sudah terdaftar.';
+        if (!$errors && $nis !== null && Voter::numberExists($nis, null)) {
+            $errors[] = 'NISN/NIP ' . $nis . ' sudah terdaftar.';
         }
         if ($errors) {
             flash('error', implode("\n", $errors));
@@ -67,12 +68,17 @@ final class VoterController
             $id = Voter::create($nis, $name, $class);
         } catch (\Throwable $e) {
             error_log('[voter] ' . $e->getMessage());
-            flash('error', 'Data pemilih gagal disimpan. NIS mungkin sudah dipakai.');
+            flash('error', 'Data pemilih gagal disimpan. NISN/NIP mungkin sudah dipakai.');
             redirect('/voters/create');
         }
 
         unset($_SESSION['_old']);
-        AuditService::log('voter_created', 'voter', (string) $id, 'Menambah pemilih NIS ' . $nis);
+        AuditService::log(
+            'voter_created',
+            'voter',
+            (string) $id,
+            'Menambah pemilih' . ($nis !== null ? ' dengan NISN/NIP ' . $nis : ' tanpa NISN/NIP')
+        );
         flash('success', 'Pemilih ' . $name . ' ditambahkan.');
         redirect('/voters');
     }
@@ -80,25 +86,28 @@ final class VoterController
     public function edit(string $id): void
     {
         $row = $this->find($id);
+        $returnTo = self::returnTo(self::get('return_to', 100));
         View::render('voters/form', [
             'title'   => 'Ubah Pemilih',
             'row'     => $row,
             'classes' => Voter::classes(),
             'action'  => '/voters/' . (int) $row['id'] . '/update',
+            'returnTo' => $returnTo,
         ], 'main');
     }
 
     public function update(string $id): void
     {
         $row    = $this->find($id);
+        $returnTo = self::returnTo(Input::str('return_to'));
         $errors = [];
         [$nis, $name, $class] = self::readForm($errors);
-        if (!$errors && Voter::numberExists($nis, (int) $row['id'])) {
-            $errors[] = 'NIS ' . $nis . ' sudah dipakai pemilih lain.';
+        if (!$errors && $nis !== null && Voter::numberExists($nis, (int) $row['id'])) {
+            $errors[] = 'NISN/NIP ' . $nis . ' sudah dipakai pemilih lain.';
         }
         if ($errors) {
             flash('error', implode("\n", $errors));
-            redirect('/voters/' . (int) $row['id'] . '/edit');
+            redirect(self::editPath((int) $row['id'], $returnTo));
         }
 
         try {
@@ -106,13 +115,18 @@ final class VoterController
         } catch (\Throwable $e) {
             error_log('[voter] ' . $e->getMessage());
             flash('error', 'Perubahan gagal disimpan.');
-            redirect('/voters/' . (int) $row['id'] . '/edit');
+            redirect(self::editPath((int) $row['id'], $returnTo));
         }
 
         unset($_SESSION['_old']);
-        AuditService::log('voter_updated', 'voter', (string) $row['id'], 'Mengubah pemilih NIS ' . $nis);
+        AuditService::log(
+            'voter_updated',
+            'voter',
+            (string) $row['id'],
+            'Mengubah pemilih' . ($nis !== null ? ' dengan NISN/NIP ' . $nis : ' tanpa NISN/NIP')
+        );
         flash('success', 'Data pemilih disimpan.');
-        redirect('/voters');
+        redirect($returnTo);
     }
 
     public function toggle(string $id): void
@@ -124,7 +138,8 @@ final class VoterController
             $enable ? 'voter_activated' : 'voter_deactivated',
             'voter',
             (string) $row['id'],
-            ($enable ? 'Mengaktifkan' : 'Menonaktifkan') . ' pemilih NIS ' . $row['student_number']
+            ($enable ? 'Mengaktifkan' : 'Menonaktifkan') . ' pemilih'
+                . (!empty($row['student_number']) ? ' dengan NISN/NIP ' . $row['student_number'] : ' tanpa NISN/NIP')
         );
         flash('success', $row['full_name'] . ($enable ? ' diaktifkan.' : ' dinonaktifkan. Pemilih ini tidak dapat memilih.'));
         redirect('/voters');
@@ -137,8 +152,42 @@ final class VoterController
             flash('error', 'Pemilih sudah terdaftar di sebuah pemilihan sehingga tidak boleh dihapus. Nonaktifkan saja.');
             redirect('/voters');
         }
-        AuditService::log('voter_deleted', 'voter', (string) $row['id'], 'Menghapus pemilih NIS ' . $row['student_number']);
+        AuditService::log(
+            'voter_deleted',
+            'voter',
+            (string) $row['id'],
+            'Menghapus pemilih' . (!empty($row['student_number']) ? ' dengan NISN/NIP ' . $row['student_number'] : ' tanpa NISN/NIP')
+        );
         flash('success', 'Pemilih ' . $row['full_name'] . ' dihapus.');
+        redirect('/voters');
+    }
+
+    public function deleteAll(): void
+    {
+        if (Input::str('confirmation') !== 'HAPUS SEMUA PEMILIH') {
+            flash('error', 'Konfirmasi tidak sesuai. Tidak ada data yang dihapus.');
+            redirect('/voters');
+        }
+
+        try {
+            $counts = Voter::deleteAll();
+        } catch (\Throwable $e) {
+            error_log('[voter-delete-all] ' . $e->getMessage());
+            flash('error', 'Semua pemilih gagal dihapus. Transaksi dibatalkan dan data tetap utuh.');
+            redirect('/voters');
+        }
+
+        AuditService::log(
+            'voters_deleted_all',
+            'voter',
+            null,
+            'Menghapus semua pemilih: ' . $counts['voters'] . ' pemilih, ' . $counts['registrations'] . ' pendaftaran, '
+                . $counts['qr_tokens'] . ' QR, ' . $counts['participation'] . ' catatan partisipasi'
+        );
+        flash(
+            'success',
+            'Semua pemilih dihapus (' . $counts['voters'] . ' pemilih). Data suara dan hasil pemilihan tetap tersimpan.'
+        );
         redirect('/voters');
     }
 
@@ -156,7 +205,7 @@ final class VoterController
         session_write_close();
         header('Content-Type: text/csv; charset=utf-8');
         header('Content-Disposition: attachment; filename="template-pemilih.csv"');
-        echo "\xEF\xBB\xBF" . "nis;nama;kelas\r\n2025-0001;Contoh Siswa Satu;X IPA 1\r\n2025-0002;Contoh Siswa Dua;X IPS 2\r\n";
+        echo "\xEF\xBB\xBF" . "NISN/NIP;nama;kelas\r\n2025-0001;Contoh Siswa Satu;X IPA 1\r\n2025-0002;Contoh Siswa Dua;X IPS 2\r\n";
         exit;
     }
 
@@ -207,13 +256,13 @@ final class VoterController
                 $class = (string) $r['class'];
                 $problem = null;
                 if (!self::validNis($nis)) {
-                    $problem = 'NIS tidak valid (3-30 karakter: huruf, angka, titik, strip, garis miring)';
+                    $problem = 'NISN/NIP tidak valid (3-30 karakter: huruf, angka, titik, strip, garis miring)';
                 } elseif (mb_strlen($name) < 3 || mb_strlen($name) > 120) {
                     $problem = 'nama harus 3-120 karakter';
                 } elseif (mb_strlen($class) > 30) {
                     $problem = 'kelas maksimal 30 karakter';
                 } elseif (isset($seen[strtolower($nis)])) {
-                    $problem = 'NIS ' . $nis . ' muncul dua kali di berkas';
+                    $problem = 'NISN/NIP ' . $nis . ' muncul dua kali di berkas';
                 }
                 if ($problem !== null) {
                     $bad[] = 'Baris ' . (int) $r['line'] . ': ' . $problem . '.';
@@ -266,12 +315,23 @@ final class VoterController
         return is_string($v) ? mb_substr(trim($v), 0, $max) : '';
     }
 
+    private static function returnTo(string $path): string
+    {
+        return preg_match('#^/elections/[1-9][0-9]*/voters$#D', $path) ? $path : '/voters';
+    }
+
+    private static function editPath(int $id, string $returnTo): string
+    {
+        $path = '/voters/' . $id . '/edit';
+        return $returnTo === '/voters' ? $path : $path . '?return_to=' . rawurlencode($returnTo);
+    }
+
     private static function validNis(string $nis): bool
     {
         return (bool) preg_match('#^[A-Za-z0-9._/-]{3,30}$#', $nis);
     }
 
-    /** @return array{0:string,1:string,2:?string} */
+    /** @return array{0:?string,1:string,2:?string} */
     private static function readForm(array &$errors): array
     {
         $nis   = Input::str('student_number');
@@ -279,8 +339,8 @@ final class VoterController
         $class = (string) preg_replace('/\s+/u', ' ', Input::str('class_name'));
         $_SESSION['_old'] = ['student_number' => $nis, 'full_name' => $name, 'class_name' => $class];
 
-        if (!self::validNis($nis)) {
-            $errors[] = 'NIS 3-30 karakter: huruf, angka, titik, strip, atau garis miring.';
+        if ($nis !== '' && !self::validNis($nis)) {
+            $errors[] = 'NISN/NIP harus 3-30 karakter: huruf, angka, titik, strip, atau garis miring.';
         }
         $len = mb_strlen($name);
         if ($len < 3 || $len > 120) {
@@ -289,7 +349,7 @@ final class VoterController
         if (mb_strlen($class) > 30) {
             $errors[] = 'Kelas maksimal 30 karakter.';
         }
-        return [$nis, $name, $class !== '' ? $class : null];
+        return [$nis !== '' ? $nis : null, $name, $class !== '' ? $class : null];
     }
 
     /** @return array{rows:array<int,array<string,mixed>>,error:?string} */

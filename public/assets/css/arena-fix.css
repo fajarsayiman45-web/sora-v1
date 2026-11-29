@@ -5,6 +5,7 @@
   position: fixed; z-index: 500; top: 66px; right: 16px; width: min(340px, 88vw);
   background: rgba(8, 12, 28, .98);
 }
+.ar-over.pulse { animation: arslide .4s cubic-bezier(.22, 1, .36, 1) both; }
 
 /* 4. Kata-kata yang tampil bergantian mengikuti winner.mp3 */
 .ar-w-words {

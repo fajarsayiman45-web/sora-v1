@@ -103,6 +103,6 @@ final class ResultController
                 'options' => $opts,
             ];
         }
-        return ['election' => (string) $e['election_name'], 'cats' => $cats];
+        return ['election' => Election::displayName($e), 'cats' => $cats];
     }
 }

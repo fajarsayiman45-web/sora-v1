@@ -7,13 +7,13 @@
       <p class="text-secondary">Cara termudah memasukkan ratusan siswa sekaligus.</p>
       <ol class="mb-3">
         <li>Unduh <a href="<?= e(url('/voters/template.csv')) ?>">template CSV</a> lalu buka di Excel.</li>
-        <li>Isi 3 kolom: <code>nis</code>, <code>nama</code>, <code>kelas</code>. Satu siswa per baris. Baris judul boleh dibiarkan.</li>
+        <li>Isi 3 kolom: <code>NISN/NIP</code>, <code>nama</code>, <code>kelas</code>. Satu siswa per baris. Baris judul boleh dibiarkan.</li>
         <li>Simpan dengan <strong>Save As</strong>, jenis <strong>CSV (Comma delimited)</strong> atau <strong>CSV UTF-8</strong>.</li>
         <li>Unggah berkas di bawah ini.</li>
       </ol>
       <ul class="small text-secondary">
         <li>Maksimal 2000 baris dan 1 MB per berkas.</li>
-        <li>NIS yang sudah ada tidak dobel: nama dan kelasnya diperbarui.</li>
+        <li>NISN/NIP wajib diisi saat impor dan harus unik. NISN/NIP yang sudah ada tidak dobel: nama dan kelasnya diperbarui. Pemilih tanpa NISN/NIP dapat ditambahkan lewat formulir manual.</li>
         <li>Baris yang salah dilewati dan ditampilkan alasannya; baris yang benar tetap masuk.</li>
         <li>Pemisah kolom koma (,) atau titik koma (;) dikenali otomatis.</li>
       </ul>

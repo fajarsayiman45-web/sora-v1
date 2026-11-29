@@ -12,12 +12,12 @@ $filters = ['' => 'Semua', 'noqr' => 'Belum punya QR', 'hasqr' => 'Sudah punya Q
 ?>
 <link rel="stylesheet" href="<?= e(url('/assets/css/voters.css')) ?>">
 
-<div class="mb-3"><a class="small" href="<?= e(url('/elections/' . $id)) ?>">&larr; Kembali ke <?= e($e['election_name']) ?></a></div>
+<div class="mb-3"><a class="small" href="<?= e(url('/elections/' . $id)) ?>">&larr; Kembali ke <?= e(\App\Models\Election::displayName($e)) ?></a></div>
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
   <div>
     <h2 class="h3 mb-1">Pemilih dan QR Code</h2>
     <p class="text-secondary mb-0">
-      <?= e($e['election_name']) ?> &middot;
+      <?= e(\App\Models\Election::displayName($e)) ?> &middot;
       <span class="badge <?= e(\App\Models\Election::statusBadge($e['status'])) ?>"><?= e(\App\Models\Election::statusLabel($e['status'])) ?></span>
     </p>
   </div>
@@ -84,7 +84,7 @@ $filters = ['' => 'Semua', 'noqr' => 'Belum punya QR', 'hasqr' => 'Sudah punya Q
 <div class="glass p-3 mb-3">
   <form method="get" action="<?= e(url('/elections/' . $id . '/voters')) ?>" class="row g-2 align-items-center">
     <div class="col-md">
-      <input type="search" class="form-control" name="q" value="<?= e($q) ?>" maxlength="100" placeholder="Cari nama, NIS, atau kelas">
+      <input type="search" class="form-control" name="q" value="<?= e($q) ?>" maxlength="100" placeholder="Cari nama, NISN/NIP, atau kelas">
     </div>
     <div class="col-md-3">
       <select class="form-select" name="filter">
@@ -104,7 +104,7 @@ $filters = ['' => 'Semua', 'noqr' => 'Belum punya QR', 'hasqr' => 'Sudah punya Q
   <div class="small text-secondary mb-2 px-1"><?= (int) $total ?> pemilih. Halaman <?= (int) $page ?> dari <?= (int) $pages ?>.</div>
   <div class="table-responsive">
     <table class="table table-nesta table-sm align-middle mb-0">
-      <thead><tr><th>NIS</th><th>Nama</th><th>Kelas</th><th>QR Code</th><th></th></tr></thead>
+      <thead><tr><th>NISN/NIP</th><th>Nama</th><th>Kelas</th><th>QR Code</th><th></th></tr></thead>
       <tbody>
       <?php if (!$rows): ?>
         <tr><td colspan="5" class="text-center text-secondary py-4">
@@ -112,9 +112,9 @@ $filters = ['' => 'Semua', 'noqr' => 'Belum punya QR', 'hasqr' => 'Sudah punya Q
         </td></tr>
       <?php endif; ?>
       <?php foreach ($rows as $r): ?>
-        <?php $evid = (int) $r['ev_id']; $voted = (int) $r['has_voted'] === 1; $hasQr = $r['qr_at'] !== null; ?>
+        <?php $evid = (int) $r['ev_id']; $voterId = (int) $r['voter_id']; $voted = (int) $r['has_voted'] === 1; $hasQr = $r['qr_at'] !== null; ?>
         <tr>
-          <td><code><?= e($r['student_number']) ?></code></td>
+          <td><code><?= e($r['student_number'] ?? '-') ?></code></td>
           <td><?= e($r['full_name']) ?><?= (int) $r['is_active'] === 1 ? '' : ' <span class="badge text-bg-secondary">Nonaktif</span>' ?></td>
           <td><?= e($r['class_name'] ?? '-') ?></td>
           <td>
@@ -123,6 +123,7 @@ $filters = ['' => 'Semua', 'noqr' => 'Belum punya QR', 'hasqr' => 'Sudah punya Q
             <?php else: ?><span class="badge text-bg-warning">Belum ada QR</span><?php endif; ?>
           </td>
           <td class="text-end text-nowrap">
+            <a class="btn btn-sm btn-outline-light" href="<?= e(url('/voters/' . $voterId . '/edit')) ?>?return_to=<?= rawurlencode('/elections/' . $id . '/voters') ?>">Ubah</a>
             <?php if ($open && !$voted): ?>
               <?php if ((int) $r['is_active'] === 1): ?>
                 <form method="post" action="<?= e(url('/elections/' . $id . '/qr/generate')) ?>" class="d-inline" data-copy-base

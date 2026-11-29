@@ -4,11 +4,11 @@ $v   = $design;
 $ver = rawurlencode((string) $v['updated_at']);
 $chk = static fn(string $k): string => (int) $v[$k] === 1 ? ' checked' : '';
 ?>
-<link rel="stylesheet" href="<?= e(url('/assets/css/card.css')) ?>">
-<link rel="stylesheet" href="<?= e(url('/assets/css/card-editor.css')) ?>?v=31">
+<link rel="stylesheet" href="<?= e(url('/assets/css/card.css')) ?>?v=3">
+<link rel="stylesheet" href="<?= e(url('/assets/css/card-editor.css')) ?>?v=33">
 <link rel="stylesheet" href="<?= e(url('/elections/' . $id . '/card.css')) ?>?v=<?= e($ver) ?>">
 
-<div class="mb-3"><a class="small" href="<?= e(url('/elections/' . $id)) ?>">&larr; Kembali ke <?= e($e['election_name']) ?></a></div>
+<div class="mb-3"><a class="small" href="<?= e(url('/elections/' . $id)) ?>">&larr; Kembali ke <?= e(\App\Models\Election::displayName($e)) ?></a></div>
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
   <div>
     <h2 class="h3 mb-1">Desain Kartu Login</h2>
@@ -32,7 +32,7 @@ $chk = static fn(string $k): string => (int) $v[$k] === 1 ? ' checked' : '';
         ?>
       </div>
       <p class="small text-secondary mt-3 mb-0">
-        Nama, kelas, NIS, dan QR di atas hanya contoh. Kartu asli dibuat otomatis untuk tiap pemilih di Fase 05.
+        Nama, kelas, NISN/NIP, dan QR di atas hanya contoh. Kartu asli dibuat otomatis untuk tiap pemilih di Fase 05.
         Ukuran cetak kartu: 85.6 x 54 mm (seperti kartu ATM/KTP).
       </p>
     </div>
@@ -57,7 +57,7 @@ $chk = static fn(string $k): string => (int) $v[$k] === 1 ? ' checked' : '';
       </div>
       <div id="ce-body" hidden>
         <div class="ce-chips">
-          <?php foreach (['logo' => 'Logo', 'title' => 'Judul', 'subtitle' => 'Sub judul', 'name' => 'Nama pemilih', 'meta' => 'Kelas / NIS', 'election' => 'Nama pemilihan', 'qr' => 'QR Code', 'footer' => 'Catatan bawah'] as $rk => $rl): ?>
+          <?php foreach (['logo' => 'Logo', 'photo2' => 'Foto 2', 'title' => 'Judul', 'subtitle' => 'Sub judul', 'name' => 'Nama pemilih', 'meta' => 'Kelas / NISN/NIP', 'election' => 'Nama pemilihan', 'qr' => 'QR Code', 'footer' => 'Catatan bawah'] as $rk => $rl): ?>
             <button type="button" class="ce-chip" data-role="<?= e($rk) ?>"><?= e($rl) ?></button>
           <?php endforeach; ?>
         </div>
@@ -178,6 +178,17 @@ $chk = static fn(string $k): string => (int) $v[$k] === 1 ? ' checked' : '';
           <input type="file" class="form-control" id="logo" name="logo" accept="image/jpeg,image/png,image/webp">
           <div class="form-text">Disarankan PNG berlatar transparan. Maksimal 3 MB.</div>
         </div>
+        <div class="mt-3">
+          <label for="photo2" class="form-label">Foto 2</label>
+          <?php if ($v['photo2_path']): ?>
+            <div class="form-check mb-2">
+              <input class="form-check-input" type="checkbox" id="remove_photo2" name="remove_photo2" value="1">
+              <label class="form-check-label" for="remove_photo2">Hapus Foto 2 yang sekarang</label>
+            </div>
+          <?php endif; ?>
+          <input type="file" class="form-control" id="photo2" name="photo2" accept="image/jpeg,image/png,image/webp">
+          <div class="form-text">JPG, PNG, atau WEBP, maksimal 3 MB. Foto akan tampil sebagai gambar tambahan pada kartu.</div>
+        </div>
       </div>
 
       <div class="glass p-4 mb-3">
@@ -199,7 +210,7 @@ $chk = static fn(string $k): string => (int) $v[$k] === 1 ? ' checked' : '';
 
       <div class="glass p-4 mb-3">
         <h3 class="h5 mb-3">Data pemilih yang tampil</h3>
-        <?php foreach (['show_name' => 'Nama pemilih', 'show_class' => 'Kelas', 'show_nis' => 'NIS', 'show_election' => 'Nama pemilihan'] as $k => $label): ?>
+        <?php foreach (['show_name' => 'Nama pemilih', 'show_class' => 'Kelas', 'show_nis' => 'NISN/NIP', 'show_election' => 'Nama pemilihan'] as $k => $label): ?>
           <div class="form-check form-switch mb-2">
             <input class="form-check-input" type="checkbox" role="switch" id="<?= e($k) ?>" name="<?= e($k) ?>" value="1"<?= $chk($k) ?>>
             <label class="form-check-label" for="<?= e($k) ?>"><?= e($label) ?></label>
@@ -222,7 +233,7 @@ $chk = static fn(string $k): string => (int) $v[$k] === 1 ? ' checked' : '';
           <div class="input-group">
             <select class="form-select" id="source_id" name="source_id">
               <?php foreach ($sources as $s): ?>
-                <option value="<?= (int) $s['id'] ?>"><?= e($s['election_name']) ?></option>
+                <option value="<?= (int) $s['id'] ?>"><?= e(\App\Models\Election::displayName($s)) ?></option>
               <?php endforeach; ?>
             </select>
             <button type="submit" class="btn btn-outline-light">Salin</button>
@@ -243,5 +254,5 @@ $chk = static fn(string $k): string => (int) $v[$k] === 1 ? ' checked' : '';
   </div>
 </div>
 
-<script src="<?= e(url('/assets/js/card.js')) ?>"></script>
-<script src="<?= e(url('/assets/js/card-editor.js')) ?>?v=31"></script>
+<script src="<?= e(url('/assets/js/card.js')) ?>?v=3"></script>
+<script src="<?= e(url('/assets/js/card-editor.js')) ?>?v=33"></script>

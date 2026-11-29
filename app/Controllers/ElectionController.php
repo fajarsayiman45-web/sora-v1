@@ -10,15 +10,120 @@ use App\Models\Candidate;
 use App\Models\Election;
 use App\Services\AuditService;
 use App\Services\ElectionService;
+use App\Services\ElectionAdminService;
+use App\Services\ElectionCopyService;
+use App\Services\DemoElectionService;
 use App\Services\UploadService;
 
 final class ElectionController
 {
+    public function active(): void
+    {
+        $id = Election::firstActiveId();
+        if ($id === null) {
+            redirect('/elections');
+        }
+        redirect('/elections/' . $id);
+    }
+
+    public function copy(string $id): void
+    {
+        $source = $this->find($id);
+        if (!in_array((string) $source['status'], ['draft', 'active', 'closed', 'published'], true)) {
+            flash('error', 'Salin hanya tersedia untuk pemilihan Draf, Berlangsung, atau Selesai.');
+            redirect('/elections');
+        }
+
+        try {
+            $copyId = ElectionCopyService::copy((int) $source['id'], (int) auth_user()['id']);
+        } catch (\Throwable $ex) {
+            error_log('[election-copy] ' . $ex->getMessage());
+            flash('error', 'Salin pemilihan gagal. Periksa kelengkapan data dan foto calon, lalu coba lagi.');
+            redirect('/elections');
+        }
+
+        AuditService::log(
+            'election_copied',
+            'election',
+            (string) $copyId,
+            'Menyalin ' . $source['election_code'] . ' menjadi pemilihan Draf ' . Election::displayName($source)
+        );
+        flash('success', 'Salinan dibuat sebagai Draf. Daftar pemilih ikut disalin; QR perlu diterbitkan ulang dan suara tidak disalin.');
+        redirect('/elections/' . $copyId);
+    }
+
+    public function randomizeDemoElection(string $id): void
+    {
+        $e = $this->find($id);
+        if ((string) $e['status'] !== 'active' || (int) ($e['is_demo'] ?? 0) !== 1) {
+            flash('error', 'Pengacakan hanya tersedia untuk pemilihan DEMO yang sedang berlangsung.');
+            redirect('/elections/' . (int) $e['id']);
+        }
+
+        try {
+            $result = DemoElectionService::randomize((int) $e['id']);
+        } catch (\App\Services\DemoElectionException $ex) {
+            flash('error', $ex->getMessage());
+            redirect('/elections/' . (int) $e['id']);
+        } catch (\Throwable $ex) {
+            error_log('[demo-election] ' . $ex->getMessage());
+            flash('error', 'Suara DEMO gagal diacak. Data suara yang sudah ada tidak diubah.');
+            redirect('/elections/' . (int) $e['id']);
+        }
+
+        AuditService::log(
+            'demo_election_votes_generated',
+            'election',
+            (string) $e['id'],
+            'Mengacak suara DEMO untuk ' . $result['voted'] . ' dari ' . $result['voters']
+                . ' pemilih; ' . $result['unvoted'] . ' disisakan belum memilih pada '
+                . $result['categories'] . ' kategori'
+        );
+        flash(
+            'success',
+            'Suara DEMO berhasil diacak untuk ' . $result['voted'] . ' dari ' . $result['voters']
+                . ' pemilih aktif; ' . $result['unvoted'] . ' disisakan belum memilih. '
+                . 'Pengacakan ulang mengganti hasil DEMO sebelumnya.'
+        );
+        redirect('/elections/' . (int) $e['id']);
+    }
+
+    public function resetPramukaDemo(string $id): void
+    {
+        $e = $this->find($id);
+        if (!Election::isPramukaDemo($e)) {
+            abort(404, 'Pemilihan demo Pratama tidak ditemukan.');
+        }
+
+        $result = ElectionAdminService::resetPramukaDemo($e);
+        if (!$result['ok']) {
+            flash('error', $result['message']);
+            redirect('/elections');
+        }
+
+        AuditService::log(
+            'pramuka_demo_reset',
+            'election',
+            (string) $e['id'],
+            'DEMO Pratama dikembalikan ke Draf; ' . $result['votes_removed'] . ' suara, '
+                . $result['participation_removed'] . ' partisipasi, dan '
+                . $result['voters_removed'] . ' pendaftaran pemilih dihapus.'
+        );
+        flash(
+            'success',
+            'Pemilihan DEMO Pratama dikembalikan ke Draf. '
+                . $result['votes_removed'] . ' suara, '
+                . $result['voters_removed'] . ' pendaftaran pemilih, QR, dan riwayat hasil direset. '
+                . 'Data calon, spanduk, dan flyer tetap dipertahankan.'
+        );
+        redirect('/elections');
+    }
+
     public function index(): void
     {
         View::render('elections/index', [
             'title'     => 'Pemilihan',
-            'elections' => Election::all(),
+            'elections' => Election::all(true),
         ], 'main');
     }
 
@@ -74,12 +179,13 @@ final class ElectionController
         $row     = $this->find($id);
         $options = Candidate::options((int) $row['id']);
         View::render('elections/show', [
-            'title'    => $row['election_name'],
+            'title'    => Election::displayName($row),
             'e'        => $row,
             'options'  => $options,
             'categories' => \App\Models\Category::forElection((int) $row['id']),
             'ready'    => Election::readiness($row, $options),
             'settings' => Election::settings((int) $row['id']),
+            'demoGenerated' => DemoElectionService::hasGenerated((int) $row['id']),
         ], 'main');
     }
 
@@ -126,7 +232,8 @@ final class ElectionController
         if (!$lock['end'] && $row['status'] === 'active' && $end !== null && $end->getTimestamp() <= time()) {
             $errors[] = 'Waktu selesai pemilihan yang sedang berlangsung harus di masa depan.';
         }
-        $settings = $lock['settings'] ? Election::settings((int) $row['id']) : self::readSettings($errors);
+        $settingsAreReadOnly = $lock['settings'] || (auth_user()['role'] ?? '') === 'admin';
+        $settings = $settingsAreReadOnly ? Election::settings((int) $row['id']) : self::readSettings($errors);
 
         if ($errors) {
             flash('error', implode("\n", $errors));
@@ -153,10 +260,16 @@ final class ElectionController
     public function status(string $id): void
     {
         $row = $this->find($id);
-        $err = ElectionService::transition($row, Input::str('to'));
+        $to = Input::str('to');
+        $mode = $to === 'scheduled' ? Input::str('mode') : null;
+        $err = ElectionService::transition($row, $to, $mode);
         if ($err !== null) {
+            if ($to === 'scheduled') {
+                $_SESSION['_schedule_mode'] = $mode;
+            }
             flash('error', $err);
         } else {
+            unset($_SESSION['_schedule_mode']);
             flash('success', 'Status pemilihan diperbarui.');
         }
         redirect('/elections/' . (int) $row['id']);
@@ -165,6 +278,10 @@ final class ElectionController
     public function destroy(string $id): void
     {
         $row = $this->find($id);
+        if (Election::isPramukaDemo($row)) {
+            flash('error', 'Pemilihan DEMO Pratama dilindungi dan tidak dapat dihapus.');
+            redirect('/elections/' . (int) $row['id']);
+        }
         if ($row['status'] !== 'draft') {
             flash('error', 'Hanya pemilihan berstatus Draf yang boleh dihapus.');
             redirect('/elections/' . (int) $row['id']);
@@ -178,7 +295,7 @@ final class ElectionController
         foreach ($photos as $p) {
             UploadService::delete($p);
         }
-        AuditService::log('election_deleted', 'election', (string) $row['id'], 'Menghapus pemilihan ' . $row['election_code'] . ' (' . $row['election_name'] . ')');
+        AuditService::log('election_deleted', 'election', (string) $row['id'], 'Menghapus pemilihan ' . $row['election_code'] . ' (' . Election::displayName($row) . ')');
         \App\Services\CardAssetService::deleteMany($cardFiles);
         flash('success', 'Pemilihan dihapus.');
         redirect('/elections');

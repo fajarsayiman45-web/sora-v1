@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Services;
 
 /**
- * Gambar untuk kartu login (latar dan logo). Berkas diperiksa isinya, digambar ulang dengan GD,
+ * Gambar untuk kartu login (latar, logo, dan foto tambahan). Berkas diperiksa isinya, digambar ulang dengan GD,
  * diperkecil, dan disimpan dengan nama acak di storage/uploads/cards (tidak bisa dibuka langsung dari web).
  * Latar disimpan JPG; logo disimpan PNG agar bagian transparan tetap transparan.
  */
@@ -47,7 +47,7 @@ final class CardAssetService
     }
 
     /**
-     * @param string $kind 'background' atau 'logo'
+     * @param string $kind 'background', 'logo', atau 'photo2'
      * @return string|null nama berkas tersimpan; null jika tidak ada unggahan atau gagal (lihat $error)
      */
     public static function save(?array $file, string $kind, ?string &$error = null): ?string
@@ -97,13 +97,13 @@ final class CardAssetService
             return null;
         }
 
-        $isLogo = $kind === 'logo';
-        $max    = $isLogo ? self::LOGO_SIDE : self::BG_SIDE;
+        $isOverlay = in_array($kind, ['logo', 'photo2'], true);
+        $max       = $isOverlay ? self::LOGO_SIDE : self::BG_SIDE;
         $scale  = min(1.0, $max / max($w, $h));
         $nw = max(1, (int) round($w * $scale));
         $nh = max(1, (int) round($h * $scale));
         $dst = imagecreatetruecolor($nw, $nh);
-        if ($isLogo) {
+        if ($isOverlay) {
             imagealphablending($dst, false);
             imagesavealpha($dst, true);
             imagefill($dst, 0, 0, (int) imagecolorallocatealpha($dst, 0, 0, 0, 127));
@@ -115,8 +115,8 @@ final class CardAssetService
         if (!is_dir(self::dir())) {
             @mkdir(self::dir(), 0775, true);
         }
-        $name = bin2hex(random_bytes(16)) . ($isLogo ? '.png' : '.jpg');
-        $ok = $isLogo ? imagepng($dst, self::path($name), 6) : imagejpeg($dst, self::path($name), 88);
+        $name = bin2hex(random_bytes(16)) . ($isOverlay ? '.png' : '.jpg');
+        $ok = $isOverlay ? imagepng($dst, self::path($name), 6) : imagejpeg($dst, self::path($name), 88);
         imagedestroy($src);
         imagedestroy($dst);
 

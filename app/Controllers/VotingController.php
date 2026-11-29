@@ -20,6 +20,7 @@ final class VotingController
         'done'       => ['ok',   '&#10003;', 'Suara Anda tercatat',         'Terima kasih sudah memilih. Suara Anda bersifat rahasia dan tidak dapat diubah. Anda boleh menutup halaman ini.'],
         'notstarted' => ['wait', '!',        'Pemilihan belum dibuka',      'Pemilihan belum dimulai. Coba scan lagi saat pemilihan dibuka.'],
         'closed'     => ['wait', '!',        'Pemilihan sudah ditutup',     'Pemilihan sudah ditutup. Suara tidak dapat diberikan lagi.'],
+        'demo'       => ['wait', '!',        'Pemilihan DEMO',              'Pemilihan DEMO menggunakan suara acak. QR Code tidak menerima suara nyata.'],
         'revoked'    => ['bad',  '&#10007;', 'QR Code tidak berlaku',       'QR Code ini sudah diganti dengan yang baru. Gunakan kartu terbaru atau hubungi panitia.'],
         'expired'    => ['bad',  '&#10007;', 'QR Code kedaluwarsa',         'Masa berlaku QR Code ini sudah habis. Hubungi panitia.'],
         'inactive'   => ['bad',  '&#10007;', 'Akun pemilih nonaktif',       'Anda tidak terdaftar sebagai pemilih aktif. Hubungi panitia.'],

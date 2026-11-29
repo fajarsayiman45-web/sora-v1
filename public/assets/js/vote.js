@@ -27,10 +27,13 @@ document.addEventListener('DOMContentLoaded', function () {
       document.documentElement.classList.add('bl-vh');
     }
   }
-  syncHeight();
-  window.addEventListener('resize', syncHeight);
-  window.addEventListener('orientationchange', function () { window.setTimeout(syncHeight, 250); });
-  window.addEventListener('pageshow', syncHeight);
+  var mobileViewport = window.matchMedia && window.matchMedia('(pointer: coarse), (max-width: 767.98px)').matches;
+  if (!mobileViewport) {
+    syncHeight();
+    window.addEventListener('resize', syncHeight);
+    window.addEventListener('orientationchange', function () { window.setTimeout(syncHeight, 250); });
+    window.addEventListener('pageshow', syncHeight);
+  }
 
   function activeCat() { return cats[page] || null; }
   function showPage(index) {

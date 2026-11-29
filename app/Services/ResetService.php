@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use App\Models\Election;
+
 /**
  * Reset pemilihan UNTUK UJI COBA: mengosongkan suara dan hak pilih yang terpakai.
  * Untuk pemilihan sungguhan, matikan dengan ALLOW_RESET=false di file .env.
@@ -17,22 +19,30 @@ final class ResetService
 
     public static function canReset(array $e): bool
     {
-        return in_array((string) $e['status'], ['active', 'closed', 'published'], true);
+        return !Election::isPramukaDemo($e)
+            && in_array((string) $e['status'], ['active', 'closed', 'published'], true);
     }
 
     public static function overview(): array
     {
-        $sql = "SELECT e.id, e.election_code, e.election_name, e.status, e.end_at,
+        $sql = "SELECT e.id, e.election_code, e.election_name, e.is_demo, e.status, e.end_at,
                   (SELECT COUNT(*) FROM voter_participation p JOIN election_voters ev ON ev.id = p.election_voter_id
                     WHERE ev.election_id = e.id) AS voted,
                   (SELECT COUNT(*) FROM votes v WHERE v.election_id = e.id) AS vote_rows
-                FROM elections e WHERE e.status <> 'draft' ORDER BY e.created_at DESC, e.id DESC";
-        return db()->query($sql)->fetchAll();
+                FROM elections e
+                WHERE e.status <> 'draft' AND e.election_code <> :protected_code
+                ORDER BY e.created_at DESC, e.id DESC";
+        $st = db()->prepare($sql);
+        $st->execute(['protected_code' => Election::PRAMUKA_DEMO_ELECTION_CODE]);
+        return $st->fetchAll();
     }
 
     /** @return array{ok:bool,message:string} */
     public static function reset(array $e): array
     {
+        if (Election::isPramukaDemo($e)) {
+            return ['ok' => false, 'message' => 'Pemilihan DEMO Pratama dikecualikan dari Reset Pemilihan.'];
+        }
         if (!self::canReset($e)) {
             return ['ok' => false, 'message' => 'Hanya pemilihan berstatus Berlangsung, Ditutup, atau Hasil dibuka yang bisa direset.'];
         }

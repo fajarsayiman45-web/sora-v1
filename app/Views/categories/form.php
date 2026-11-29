@@ -7,7 +7,7 @@ $typeLocked = $isEdit && (int) $cat['option_count'] > 0;
 ?>
 <div class="row justify-content-center">
   <div class="col-lg-7">
-    <div class="mb-3"><a class="small" href="<?= e(url('/elections/' . (int) $e['id'])) ?>">&larr; Kembali ke <?= e($e['election_name']) ?></a></div>
+    <div class="mb-3"><a class="small" href="<?= e(url('/elections/' . (int) $e['id'])) ?>">&larr; Kembali ke <?= e(\App\Models\Election::displayName($e)) ?></a></div>
     <h2 class="h3 mb-1"><?= $isEdit ? 'Ubah Kategori' : 'Tambah Kategori' ?></h2>
     <p class="text-secondary">
       Kategori adalah "bagian" dari satu pemilihan, misalnya <strong>Pratama</strong> dan <strong>Pratami</strong>.

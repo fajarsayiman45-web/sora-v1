@@ -1,0 +1,217 @@
+/* NESTA-FASE40 - dashboard sebagai halaman pengenalan SORA. Tanpa style="" (CSP).
+   Semua bagian memakai panel gelap sendiri supaya terbaca di tema apa pun. */
+html { scroll-behavior: smooth; }
+
+/* Halaman ini boleh digulung (dash.css mengunci satu layar) */
+body.app-body.dash-fit { height: auto; min-height: 100vh; min-height: 100dvh; overflow-x: clip; overflow-y: visible; }
+body.app-body.dash-fit .dash-main { flex: 1 0 auto; min-height: 0; padding: 14px clamp(12px, 3vw, 28px) 8px; display: block; }
+
+.sx {
+  --sx-a: #22e5d3; --sx-b: #1d8bf0; --sx-c: #0a3a8a;
+  display: flex; flex-direction: column; gap: clamp(14px, 2.4vw, 26px);
+  width: 100%; max-width: 1240px; margin: 0 auto; color: #eef2fa; text-shadow: none;
+}
+.sx * { text-shadow: none; }
+.sx h1, .sx h2, .sx h3, .sx p { margin: 0; }
+.sx-grad { background: linear-gradient(90deg, var(--sx-a), var(--sx-b)); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.sx-kicker { font-size: .78rem; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: var(--sx-a); }
+.sx-h1 { font-size: clamp(1.9rem, 4.6vw, 3.4rem); font-weight: 800; line-height: 1.12; letter-spacing: -.015em; color: #fff; }
+.sx-h2 { font-size: clamp(1.4rem, 3vw, 2.2rem); font-weight: 800; line-height: 1.15; color: #fff; }
+
+/* ---------- Hero ---------- */
+.sx-hero {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: clamp(16px, 3vw, 40px);
+  padding: clamp(22px, 4.4vw, 58px); border-radius: 30px; border: 1px solid rgba(255, 255, 255, .14);
+  background:
+    radial-gradient(circle at 10% 0%, rgba(34, 229, 211, .28), transparent 45%),
+    radial-gradient(circle at 96% 100%, rgba(29, 139, 240, .38), transparent 52%),
+    linear-gradient(160deg, #071226, #0a1d3d);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .4);
+}
+.sx-hero-txt { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.sx-chips-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.sx-date { font-size: .85rem; color: #aebddf; }
+.sx-lead { font-size: clamp(1rem, 1.6vw, 1.2rem); line-height: 1.6; color: #dbe6fb; max-width: 56ch; }
+.sx-lead strong { color: #fff; }
+.sx-role { font-size: .95rem; line-height: 1.5; color: #9fd8f5; padding-left: 12px; border-left: 3px solid var(--sx-a); max-width: 56ch; }
+.sx-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.sx-glance { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.sx-gl {
+  display: flex; flex-direction: column; min-width: 120px; padding: 10px 16px; border-radius: 16px; color: inherit; text-decoration: none;
+  background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .16);
+}
+a.sx-gl:hover { border-color: var(--sx-a); }
+.sx-gl b { font-size: 1.5rem; line-height: 1.1; color: #fff; }
+.sx-gl span { font-size: .78rem; color: #b8c6e6; }
+
+.sx-hero-art { display: grid; place-items: center; min-width: 0; }
+.sx-art { width: min(100%, 360px); height: auto; filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .45)); }
+.sx-fly { animation: sxfly 3.4s ease-in-out infinite; transform-origin: 160px 100px; }
+@keyframes sxfly { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+.sx-logo-card { padding: clamp(10px, 2vw, 22px); border-radius: 26px; background: #fff; box-shadow: 0 18px 40px rgba(0, 0, 0, .4); animation: sxfly 4s ease-in-out infinite; }
+.sx-logo-card img { display: block; width: min(100%, 440px); height: auto; border-radius: 14px; }
+
+/* ---------- Bagian umum ---------- */
+.sx-sec {
+  display: flex; flex-direction: column; gap: 20px; padding: clamp(18px, 3vw, 38px); border-radius: 26px;
+  background: linear-gradient(160deg, rgba(10, 18, 40, .94), rgba(8, 14, 32, .94)); border: 1px solid rgba(255, 255, 255, .12);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .3); scroll-margin-top: 14px;
+}
+.sx-sec-head { display: flex; flex-direction: column; gap: 6px; }
+.sx-empty { color: #b8c6e6; font-size: .95rem; }
+
+/* ---------- Filosofi ---------- */
+.sx-phil { display: grid; gap: 14px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sx-pcard {
+  position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 8px; padding: 22px 20px 20px; border-radius: 22px;
+  background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .14);
+  transition: transform .22s ease, border-color .22s ease;
+}
+.sx-pcard:hover { transform: translateY(-5px); border-color: var(--sx-a); }
+.sx-letter {
+  font-size: clamp(3.4rem, 7vw, 5.2rem); font-weight: 900; line-height: 1;
+  background: linear-gradient(135deg, var(--sx-a), var(--sx-b) 60%, var(--sx-c)); -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+}
+.sx-pcard h3 { font-size: 1.2rem; font-weight: 800; color: #fff; }
+.sx-pcard p { font-size: .92rem; line-height: 1.55; color: #c3d0ec; }
+
+/* ---------- Mengapa ---------- */
+.sx-why { display: grid; gap: 14px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sx-wcard { display: flex; flex-direction: column; gap: 10px; padding: 22px 20px; border-radius: 22px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .14); }
+.sx-wcard h3, .sx-tile h3 { font-size: 1.1rem; font-weight: 800; color: #fff; }
+.sx-wcard p, .sx-tile p { font-size: .92rem; line-height: 1.55; color: #c3d0ec; }
+.sx-ico {
+  display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; color: #04202b;
+  background: linear-gradient(135deg, var(--sx-a), var(--sx-b)); box-shadow: 0 8px 18px rgba(0, 0, 0, .35);
+}
+
+/* ---------- Alur ---------- */
+.sx-flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sx-flow li { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 18px 16px; border-radius: 20px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .14); }
+.sx-flow li:not(:last-child)::after { content: ''; position: absolute; top: 34px; right: -14px; width: 14px; height: 2px; background: linear-gradient(90deg, var(--sx-a), transparent); }
+.sx-no { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; font-weight: 800; color: #04202b; background: linear-gradient(135deg, var(--sx-a), var(--sx-b)); }
+.sx-flow strong { color: #fff; font-size: 1rem; }
+.sx-flow li > span:last-child { font-size: .88rem; line-height: 1.5; color: #c3d0ec; }
+
+/* ---------- Pemilihan berlangsung ---------- */
+.sx-live { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
+.sx-lcard { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px; border-radius: 20px; color: inherit; text-decoration: none; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .14); }
+a.sx-lcard-link:hover { border-color: var(--sx-a); }
+.sx-lhead { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.sx-lhead strong { min-width: 0; overflow-wrap: anywhere; color: #fff; font-size: 1.05rem; }
+.sx-lmeta { font-size: .8rem; color: #aebddf; }
+.sx-lnum { font-size: .86rem; color: #d3def5; }
+.sx-lnum b { color: #fff; }
+.sx-lact { display: flex; flex-wrap: wrap; gap: 8px; }
+.sx-lcard progress.pg { height: 10px; }
+
+/* ---------- Yang bisa dilakukan ---------- */
+.sx-tiles { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+.sx-tile {
+  position: relative; display: flex; flex-direction: column; gap: 8px; padding: 22px 20px 20px; border-radius: 22px; color: inherit; text-decoration: none;
+  background: linear-gradient(150deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .03)); border: 1px solid rgba(255, 255, 255, .14);
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+.sx-tile:hover, .sx-tile:focus-visible { transform: translateY(-5px); border-color: var(--sx-a); outline: none; box-shadow: 0 18px 38px rgba(0, 0, 0, .4); }
+.sx-go { position: absolute; top: 18px; right: 18px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: #cbd5e1; background: rgba(255, 255, 255, .08); transition: transform .2s ease, background-color .2s ease, color .2s ease; }
+.sx-tile:hover .sx-go { transform: translateX(4px); background: var(--sx-a); color: #04202b; }
+
+/* ---------- Animasi muncul saat digulir (hanya aktif jika JS berjalan) ---------- */
+.sx-js .sx-rv { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
+.sx-js .sx-rv.in { opacity: 1; transform: none; }
+.sx-js .sx-d1 { transition-delay: .08s; } .sx-js .sx-d2 { transition-delay: .16s; } .sx-js .sx-d3 { transition-delay: .24s; }
+
+@media (max-width: 991.98px) {
+  .sx-hero { grid-template-columns: minmax(0, 1fr); }
+  .sx-hero-art { order: -1; }
+  .sx-art { width: min(70%, 260px); }
+  .sx-logo-card img { width: min(100%, 320px); }
+  .sx-phil, .sx-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sx-why { grid-template-columns: minmax(0, 1fr); }
+  .sx-flow li::after { display: none; }
+}
+@media (max-width: 575.98px) {
+  .sx-phil, .sx-flow { grid-template-columns: minmax(0, 1fr); }
+  .sx-cta .btn { flex: 1 1 100%; }
+  .sx-gl { flex: 1 1 calc(50% - 10px); min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sx-fly, .sx-logo-card { animation: none; }
+  .sx-js .sx-rv { opacity: 1; transform: none; transition: none; }
+  .sx-pcard, .sx-tile, .sx-go { transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* =====================================================================
+   NESTA-FASE41 - IKUT TEMA + TULISAN SELALU TERBACA (ditambahkan di bagian paling bawah)
+   Aturan: semua kotak di halaman ini adalah PANEL GELAP milik tema (warna dari /tema.css, variabel --nt-*),
+   dan semua tulisan di dalamnya dipaksa TERANG. Angka setelah koma di var(--nt-xxx, ...) adalah warna
+   cadangan: dipakai kalau tema ekskul sedang tidak aktif, jadi tampilan lama tidak rusak.
+   Awalan ".sx " dipakai supaya aturan ini lebih kuat daripada ekskul.css (yang tadi membuat judul jadi gelap).
+   ===================================================================== */
+
+/* A. Warna aksen (hijau-biru lama) diganti warna tema */
+.sx { --sx-a: var(--nt-glow, #22e5d3); --sx-b: var(--nt-glow2, #1d8bf0); --sx-c: var(--nt-p, #0a3a8a); color: #eef2fa; }
+
+/* B. Kotak besar (hero) dan tiap bagian memakai panel tema */
+.sx .sx-hero {
+  background:
+    linear-gradient(90deg, var(--nt-p, transparent), var(--nt-s, transparent)) top left / 100% 3px no-repeat,
+    radial-gradient(circle at 10% 0%, rgba(var(--nt-glow-rgb, 34, 229, 211), .26), transparent 45%),
+    radial-gradient(circle at 96% 100%, rgba(var(--nt-glow-rgb, 29, 139, 240), .30), transparent 52%),
+    linear-gradient(160deg, rgba(var(--nt-panel2-rgb, 10, 29, 61), .97), rgba(var(--nt-panel-rgb, 7, 18, 38), .97));
+  border-color: rgba(var(--nt-glow-rgb, 255, 255, 255), .28);
+  border-radius: var(--nt-r, 30px);
+  color-scheme: dark;
+}
+.sx .sx-sec {
+  background:
+    linear-gradient(90deg, var(--nt-p, transparent), var(--nt-s, transparent)) top left / 100% 3px no-repeat,
+    linear-gradient(160deg, rgba(var(--nt-panel2-rgb, 10, 18, 40), .96), rgba(var(--nt-panel-rgb, 8, 14, 32), .96));
+  border-color: rgba(var(--nt-glow-rgb, 255, 255, 255), .22);
+  border-radius: var(--nt-r, 26px);
+  color-scheme: dark;
+}
+
+/* C. Tulisan putih (judul dan angka) */
+.sx :is(.sx-h1, .sx-h2, .sx-pcard h3, .sx-wcard h3, .sx-tile h3, .sx-flow strong, .sx-lhead strong, .sx-gl b, .sx-lnum b, .sx-lead strong) { color: #fff; }
+/* Tulisan bergradasi tetap bergradasi (jangan ikut jadi putih) */
+.sx .sx-grad, .sx .sx-letter { color: transparent; -webkit-text-fill-color: transparent; }
+
+/* D. Tulisan isi (putih kebiruan, kontras tinggi di atas panel gelap) */
+.sx :is(.sx-lead, .sx-pcard p, .sx-wcard p, .sx-tile p, .sx-flow li > span:last-child, .sx-lnum, .sx-empty, .sx-gl span) { color: #e1e9f8; }
+.sx :is(.sx-date, .sx-lmeta) { color: #c9d6ef; }
+.sx .sx-role { color: #d4efff; border-left-color: var(--sx-a); }
+.sx .sx-kicker { color: var(--sx-a); }
+.sx .sx-sec .sx-kicker, .sx .sx-hero .sx-kicker { text-shadow: none; }
+
+/* E. Lencana peran ("Super Admin") dan kode: dulu cokelat di atas gelap, sekarang terang */
+.sx .sx-hero .badge-role {
+  background: rgba(var(--nt-glow-rgb, 34, 229, 211), .16); color: #fff;
+  border: 1px solid rgba(var(--nt-glow-rgb, 34, 229, 211), .6);
+}
+.sx code { color: var(--sx-a); background: rgba(255, 255, 255, .08); padding: 1px 6px; border-radius: 6px; }
+
+/* F. Kotak kecil: tepi mengikuti warna aksen tema, bulatan ikon/nomor tetap kontras */
+.sx :is(.sx-pcard, .sx-wcard, .sx-flow li, .sx-lcard, .sx-tile, .sx-gl) { border-color: rgba(var(--nt-glow-rgb, 255, 255, 255), .26); }
+.sx .sx-ico, .sx .sx-no { color: #10131c; }
+
+/* G. Lingkaran latar di belakang gambar hero ikut warna tema */
+.sx .sx-art circle { fill: var(--nt-glow, url(#sxg1)); opacity: .16; }
+
+/* H. Surat suara meluncur masuk ke celah kotak (gambar kotak diam, gambar surat bergerak).
+   Surat dipotong di tepi depan celah (clipPath "sxslot" di index.php) sehingga tampak masuk ke dalam kotak.
+   Mengatur kecepatan: ubah 4.2s. Jarak gerak: ubah angka px di @keyframes sxdrop
+   (arah gerak mengikuti kemiringan surat: setiap +10px ke kiri dibarengi sekitar +17px ke bawah). */
+.sx .sx-art .sx-card { animation: sxdrop 4.2s cubic-bezier(.45, .05, .4, 1) infinite; }
+@keyframes sxdrop {
+  0%   { transform: translate(20px, -34px); opacity: 0; }   /* mulai: melayang di atas kotak */
+  12%  { opacity: 1; }
+  45%  { transform: translate(0, 0); }                      /* tepat di mulut celah (posisi gambar asli) */
+  62%  { transform: translate(-10px, 17px); }               /* mulai masuk */
+  80%  { transform: translate(-14px, 24px); opacity: 1; }   /* hampir seluruhnya di dalam kotak */
+  90%  { transform: translate(-14px, 24px); opacity: 0; }
+  100% { transform: translate(20px, -34px); opacity: 0; }   /* siap mengulang */
+}
+@media (prefers-reduced-motion: reduce) { .sx .sx-art .sx-card { animation: none; } }

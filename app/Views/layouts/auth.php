@@ -9,6 +9,7 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="<?= e(url('/assets/css/app.css')) ?>" rel="stylesheet">
 <?= \App\Services\BrandService::head() ?>
+<link href="<?= e(url('/assets/css/mobile-fix.css')) ?>?v=1" rel="stylesheet">
 </head>
 <body class="auth-body">
 <div class="bg-orb orb-1"></div>

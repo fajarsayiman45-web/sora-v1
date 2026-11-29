@@ -34,8 +34,8 @@ $n   = count($reveal['cats']);
   <main class="rv-main">
 
     <section class="rv-panel" data-step="intro">
-      <div class="rv-kicker">HASIL RESMI</div>
-      <h1 class="rv-election"><?= e($e['election_name']) ?></h1>
+      <div class="rv-kicker"><?= (int) ($e['is_demo'] ?? 0) === 1 ? 'HASIL DEMO' : 'HASIL RESMI' ?></div>
+      <h1 class="rv-election"><?= e(\App\Models\Election::displayName($e)) ?></h1>
       <p class="rv-sub">
         <?= $n > 1
             ? 'Terdapat ' . $n . ' kategori. Setiap kategori dihitung satu per satu.'

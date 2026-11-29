@@ -1,5 +1,6 @@
 <?php // NESTA-FASE04
 $isEdit = $mode === 'edit';
+$hideResultSettings = $isEdit && (auth_user()['role'] ?? '') === 'admin';
 $hasOld = !empty($_SESSION['_old']);
 $val = static fn(string $k, string $d): string => $hasOld ? old($k) : $d;
 $chk = static fn(string $k, bool $d): bool => $hasOld ? old($k) === '1' : $d;
@@ -46,31 +47,33 @@ if ($isEdit) {
     </div>
   </div>
 
-  <div class="glass p-4 mb-3">
-    <h3 class="h5 mb-1">Pengaturan pembukaan hasil</h3>
-    <p class="text-secondary small">Dipakai pada acara pembukaan hasil oleh Kepala Sekolah (Fase 07).</p>
-    <div class="mb-3">
-      <label for="countdown_seconds" class="form-label">Durasi countdown (detik)</label>
-      <input type="number" class="form-control w-input-sm" id="countdown_seconds" name="countdown_seconds" min="3" max="60"
-             value="<?= e($val('countdown_seconds', (string) $settings['countdown_seconds'])) ?>"<?= $dis('settings') ?>>
-    </div>
-    <?php
-    $switches = [
-        'result_public'     => 'Hasil dapat dilihat publik setelah dibuka',
-        'enable_scan_sound' => 'Suara efek pemindaian tangan',
-        'enable_music'      => 'Musik latar pembukaan',
-        'enable_effects'    => 'Efek cahaya dan animasi',
-        'show_winner_anim'  => 'Animasi pengumuman pemenang',
-        'fullscreen_mode'   => 'Mode layar penuh untuk proyektor',
-    ];
-    foreach ($switches as $k => $label): ?>
-      <div class="form-check form-switch mb-2">
-        <input class="form-check-input" type="checkbox" role="switch" id="<?= e($k) ?>" name="<?= e($k) ?>" value="1"
-               <?= $chk($k, (int) $settings[$k] === 1) ? 'checked' : '' ?><?= $dis('settings') ?>>
-        <label class="form-check-label" for="<?= e($k) ?>"><?= e($label) ?></label>
+  <?php if (!$hideResultSettings): ?>
+    <div class="glass p-4 mb-3">
+      <h3 class="h5 mb-1">Pengaturan pembukaan hasil</h3>
+      <p class="text-secondary small">Dipakai pada acara pembukaan hasil oleh Kepala Sekolah (Fase 07).</p>
+      <div class="mb-3">
+        <label for="countdown_seconds" class="form-label">Durasi countdown (detik)</label>
+        <input type="number" class="form-control w-input-sm" id="countdown_seconds" name="countdown_seconds" min="3" max="60"
+               value="<?= e($val('countdown_seconds', (string) $settings['countdown_seconds'])) ?>"<?= $dis('settings') ?>>
       </div>
-    <?php endforeach; ?>
-  </div>
+      <?php
+      $switches = [
+          'result_public'     => 'Hasil dapat dilihat publik setelah dibuka',
+          'enable_scan_sound' => 'Suara efek pemindaian tangan',
+          'enable_music'      => 'Musik latar pembukaan',
+          'enable_effects'    => 'Efek cahaya dan animasi',
+          'show_winner_anim'  => 'Animasi pengumuman pemenang',
+          'fullscreen_mode'   => 'Mode layar penuh untuk proyektor',
+      ];
+      foreach ($switches as $k => $label): ?>
+        <div class="form-check form-switch mb-2">
+          <input class="form-check-input" type="checkbox" role="switch" id="<?= e($k) ?>" name="<?= e($k) ?>" value="1"
+                 <?= $chk($k, (int) $settings[$k] === 1) ? 'checked' : '' ?><?= $dis('settings') ?>>
+          <label class="form-check-label" for="<?= e($k) ?>"><?= e($label) ?></label>
+        </div>
+      <?php endforeach; ?>
+    </div>
+  <?php endif; ?>
 
   <div class="d-flex gap-2">
     <button type="submit" class="btn btn-nesta" data-loading-text="Menyimpan..."><?= $isEdit ? 'Simpan Perubahan' : 'Buat Pemilihan' ?></button>

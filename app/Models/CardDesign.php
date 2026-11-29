@@ -15,6 +15,7 @@ final class CardDesign
         'overlay_pct'     => 35,
         'background_path' => null,
         'logo_path'       => null,
+        'photo2_path'     => null,
         'title'           => 'KARTU PEMILIH',
         'subtitle'        => null,
         'footer_text'     => 'Scan QR Code ini untuk masuk dan memilih. Jangan bagikan kepada siapa pun.',
@@ -26,7 +27,7 @@ final class CardDesign
     ];
 
     private const COLS = [
-        'orientation', 'bg_color', 'text_color', 'accent_color', 'overlay_pct', 'background_path', 'logo_path',
+        'orientation', 'bg_color', 'text_color', 'accent_color', 'overlay_pct', 'background_path', 'logo_path', 'photo2_path',
         'title', 'subtitle', 'footer_text', 'qr_side', 'show_name', 'show_class', 'show_nis', 'show_election',
     ];
 
@@ -83,7 +84,7 @@ final class CardDesign
     public static function files(int $electionId): array
     {
         $d = self::forElection($electionId);
-        return array_values(array_filter([$d['background_path'], $d['logo_path']], static fn($f) => $f !== null && $f !== ''));
+        return array_values(array_filter([$d['background_path'], $d['logo_path'], $d['photo2_path']], static fn($f) => $f !== null && $f !== ''));
     }
 
     /** Menghapus desain; mengembalikan nama berkas yang harus dihapus dari disk. */
@@ -99,7 +100,7 @@ final class CardDesign
     public static function otherWithDesign(int $electionId): array
     {
         $st = db()->prepare(
-            'SELECT e.id, e.election_name FROM card_designs c JOIN elections e ON e.id = c.election_id
+            'SELECT e.id, e.election_name, e.is_demo FROM card_designs c JOIN elections e ON e.id = c.election_id
              WHERE e.id <> :e ORDER BY e.created_at DESC, e.id DESC'
         );
         $st->execute(['e' => $electionId]);

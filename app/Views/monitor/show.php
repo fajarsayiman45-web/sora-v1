@@ -5,12 +5,12 @@ $pend = url('/elections/' . $id . '/pending');
 ?>
 <link rel="stylesheet" href="<?= e(url('/assets/css/vote.css')) ?>">
 
-<div class="mb-3"><a class="small" href="<?= e(url('/elections/' . $id)) ?>">&larr; Kembali ke <?= e($e['election_name']) ?></a></div>
+<div class="mb-3"><a class="small" href="<?= e(url('/elections/' . $id)) ?>">&larr; Kembali ke <?= e(\App\Models\Election::displayName($e)) ?></a></div>
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
   <div>
     <h2 class="h3 mb-1">Monitoring Partisipasi</h2>
     <p class="text-secondary mb-0">
-      <?= e($e['election_name']) ?> &middot;
+      <?= e(\App\Models\Election::displayName($e)) ?> &middot;
       <span class="badge <?= e(\App\Models\Election::statusBadge($e['status'])) ?>" data-bind="status_label"><?= e($d['status_label']) ?></span>
       &middot; <span class="small">Diperbarui <span data-bind="updated"><?= e($d['updated']) ?></span> (otomatis tiap 10 detik)</span>
     </p>
@@ -101,4 +101,4 @@ $pend = url('/elections/' . $id . '/pending');
   <p class="small text-secondary mt-3 mb-0">Halaman ini tidak menampilkan pilihan siapa pun dan tidak menampilkan perolehan suara calon. Hasil hanya dibuka oleh Kepala Sekolah.</p>
 </div>
 
-<script src="<?= e(url('/assets/js/monitor.js')) ?>"></script>
+<script src="<?= e(url('/assets/js/monitor.js')) ?>?v=2"></script>

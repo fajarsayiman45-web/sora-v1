@@ -7,10 +7,11 @@ $o     = ($design['orientation'] ?? '') === 'portrait' ? 'portrait' : 'landscape
 $side  = ($design['qr_side'] ?? '') === 'left' ? 'left' : 'right';
 $bgF   = $design['background_path'] ?? null;
 $logoF = $design['logo_path'] ?? null;
+$photo2F = $design['photo2_path'] ?? null;
 $prev  = !empty($preview);
 $meta  = [];
 if ((int) $design['show_class'] === 1 && !empty($card['class'])) { $meta[] = (string) $card['class']; }
-if ((int) $design['show_nis'] === 1 && !empty($card['nis']))     { $meta[] = 'NIS ' . $card['nis']; }
+if ((int) $design['show_nis'] === 1 && !empty($card['nis']))     { $meta[] = 'NISN/NIP ' . $card['nis']; }
 $title = (string) $design['title'];
 $sub   = (string) ($design['subtitle'] ?? '');
 $foot  = (string) ($design['footer_text'] ?? '');
@@ -25,6 +26,9 @@ $showElection = (int) $design['show_election'] === 1 && !empty($card['election']
     <div class="vcard-head" data-role="head">
       <?php if ($logoF || $prev): ?>
         <img class="vcard-logo" alt="" data-role="logo"<?= $logoF ? ' src="' . e(url('/cards/media/' . $logoF)) . '"' : ' hidden' ?>>
+      <?php endif; ?>
+      <?php if ($photo2F || $prev): ?>
+        <img class="vcard-photo2" alt="" data-role="photo2"<?= $photo2F ? ' src="' . e(url('/cards/media/' . $photo2F)) . '"' : ' hidden' ?>>
       <?php endif; ?>
       <div class="vcard-titles">
         <div class="vcard-title" data-role="title"<?= $title === '' ? ' hidden' : '' ?>><?= e($title) ?></div>

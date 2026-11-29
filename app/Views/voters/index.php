@@ -23,10 +23,28 @@ $pageUrl = static function (int $n) use ($q, $class, $status): string {
   </div>
 </div>
 
+<?php if ((auth_user()['role'] ?? '') === 'super_admin' && (int) $summary['total'] > 0): ?>
+<div class="alert alert-danger mb-3">
+  <h3 class="h6 mb-1">Hapus semua pemilih</h3>
+  <p class="small mb-2">Menghapus data pemilih, seluruh pendaftaran pemilihan, QR, dan catatan partisipasi. Data suara dan hasil pemilihan tetap tersimpan. Tindakan ini tidak dapat dibatalkan.</p>
+  <form method="post" action="<?= e(url('/voters/delete-all')) ?>" class="row g-2 align-items-end"
+        data-confirm="Hapus seluruh data pemilih, pendaftaran, QR, dan catatan partisipasi dari semua pemilihan? Data suara dan hasil tetap tersimpan.">
+    <?= csrf_field() ?>
+    <div class="col-md">
+      <label for="delete_all_confirmation" class="form-label small mb-1">Ketik <code>HAPUS SEMUA PEMILIH</code> untuk melanjutkan</label>
+      <input type="text" class="form-control" id="delete_all_confirmation" name="confirmation" autocomplete="off" required>
+    </div>
+    <div class="col-md-auto">
+      <button type="submit" class="btn btn-danger">Hapus Semua Pemilih</button>
+    </div>
+  </form>
+</div>
+<?php endif; ?>
+
 <div class="glass p-3 mb-3">
   <form method="get" action="<?= e(url('/voters')) ?>" class="row g-2 align-items-center">
     <div class="col-md">
-      <input type="search" class="form-control" name="q" value="<?= e($q) ?>" maxlength="100" placeholder="Cari nama atau NIS">
+      <input type="search" class="form-control" name="q" value="<?= e($q) ?>" maxlength="100" placeholder="Cari nama atau NISN/NIP">
     </div>
     <div class="col-md-3">
       <select class="form-select" name="class">
@@ -54,7 +72,7 @@ $pageUrl = static function (int $n) use ($q, $class, $status): string {
   <div class="small text-secondary mb-2 px-1"><?= (int) $total ?> pemilih ditemukan. Halaman <?= (int) $page ?> dari <?= (int) $pages ?>.</div>
   <div class="table-responsive">
     <table class="table table-nesta align-middle mb-0">
-      <thead><tr><th>NIS</th><th>Nama</th><th>Kelas</th><th>Status</th><th class="text-center">Pemilihan</th><th></th></tr></thead>
+      <thead><tr><th>NISN/NIP</th><th>Nama</th><th>Kelas</th><th>Status</th><th class="text-center">Pemilihan</th><th></th></tr></thead>
       <tbody>
       <?php if (!$rows): ?>
         <tr><td colspan="6" class="text-center text-secondary py-4">Belum ada data pemilih. Klik "Tambah Pemilih" atau "Impor CSV".</td></tr>
@@ -62,7 +80,7 @@ $pageUrl = static function (int $n) use ($q, $class, $status): string {
       <?php foreach ($rows as $r): ?>
         <?php $vid = (int) $r['id']; ?>
         <tr>
-          <td><code><?= e($r['student_number']) ?></code></td>
+          <td><code><?= e($r['student_number'] ?? '-') ?></code></td>
           <td><?= e($r['full_name']) ?></td>
           <td><?= e($r['class_name'] ?? '-') ?></td>
           <td>

@@ -1,0 +1,140 @@
+.minutes-settings .minutes-logo,
+.minutes-settings .minutes-signer {
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: .75rem;
+  padding: 1rem;
+}
+
+.minutes-settings .minutes-logo legend,
+.minutes-settings .minutes-signer legend {
+  float: none;
+  width: auto;
+  padding: 0 .35rem;
+  margin-bottom: .75rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.minutes-logo-current img,
+.minutes-signature-current img {
+  max-width: 180px;
+  max-height: 100px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: .4rem;
+  padding: .35rem;
+  margin-bottom: .65rem;
+}
+
+.minutes-signature-current label {
+  display: block;
+  font-size: .85rem;
+  margin-bottom: .75rem;
+}
+
+.minutes-signer {
+  position: relative;
+  margin-top: 1rem;
+}
+
+.minutes-signer-actions {
+  display: flex;
+  gap: .4rem;
+  justify-content: flex-end;
+  margin: -.25rem 0 .75rem;
+}
+
+.minutes-location-row .form-label {
+  display: block;
+  text-align: right;
+  margin-bottom: .35rem;
+}
+
+.minutes-location-place input,
+.minutes-location-date input {
+  text-align: right;
+  font-size: .95rem;
+  min-height: 44px;
+}
+
+.minutes-signer {
+  padding: 1rem 1.1rem 1.1rem;
+}
+
+.minutes-signer .form-label {
+  font-size: .88rem;
+  line-height: 1.25;
+  margin-bottom: .35rem;
+}
+
+.minutes-signer .form-control,
+.minutes-signer .form-select,
+.minutes-signer .input-group .form-control,
+.minutes-signer .input-group .form-select {
+  min-width: 0;
+  min-height: 44px;
+  font-size: .92rem;
+}
+
+.minutes-signer input[name^="signer_name"],
+.minutes-signer input[name^="signer_role"],
+.minutes-signer input[name^="signer_org"],
+.minutes-signer input[name^="signer_idn"] {
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.minutes-signer input[type="file"] {
+  height: auto;
+  min-height: 44px;
+  font-size: .82rem;
+  padding: .55rem;
+}
+
+.minutes-signer .input-group {
+  flex-wrap: nowrap;
+}
+
+.minutes-signer .input-group .form-select {
+  flex: 0 0 100px;
+  max-width: 100px;
+}
+
+@media (max-width: 575.98px) {
+  .minutes-location-row .form-label {
+    text-align: left;
+  }
+
+  .minutes-location-place input,
+  .minutes-location-date input {
+    text-align: left;
+  }
+}
+
+.minutes-preview-wrap {
+  overflow: auto;
+  max-height: 80vh;
+  background: #c9cdd2;
+  padding: 1rem;
+}
+
+.minutes-preview-wrap iframe {
+  display: block;
+  width: 794px;
+  min-width: 794px;
+  height: 1123px;
+  border: 0;
+  margin: 0 auto;
+  background: white;
+  box-shadow: 0 2px 14px rgba(0,0,0,.24);
+}
+
+@media (max-width: 700px) {
+  .minutes-preview-wrap {
+    padding: .4rem;
+  }
+  .minutes-preview-wrap iframe {
+    height: 950px;
+  }
+}

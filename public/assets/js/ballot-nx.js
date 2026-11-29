@@ -202,7 +202,8 @@
   }
 
   sync();
-  window.addEventListener('resize', sync);
+  var mobileViewport = window.matchMedia && window.matchMedia('(pointer: coarse), (max-width: 767.98px)').matches;
+  if (!mobileViewport) { window.addEventListener('resize', sync); }
   window.addEventListener('orientationchange', sync);
   window.addEventListener('load', sync);
   if (document.fonts && document.fonts.ready) { document.fonts.ready.then(sync); }

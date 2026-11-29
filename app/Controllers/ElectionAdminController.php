@@ -76,7 +76,7 @@ final class ElectionAdminController
             redirect('/kelola-pemilihan');
         }
         AuditService::log('election_resumed', 'election', (string) $e['id'], 'Pemilihan DILANJUTKAN ' . $e['election_code'] . ' sampai ' . $en->format('d/m/Y H:i'));
-        flash('success', $e['election_name'] . ' berlangsung lagi sampai ' . $en->format('d/m/Y H:i') . '. Pemilih yang belum memilih bisa memilih.');
+        flash('success', Election::displayName($e) . ' berlangsung lagi sampai ' . $en->format('d/m/Y H:i') . '. Pemilih yang belum memilih bisa memilih.');
         redirect('/kelola-pemilihan');
     }
 
@@ -84,6 +84,10 @@ final class ElectionAdminController
     {
         $e   = $this->election($id);
         $eid = (int) $e['id'];
+        if (Election::isPramukaDemo($e)) {
+            flash('error', 'Pemilihan DEMO Pratama dilindungi dan tidak dapat dihapus.');
+            redirect('/kelola-pemilihan');
+        }
         $row = User::findById((int) auth_user()['id']);
         if (!$row || !password_verify((string) ($_POST['password'] ?? ''), (string) $row['password_hash'])) {
             AuditService::log('election_delete_denied', 'election', (string) $eid, 'Hapus ditolak: password salah (' . $e['election_code'] . ')');
@@ -100,8 +104,8 @@ final class ElectionAdminController
             flash('error', $err);
             redirect('/kelola-pemilihan');
         }
-        AuditService::log('election_deleted_admin', 'election', (string) $eid, 'PEMILIHAN DIHAPUS PERMANEN: ' . $e['election_code'] . ' (' . $e['election_name'] . ', status ' . $e['status'] . ')');
-        flash('success', 'Pemilihan "' . $e['election_name'] . '" dihapus beserta suara, calon, dan daftar pemilihnya.');
+        AuditService::log('election_deleted_admin', 'election', (string) $eid, 'PEMILIHAN DIHAPUS PERMANEN: ' . $e['election_code'] . ' (' . Election::displayName($e) . ', status ' . $e['status'] . ')');
+        flash('success', 'Pemilihan "' . Election::displayName($e) . '" dihapus beserta suara, calon, dan daftar pemilihnya.');
         redirect('/kelola-pemilihan');
     }
 

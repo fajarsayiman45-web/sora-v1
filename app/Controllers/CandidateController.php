@@ -67,7 +67,7 @@ final class CandidateController
 
     public function edit(string $id, string $oid): void
     {
-        $e   = $this->draftElection($id);
+        $e   = $this->editableElection($id);
         $o   = $this->option($e, $oid);
         $cat = $this->categoryOf($e, $o);
         View::render('candidates/form', [
@@ -83,7 +83,7 @@ final class CandidateController
 
     public function update(string $id, string $oid): void
     {
-        $e    = $this->draftElection($id);
+        $e    = $this->editableElection($id);
         $o    = $this->option($e, $oid);
         $cat  = $this->categoryOf($e, $o);
         $eid  = (int) $e['id'];
@@ -92,7 +92,9 @@ final class CandidateController
         $_SESSION['_old'] = self::oldInput($positions);
 
         $errors = [];
-        $number = $this->readNumber((int) $cat['id'], (int) $o['id'], $errors);
+        $number = $e['status'] === 'active'
+            ? (int) $o['ballot_number']
+            : $this->readNumber((int) $cat['id'], (int) $o['id'], $errors);
         [$vision, $mission] = $this->readText($errors);
         $newFiles = [];
         $oldFiles = [];
@@ -142,6 +144,19 @@ final class CandidateController
         }
         if ($e['status'] !== 'draft') {
             flash('error', 'Calon hanya dapat diubah saat pemilihan berstatus Draf. Kembalikan ke Draf lebih dulu bila perlu.');
+            redirect('/elections/' . (int) $e['id']);
+        }
+        return $e;
+    }
+
+    private function editableElection(string $id): array
+    {
+        $e = ctype_digit($id) ? Election::find((int) $id) : null;
+        if (!$e) {
+            abort(404, 'Pemilihan tidak ditemukan.');
+        }
+        if (!in_array((string) $e['status'], ['draft', 'active'], true)) {
+            flash('error', 'Data calon hanya dapat diubah saat pemilihan berstatus Draf atau Berlangsung.');
             redirect('/elections/' . (int) $e['id']);
         }
         return $e;

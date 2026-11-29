@@ -13,10 +13,10 @@ document.addEventListener('DOMContentLoaded', function () {
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function r2(v) { return Math.round(v * 100) / 100; }
 
-  var ROLES = ['logo', 'title', 'subtitle', 'name', 'meta', 'election', 'qr', 'footer'];
+  var ROLES = ['logo', 'photo2', 'title', 'subtitle', 'name', 'meta', 'election', 'qr', 'footer'];
   var TEXT  = ['title', 'subtitle', 'name', 'meta', 'election', 'footer'];
   var NAMES = {
-    logo: 'Logo', title: 'Judul', subtitle: 'Sub judul', name: 'Nama pemilih',
+    logo: 'Logo', photo2: 'Foto 2', title: 'Judul', subtitle: 'Sub judul', name: 'Nama pemilih',
     meta: 'Kelas / NIS', election: 'Nama pemilihan', qr: 'QR Code', footer: 'Catatan bawah'
   };
   var defaults = parse(panel.getAttribute('data-defaults'), {});
@@ -74,7 +74,12 @@ document.addEventListener('DOMContentLoaded', function () {
     var el = elOf(r);
     if (!el || !isText(r)) { return; }
     var c = cur().els[r];
-    el.style.fontSize = c.s + 'em';
+    if (r === 'name') {
+      el.style.setProperty('--vcard-name-size', c.s + 'em');
+      el.style.removeProperty('font-size');
+    } else {
+      el.style.fontSize = c.s + 'em';
+    }
     el.style.fontWeight = c.b ? '700' : '400';
     el.style.fontStyle = c.i ? 'italic' : 'normal';
     el.style.textAlign = c.a || 'left';
@@ -85,7 +90,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function clearEl(r) {
     var el = elOf(r);
     if (!el) { return; }
-    ['left', 'top', 'width', 'font-size', 'font-weight', 'font-style', 'text-align', 'font-family'].forEach(function (p) { el.style.removeProperty(p); });
+    ['left', 'top', 'width', 'font-size', 'font-weight', 'font-style', 'text-align', 'font-family', '--vcard-name-size', 'white-space', 'overflow-wrap'].forEach(function (p) { el.style.removeProperty(p); });
     if (r !== 'election') { el.style.removeProperty('color'); }
   }
 
@@ -122,7 +127,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!selected) { return; }
     applyPos(selected);
     applyStyle(selected);
-    if (selected === 'election') { refreshAccent(); }
+    if (selected === 'election' || selected === 'name') { refreshAccent(); }
     place();
     save();
   }
@@ -227,6 +232,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     applyPos(drag.role);
     place();
+    if (drag.role === 'name') { refreshAccent(); }
     save();
   });
 

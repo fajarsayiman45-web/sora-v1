@@ -180,7 +180,7 @@ final class ElectionVoterController
                 'name'     => (string) $c['name'],
                 'class'    => (string) ($c['class_name'] ?? ''),
                 'nis'      => (string) $c['nis'],
-                'election' => (string) $e['election_name'],
+                'election' => Election::displayName($e),
                 'qr_html'  => (string) $c['qr_html'],
             ];
         }

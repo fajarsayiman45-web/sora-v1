@@ -2,11 +2,15 @@
 <link rel="stylesheet" href="<?= e(url('/assets/css/pending.css')) ?>">
 
 <div class="mb-3">
-  <h2 class="h3 mb-1">Dashboard Pemilihan</h2>
-  <p class="text-secondary mb-0">
-    Tampilan layar penuh untuk proyektor atau layar besar: jadwal, partisipasi langsung, dan seluruh calon.
-    Perolehan suara tidak ditampilkan di sini dan tetap terkunci sampai Anda membukanya dengan PIN.
-  </p>
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <div>
+      <h2 class="h3 mb-1">Dashboard Pemilihan</h2>
+      <p class="text-secondary mb-0">
+        Tampilan layar penuh untuk proyektor atau layar besar: jadwal, partisipasi langsung, dan seluruh calon.
+        Perolehan suara tidak ditampilkan di sini dan tetap terkunci sampai Anda membukanya dengan PIN.
+      </p>
+    </div>
+  </div>
 </div>
 
 <?php if (!$rows): ?>

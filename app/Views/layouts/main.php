@@ -17,7 +17,8 @@ $showLiveBack = $isPanitia && (bool) preg_match(
 
 // [alamat, nama (tampil saat kursor di atas ikon), ikon, peran yang boleh melihat]
 $navItems = [
-    ['/dashboard',       $isPanitia ? 'Monitoring' : 'Dashboard', $isPanitia ? 'activity' : 'home', ['super_admin', 'admin', 'kepala_sekolah']],
+    [$isPanitia ? '/monitoring' : '/dashboard', $isPanitia ? 'Monitoring' : 'Dashboard', $isPanitia ? 'activity' : 'home', ['super_admin', 'admin', 'kepala_sekolah']],
+    ['/active-election', 'Lihat Pemilihan Berlangsung', 'eye', ['admin']],
     ['/elections',       'Pemilihan',            'check',      ['super_admin']],
     ['/voters',          'Pemilih',              'users',      ['super_admin']],
     ['/pending',         'Belum Memilih',        'clock',      ['super_admin', 'admin']],
@@ -31,7 +32,6 @@ $navItems = [
     ['/backgrounds',     'Latar Halaman',        'image',      ['super_admin']],
     ['/banners',         'Banner Pemilihan',     'image',      ['super_admin']],
     ['/arena-pengaturan', 'Arena Perhitungan',   'activity',   ['super_admin']],
-    ['/arena-demo',       'Uji Coba',              'activity',   ['super_admin']],
     ['/ekskul-tema',     'Tema Ekskul',          'palette',    ['super_admin']],
     ['/minutes-setting', 'Berita Acara',         'file',       ['super_admin']],   // NESTA-FASE37
     ['/reset',           'Reset Pemilihan',      'alert',      ['super_admin']],
@@ -57,8 +57,9 @@ $navItems = [
 <link href="<?= e(url('/assets/css/live.css')) ?>?v=30" rel="stylesheet">
 <?= \App\Services\BrandService::head() ?>
 <link href="<?= e(url('/assets/css/fase32.css')) ?>?v=32" rel="stylesheet">
+<link href="<?= e(url('/assets/css/mobile-fix.css')) ?>?v=2" rel="stylesheet">
 </head>
-<body class="app-body<?= $isDash ? ' dash-fit' : '' ?>">
+<body class="app-body<?= $isDash ? ' dash-fit' : '' ?><?= $isPanitia ? ' panitia-no-auto-refresh' : '' ?>">
 <nav class="navbar navbar-expand-xl navbar-nesta">
   <div class="container-fluid px-3 px-xl-4">
     <a class="navbar-brand fw-bold" href="<?= e(url('/dashboard')) ?>">
@@ -82,7 +83,8 @@ $navItems = [
         $nBuckets = [];
         foreach ($navItems as $n) {
             if (!in_array($role, $n[3], true)) { continue; }
-            $act = ($path === $n[0]) || ($n[0] !== '/dashboard' && str_starts_with($path, $n[0] . '/'));
+            $isMonitoringPage = $isPanitia && $n[0] === '/monitoring' && (bool) preg_match('#^/elections/\d+/monitor$#', $path);
+            $act = ($path === $n[0]) || ($n[0] !== '/dashboard' && str_starts_with($path, $n[0] . '/')) || $isMonitoringPage;
             $g   = $nOwner[$n[0]] ?? '';
             $key = $g !== '' ? 'g:' . $g : 'i:' . $n[0];
             $nBuckets[$key]['g'] = $g;

@@ -30,9 +30,13 @@ return [
     ['POST', '/pin',              'PinController@save',                ['auth', 'role:kepala_sekolah', 'csrf']],
 
     // ---- Fase 04: pemilihan (Super Admin dan Admin/Panitia) ----
+    ['GET',  '/active-election',             'ElectionController@active',  ['auth', 'role:admin']],
     ['GET',  '/elections',                   'ElectionController@index',   ['auth', 'role:super_admin,admin']],
     ['GET',  '/elections/create',            'ElectionController@create',  ['auth', 'role:super_admin,admin']],
     ['POST', '/elections',                   'ElectionController@store',   ['auth', 'role:super_admin,admin', 'csrf']],
+    ['POST', '/elections/{id}/copy',         'ElectionController@copy',   ['auth', 'role:super_admin', 'csrf']],
+    ['POST', '/elections/{id}/demo-election/randomize', 'ElectionController@randomizeDemoElection', ['auth', 'role:super_admin', 'csrf']],
+    ['POST', '/elections/{id}/pramuka-demo/reset', 'ElectionController@resetPramukaDemo', ['auth', 'role:super_admin', 'csrf']],
     ['GET',  '/elections/{id}',              'ElectionController@show',    ['auth', 'role:super_admin,admin']],
     ['GET',  '/elections/{id}/edit',         'ElectionController@edit',    ['auth', 'role:super_admin,admin']],
     ['POST', '/elections/{id}/update',       'ElectionController@update',  ['auth', 'role:super_admin,admin', 'csrf']],
@@ -47,8 +51,8 @@ return [
     ['POST', '/elections/{id}/categories/{cid}/delete',          'CategoryController@destroy', ['auth', 'role:super_admin,admin', 'csrf']],
     ['GET',  '/elections/{id}/categories/{cid}/options/create',  'CandidateController@create', ['auth', 'role:super_admin,admin']],
     ['POST', '/elections/{id}/categories/{cid}/options',         'CandidateController@store',  ['auth', 'role:super_admin,admin', 'csrf']],
-    ['GET',  '/elections/{id}/options/{oid}/edit',        'CandidateController@edit',    ['auth', 'role:super_admin,admin']],
-    ['POST', '/elections/{id}/options/{oid}/update',      'CandidateController@update',  ['auth', 'role:super_admin,admin', 'csrf']],
+    ['GET',  '/elections/{id}/options/{oid}/edit',        'CandidateController@edit',    ['auth', 'role:super_admin']],
+    ['POST', '/elections/{id}/options/{oid}/update',      'CandidateController@update',  ['auth', 'role:super_admin', 'csrf']],
     ['POST', '/elections/{id}/options/{oid}/delete',      'CandidateController@destroy', ['auth', 'role:super_admin,admin', 'csrf']],
 
     // ---- Fase 04: menampilkan foto calon (file ada di storage, tidak bisa dibuka langsung) ----
@@ -67,6 +71,7 @@ return [
     ['GET',  '/voters',                 'VoterController@index',      ['auth', 'role:super_admin,admin']],
     ['GET',  '/voters/create',          'VoterController@create',     ['auth', 'role:super_admin,admin']],
     ['POST', '/voters',                 'VoterController@store',      ['auth', 'role:super_admin,admin', 'csrf']],
+    ['POST', '/voters/delete-all',      'VoterController@deleteAll',  ['auth', 'role:super_admin', 'csrf']],
     ['GET',  '/voters/import',          'VoterController@importForm', ['auth', 'role:super_admin,admin']],
     ['POST', '/voters/import',          'VoterController@import',     ['auth', 'role:super_admin,admin', 'csrf']],
     ['GET',  '/voters/template.csv',    'VoterController@template',   ['auth', 'role:super_admin,admin']],
@@ -91,6 +96,7 @@ return [
     ['GET',  '/vote/done',   'VotingController@done',   []],
 
     // ---- Fase 06: monitoring partisipasi (Super Admin dan Admin/Panitia) ----
+    ['GET',  '/monitoring',                    'MonitorController@active', ['auth', 'role:super_admin,admin']],
     ['GET',  '/elections/{id}/monitor',       'MonitorController@show', ['auth', 'role:super_admin,admin']],
     ['GET',  '/elections/{id}/monitor.json',  'MonitorController@data', ['auth', 'role:super_admin,admin']],
 
@@ -189,6 +195,10 @@ return [
     ['GET',  '/banner/{name}',          'BannerController@media',  ['auth']],
     ['GET',  '/minutes-setting',        'MinutesSettingController@index', ['auth', 'role:super_admin']],          // NESTA-FASE37: hanya Super Admin
     ['POST', '/minutes-setting',        'MinutesSettingController@save',  ['auth', 'role:super_admin', 'csrf']],
+    ['POST', '/minutes-setting/template', 'MinutesSettingController@saveTemplate', ['auth', 'role:super_admin', 'csrf']],
+    ['POST', '/minutes-setting/template/apply', 'MinutesSettingController@applyTemplate', ['auth', 'role:super_admin', 'csrf']],
+    ['POST', '/minutes-setting/reset',   'MinutesSettingController@reset', ['auth', 'role:super_admin', 'csrf']],
     ['GET',  '/minutes-logo/{name}',    'MinutesSettingController@logo',  ['auth', 'role:super_admin']],
+    ['GET',  '/minutes-signature/{name}', 'MinutesSettingController@signature', ['auth', 'role:super_admin']],
     ['GET',  '/minutes-setting/preview', 'MinutesSettingController@preview', ['auth', 'role:super_admin,admin']],
 ];

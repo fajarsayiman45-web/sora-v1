@@ -1,0 +1,49 @@
+/* Perbaikan HP: kedip putih, navbar menempel, sentuhan tidak lag */
+
+@media (max-width: 767.98px), (pointer: coarse) {
+  /* Latar fixed dan blur membuat repaint dan kedip di HP */
+  body { background-attachment: scroll !important; }
+  .glass, .tile, .navbar-nesta, .bl-panel, .bd-panel, .vote-panel {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  /* Hilangkan animasi dan lapisan berat yang jalan terus */
+  .bg-orb { display: none !important; }
+  .brand-mark, .brand-title, .logo-shine img { animation: none !important; }
+  .logo-shine::after { animation: none !important; display: none !important; }
+  body::after { display: none !important; }
+
+  /* Sentuhan lebih responsif */
+  a, button, .btn, .tile, .nav-ico, label {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tile, .btn-nesta, .stat-card, .cand { transition: none !important; }
+  .tile:hover, .btn-nesta:hover, a.stat-card:hover { transform: none !important; }
+}
+
+/* Navbar menempel di atas */
+.app-body .navbar-nesta {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+@media (max-width: 767.98px) {
+  .app-body {
+    padding-top: 64px;
+  }
+  .app-body .navbar-nesta {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    width: 100%;
+  }
+}
+@media (max-width: 1199.98px) {
+  .navbar-nesta .navbar-collapse {
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+  }
+}

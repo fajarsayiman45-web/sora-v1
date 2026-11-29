@@ -1,0 +1,139 @@
+/* Shared layout safeguards for narrow screens and long pages. */
+html {
+  scroll-padding-top: 5rem;
+  overflow-x: clip;
+}
+
+img, svg, video, canvas {
+  max-width: 100%;
+}
+
+.app-body .navbar-nesta {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+.app-body main,
+.auth-body main,
+.vote-body main {
+  min-width: 0;
+}
+
+.app-body main .row > *,
+.app-body main :is(.card, .glass, .tile, .panel, .stat-card, .live-card, .el-item) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.app-body main .table-responsive {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.app-body main :is(pre, code) {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1199.98px) {
+  .app-body .navbar-nesta .navbar-collapse {
+    max-height: calc(100vh - 4.5rem);
+    max-height: calc(100dvh - 4.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .app-body .navbar-nesta .navbar-nav {
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .app-body main .table-responsive {
+    width: 100%;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, .65) transparent;
+  }
+
+  .app-body main .table-responsive > .table,
+  .app-body main .table-responsive > .table > :not(caption) > * > * {
+    white-space: nowrap;
+  }
+
+  .app-body main .table-responsive > .table {
+    width: max-content;
+    min-width: 100%;
+    margin-bottom: 0;
+  }
+
+  .app-body main .table-responsive::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .app-body main .table-responsive::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, .65);
+    border-radius: 99px;
+  }
+
+  :is(.app-body, .auth-body, .vote-body) main :is(h1, h2, h3, h4, h5, h6, p, a, label, .badge) {
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+
+  :is(.app-body, .auth-body, .vote-body) main p {
+    line-height: 1.5;
+  }
+
+  :is(.app-body, .auth-body) main :is(input, select, textarea, .form-control, .form-select) {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .app-body > main.container {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .app-body main form.row > * {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .app-body main form.row .btn {
+    width: 100%;
+  }
+
+  .app-body main .glass.p-4 {
+    padding: 1rem !important;
+  }
+
+  .app-body main :is(.btn-toolbar, .action-row, .form-row) {
+    flex-wrap: wrap;
+  }
+
+  .app-body main .action-row {
+    align-items: stretch;
+  }
+
+  .app-body main .btn {
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  .app-body main :is(input, select, textarea, .form-control, .form-select) {
+    max-width: 100%;
+  }
+
+  .auth-body {
+    overflow-x: hidden;
+    overflow-y: auto;
+    align-items: flex-start;
+  }
+
+  .auth-body .login-card {
+    padding: 24px 18px;
+  }
+}

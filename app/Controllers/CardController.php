@@ -35,7 +35,7 @@ final class CardController
             'e'       => $e,
             'design'  => CardDesign::forElection($eid),
             'sources' => CardDesign::otherWithDesign($eid),
-            'sample'  => self::sampleCards((string) $e['election_name'], 1)[0],
+            'sample'  => self::sampleCards(Election::displayName($e), 1)[0],
         ], 'main');
     }
 
@@ -81,12 +81,12 @@ final class CardController
             redirect($back);
         }
 
-        // Gambar: latar dan logo
+        // Gambar: latar, logo, dan foto tambahan
         $oldFiles = [];
         $newFiles = [];
         $uploadErrors = [];
-        $labels = ['background' => 'Gambar latar', 'logo' => 'Logo'];
-        foreach (['background' => 'background_path', 'logo' => 'logo_path'] as $kind => $col) {
+        $labels = ['background' => 'Gambar latar', 'logo' => 'Logo', 'photo2' => 'Foto 2'];
+        foreach (['background' => 'background_path', 'logo' => 'logo_path', 'photo2' => 'photo2_path'] as $kind => $col) {
             $d[$col] = $cur[$col];
             if ($d[$col] !== null && Input::flag('remove_' . $kind)) {
                 $oldFiles[] = (string) $d[$col];
@@ -140,7 +140,8 @@ final class CardController
         $d = $src;
         $d['background_path'] = CardAssetService::copy($src['background_path']);
         $d['logo_path']       = CardAssetService::copy($src['logo_path']);
-        $new = array_values(array_filter([$d['background_path'], $d['logo_path']], static fn($f) => $f !== null));
+        $d['photo2_path']     = CardAssetService::copy($src['photo2_path']);
+        $new = array_values(array_filter([$d['background_path'], $d['logo_path'], $d['photo2_path']], static fn($f) => $f !== null));
 
         try {
             CardDesign::save($eid, $d);
@@ -151,7 +152,7 @@ final class CardController
             redirect($back);
         }
 
-        CardAssetService::deleteMany(array_values(array_filter([$cur['background_path'], $cur['logo_path']], static fn($f) => $f !== null)));
+        CardAssetService::deleteMany(array_values(array_filter([$cur['background_path'], $cur['logo_path'], $cur['photo2_path']], static fn($f) => $f !== null)));
         \App\Services\CardLayoutService::copy((int) $srcId, $eid);   // NESTA-FASE31
         AuditService::log('card_design_copied', 'election', (string) $eid, 'Menyalin desain kartu ke ' . $e['election_code'] . ' dari pemilihan #' . (int) $srcId);
         flash('success', 'Desain disalin. Anda bisa mengubahnya lagi di bawah.');
@@ -176,7 +177,7 @@ final class CardController
             'title'     => 'Cetak Contoh Kartu',
             'e'         => $e,
             'design'    => $design,
-            'cards'     => self::sampleCards((string) $e['election_name'], $design['orientation'] === 'portrait' ? 9 : 10),
+            'cards'     => self::sampleCards(Election::displayName($e), $design['orientation'] === 'portrait' ? 9 : 10),
             'designCss' => url('/elections/' . (int) $e['id'] . '/card.css') . '?v=' . rawurlencode((string) $design['updated_at']),
         ], 'print');
     }

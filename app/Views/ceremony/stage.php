@@ -13,8 +13,7 @@ $id = (int) $e['id'];
   <div class="stage-bg"></div>
   <header class="stage-top">
     <div class="stage-brand">
-      <?= \App\Services\BrandService::navMarks() ?>
-      <span><?= e(\App\Services\BrandService::APP_NAME) ?><small><?= e(\App\Services\BrandService::APP_TAGLINE) ?></small></span>
+      <?= \App\Services\BrandService::identity('stage') ?>
     </div>
     <div class="stage-tools">
       <button type="button" class="btn btn-sm btn-outline-light" id="btn-full">Layar penuh</button>
@@ -24,7 +23,7 @@ $id = (int) $e['id'];
 
   <main class="stage-main">
     <div class="stage-kicker"><?= !empty($replay) ? 'PEMUTARAN ULANG' : 'OFFICIAL RESULT' ?></div>
-    <h1 class="stage-election"><?= e($e['election_name']) ?></h1>
+    <h1 class="stage-election"><?= e(\App\Models\Election::displayName($e)) ?></h1>
 
     <section class="panel" data-panel="locked">
       <div class="lock-ring">

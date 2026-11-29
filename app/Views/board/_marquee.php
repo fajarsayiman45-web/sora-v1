@@ -1,7 +1,7 @@
 <?php
 // NESTA-FASE38 - banner otomatis. Spanduk gambar membawa width/height agar lebarnya pasti sebelum dimuat (tanpa lompatan).
 $mq = [];
-$mq[] = ['type' => 'election', 'title' => trim((string) ($e['election_name'] ?? '')), 'desc' => trim((string) ($e['description'] ?? ''))];
+$mq[] = ['type' => 'election', 'title' => \App\Models\Election::displayName($e), 'desc' => trim((string) ($e['description'] ?? ''))];
 foreach (\App\Services\BannerService::list((int) $e['id']) as $bn) {
     if ($bn['kind'] !== 'ballot') {
         $dim = @getimagesize(\App\Services\CardAssetService::path($bn['file']));

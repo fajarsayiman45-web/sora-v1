@@ -3,7 +3,7 @@ $id = (int) $e['id'];
 $kinds = \App\Services\BannerService::KINDS;
 ?>
 <div class="mb-3"><a class="small" href="<?= e(url('/banners')) ?>">&larr; Kembali ke daftar pemilihan</a></div>
-<h2 class="h3 mb-1">Banner: <?= e($e['election_name']) ?></h2>
+<h2 class="h3 mb-1">Banner: <?= e(\App\Models\Election::displayName($e)) ?></h2>
 <p class="text-secondary">
   Gambar tampil bergerak ke samping di Dashboard Pemilihan, berurutan seperti daftar di bawah (setelah papan judul pemilihan).
   Ukuran ideal banner lebar sekitar 1600 x 800 piksel. JPG, PNG, atau WEBP, maksimal 3 MB per gambar.

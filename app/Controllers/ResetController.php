@@ -31,6 +31,11 @@ final class ResetController
         }
         $eid = (int) $e['id'];
 
+        if (Election::isPramukaDemo($e)) {
+            flash('error', 'Pemilihan DEMO Pratama tidak dapat direset dari menu ini.');
+            redirect('/reset');
+        }
+
         if (!ResetService::allowed()) {
             flash('error', 'Fitur reset dimatikan (ALLOW_RESET=false di file .env).');
             redirect('/reset');
@@ -57,7 +62,7 @@ final class ResetController
         }
 
         AuditService::log('election_reset', 'election', (string) $eid, 'RESET UJI COBA ' . $e['election_code'] . ': ' . $r['message']);
-        flash('success', $e['election_name'] . ': ' . $r['message']);
+        flash('success', Election::displayName($e) . ': ' . $r['message']);
         redirect('/reset');
     }
 }

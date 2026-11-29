@@ -1,11 +1,11 @@
 <?php // NESTA-FASE32
 $mode = (string) $payload['mode'];
 ?>
-<link rel="stylesheet" href="<?= e(url('/assets/css/arena.css')) ?>?v=32">
-<link rel="stylesheet" href="<?= e(url('/assets/css/arena-fix.css')) ?>?v=33">
+<link rel="stylesheet" href="<?= e(url('/assets/css/arena.css')) ?>?v=36">
+<link rel="stylesheet" href="<?= e(url('/assets/css/arena-fix.css')) ?>?v=36">
 <link rel="stylesheet" href="<?= e(url('/assets/css/arena-polish.css')) ?>?v=34">
 <link rel="stylesheet" href="<?= e(url('/assets/css/crown.css')) ?>?v=37">
-<link rel="stylesheet" href="<?= e(url('/assets/css/arena-crown.css')) ?>?v=37">
+<link rel="stylesheet" href="<?= e(url('/assets/css/arena-crown.css')) ?>?v=38">
 
 <div id="arena" class="ar ar-<?= e($mode) ?>"
      data-json="<?= e((string) json_encode($payload, JSON_UNESCAPED_UNICODE)) ?>"
@@ -19,7 +19,7 @@ $mode = (string) $payload['mode'];
   <div class="ar-confetti" id="ar-confetti" aria-hidden="true"></div>
 
   <header class="ar-top">
-    <div class="ar-brand">NESTA ELECTION ARENA</div>
+    <div class="ar-brand">SORA ELECTION ARENA</div>
     <?php if ($mode === 'demo'): ?><div class="ar-ribbon">DATA SIMULASI &bull; BUKAN HASIL RESMI</div>
     <?php elseif ($mode === 'live'): ?><div class="ar-ribbon">HASIL SEMENTARA &bull; BUKAN HASIL RESMI</div><?php endif; ?>
     <div class="ar-tools">
@@ -61,7 +61,7 @@ $mode = (string) $payload['mode'];
       <div class="ar-narr" id="ar-narr">&nbsp;</div>
       <div class="ar-boardwrap" id="ar-boardwrap"><div class="ar-board" id="ar-board"></div></div>
       <div class="ar-bnext"><button type="button" id="ar-bnext" class="btn btn-nesta btn-lg ar-btn" hidden>Lanjut</button></div>
-      <div class="ar-over" id="ar-over" hidden></div>
+      <div class="ar-over" id="ar-over" role="status" aria-live="polite" aria-atomic="true" hidden></div>
     </section>
 
     <section class="ar-panel ar-center" data-step="suspense" hidden>
@@ -82,7 +82,7 @@ $mode = (string) $payload['mode'];
     </section>
 
     <section class="ar-panel ar-final" data-step="final" hidden>
-      <div class="ar-kicker">NESTA ELECTION ARENA &bull; <span id="ar-final-badge">FINAL RESULT</span></div>
+      <div class="ar-kicker">SORA ELECTION ARENA &bull; <span id="ar-final-badge">FINAL RESULT</span></div>
       <h2 class="ar-election ar-election-s" id="ar-final-title"></h2>
       <div class="ar-sub" id="ar-final-meta"></div>
       <div id="ar-final-body"></div>
@@ -95,4 +95,4 @@ $mode = (string) $payload['mode'];
 
   </main>
 </div>
-<script src="<?= e(url('/assets/js/arena.js')) ?>?v=35"></script>
+<script src="<?= e(url('/assets/js/arena.js')) ?>?v=36"></script>

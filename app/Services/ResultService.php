@@ -13,8 +13,13 @@ final class ResultService
 {
     public static function tally(int $electionId): array
     {
-        $st = db()->prepare('SELECT ballot_option_id, COUNT(*) AS c FROM votes WHERE election_id = :e GROUP BY ballot_option_id');
-        $st->execute(['e' => $electionId]);
+        $election = \App\Models\Election::find($electionId);
+        $source = (int) ($election['is_demo'] ?? 0) === 1 ? 'demo' : 'real';
+        $st = db()->prepare(
+            'SELECT ballot_option_id, COUNT(*) AS c FROM votes
+             WHERE election_id = :e AND vote_source = :source GROUP BY ballot_option_id'
+        );
+        $st->execute(['e' => $electionId, 'source' => $source]);
         $counts = [];
         foreach ($st->fetchAll() as $r) {
             $counts[(int) $r['ballot_option_id']] = (int) $r['c'];

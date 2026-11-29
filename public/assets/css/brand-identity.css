@@ -1,0 +1,58 @@
+/* Logo kiri | wordmark + tagline di tengah | logo kanan. Dimuat paling akhir di <head>. */
+.brand-identity { text-align: center; }
+.brand-identity .brand-identity-side { min-width: 0; align-items: center; }
+.brand-identity .brand-identity-side:empty { display: none; }
+
+.brand-identity-copy { display: flex; flex-direction: column; align-items: center; min-width: 0; white-space: nowrap; }
+body .brand-identity .brand-identity-copy .brand-identity-name {
+  display: block; margin: 0; font-size: 1em; line-height: 1.05; letter-spacing: .14em; padding-left: .14em; text-transform: none;
+}
+body .brand-identity .brand-identity-copy .brand-identity-tagline {
+  display: block; margin: .12em 0 0; font-size: .19em; line-height: 1.2; letter-spacing: 0;
+  white-space: nowrap; text-align: center; font-weight: 500;
+}
+body .brand-identity .brand-identity-logo {
+  width: auto; height: var(--bi-logo, 40px); max-height: none; max-width: none; object-fit: contain;
+}
+
+/* ---- Login: wordmark tepat di tengah kartu ---- */
+.brand-identity.brand-identity-login {
+  --bi-logo: clamp(48px, 15vw, 68px);
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  column-gap: clamp(6px, 2vw, 12px); align-items: center; width: 100%;
+}
+.brand-identity-login .brand-identity-side { display: flex; }
+.brand-identity-login .brand-identity-left { justify-content: flex-end; }
+.brand-identity-login .brand-identity-right { justify-content: flex-start; }
+.brand-identity-login .brand-identity-side:empty { display: flex; }   /* tetap menjaga wordmark di tengah */
+body .brand-identity-login .brand-identity-copy { font-size: clamp(2.4rem, 11vw, 3.2rem); }
+body .brand-identity-login .brand-identity-copy .brand-identity-name { letter-spacing: .16em; padding-left: .16em; }
+
+/* ---- Varian lain: sebaris, rata kiri halaman ---- */
+.brand-identity-nav, .brand-identity-board, .brand-identity-results, .brand-identity-stage {
+  display: inline-flex; align-items: center; gap: 10px; width: auto;
+}
+.brand-identity-nav .brand-identity-side, .brand-identity-board .brand-identity-side,
+.brand-identity-results .brand-identity-side, .brand-identity-stage .brand-identity-side { display: flex; }
+.brand-identity-nav .brand-identity-side:empty, .brand-identity-board .brand-identity-side:empty,
+.brand-identity-results .brand-identity-side:empty, .brand-identity-stage .brand-identity-side:empty { display: none; }
+
+body .brand-identity-nav, body .brand-identity-board, body .brand-identity-results, body .brand-identity-stage { color: inherit; }
+.brand-identity-nav     { --bi-logo: 40px; }
+.brand-identity-board   { --bi-logo: 52px; }
+.brand-identity-results { --bi-logo: 40px; }
+.brand-identity-stage   { --bi-logo: 44px; }
+body .brand-identity-nav .brand-identity-copy     { font-size: 1.5rem; }
+body .brand-identity-board .brand-identity-copy   { font-size: 1.7rem; }
+body .brand-identity-results .brand-identity-copy { font-size: 1.5rem; }
+body .brand-identity-stage .brand-identity-copy   { font-size: 1.5rem; }
+body .brand-identity-nav .brand-identity-tagline, body .brand-identity-board .brand-identity-tagline,
+body .brand-identity-results .brand-identity-tagline, body .brand-identity-stage .brand-identity-tagline { color: #a9b6e0; }
+
+@media (max-width: 575.98px) {
+  .brand-identity-nav { --bi-logo: 32px; gap: 7px; }
+  .brand-identity-board { --bi-logo: 40px; }
+  body .brand-identity-nav .brand-identity-copy { font-size: 1.15rem; }
+  body .brand-identity-board .brand-identity-copy { font-size: 1.3rem; }
+  body .brand-identity-results .brand-identity-copy, body .brand-identity-stage .brand-identity-copy { font-size: 1.2rem; }
+}

@@ -43,7 +43,7 @@ tr{page-break-inside:avoid;}
 
     public static function electionList(): array
     {
-        $sql = "SELECT e.id, e.election_code, e.election_name, e.status, e.start_at, e.end_at,
+        $sql = "SELECT e.id, e.election_code, e.election_name, e.is_demo, e.status, e.start_at, e.end_at,
                   (SELECT COUNT(*) FROM election_voters ev WHERE ev.election_id = e.id) AS voter_count,
                   (SELECT COUNT(*) FROM voter_participation p JOIN election_voters ev ON ev.id = p.election_voter_id
                     WHERE ev.election_id = e.id) AS voted
@@ -95,7 +95,7 @@ tr{page-break-inside:avoid;}
             $h .= '<div class="school">' . e(mb_strtoupper($school)) . '</div>';
         }
         $h .= '<div class="title">' . e($title) . '</div>';
-        $h .= '<div>' . e((string) $e['election_name']) . ' <span class="muted">(' . e((string) $e['election_code']) . ')</span></div>';
+        $h .= '<div>' . e(\App\Models\Election::displayName($e)) . ' <span class="muted">(' . e((string) $e['election_code']) . ')</span></div>';
         $h .= '<div class="muted">Jadwal: ' . e(self::dt((string) $e['start_at'])) . ' s/d ' . e(self::dt((string) $e['end_at']))
             . ' &middot; Dicetak: ' . e(date('d/m/Y H:i')) . '</div>';
         return $h . '</div>';
@@ -158,15 +158,17 @@ tr{page-break-inside:avoid;}
         }
         $h .= '</tbody></table>';
 
-        $h .= '<h2>Daftar pemilih</h2><table class="t"><thead><tr><th class="c" width="6%">No.</th><th width="18%">NIS</th><th>Nama</th><th width="16%">Kelas</th><th width="18%">Status</th></tr></thead><tbody>';
+        $h .= '<h2>Daftar pemilih</h2><table class="t"><thead><tr><th class="c" width="6%">No.</th><th width="18%">NISN/NIP</th><th>Nama</th><th width="16%">Kelas</th><th width="18%">Status</th></tr></thead><tbody>';
         $n = 0;
         foreach (self::voterRows($eid) as $r) {
             $n++;
-            $h .= '<tr><td class="c">' . $n . '</td><td>' . e((string) $r['student_number']) . '</td><td>' . e((string) $r['full_name'])
+            $h .= '<tr><td class="c">' . $n . '</td><td>' . e((string) ($r['student_number'] ?? '-')) . '</td><td>' . e((string) $r['full_name'])
                 . '</td><td>' . e((string) ($r['class_name'] ?? '')) . '</td><td>' . e(self::voterStatus($r)) . '</td></tr>';
         }
         $h .= '</tbody></table>';
-        $h .= '<div class="note">Laporan ini hanya mencatat apakah seseorang sudah menggunakan hak pilihnya. Sistem tidak menyimpan dan tidak menampilkan siapa memilih siapa.</div>';
+        $h .= '<div class="note">' . ((int) ($e['is_demo'] ?? 0) === 1
+            ? 'Partisipasi pada pemilihan DEMO dihasilkan oleh sistem acak; tidak ada suara nyata yang diberikan melalui QR.'
+            : 'Laporan ini hanya mencatat apakah seseorang sudah menggunakan hak pilihnya. Sistem tidak menyimpan dan tidak menampilkan siapa memilih siapa.') . '</div>';
 
         return self::pdf(self::wrap($h));
     }
@@ -178,7 +180,7 @@ tr{page-break-inside:avoid;}
         $ov     = MonitorService::overview($eid);
         $opened = ResultService::openedAt($eid);
 
-        $h  = self::kop('LAPORAN HASIL PEMILIHAN', $e);
+        $h  = self::kop((int) ($e['is_demo'] ?? 0) === 1 ? 'LAPORAN HASIL PEMILIHAN DEMO' : 'LAPORAN HASIL PEMILIHAN', $e);
         $h .= '<div class="box">Hasil dibuka: <b>' . e(self::dt($opened)) . '</b> &middot; Pemilih yang memilih: <b>' . (int) $t['voted']
             . '</b> dari <b>' . (int) $t['active'] . '</b> pemilih aktif (<b>' . e((string) $t['pct']) . '%</b>) &middot; Pemeriksaan konsistensi suara: <b>'
             . ($ov['consistent'] ? 'cocok' : 'TIDAK COCOK') . '</b></div>';
@@ -212,7 +214,9 @@ tr{page-break-inside:avoid;}
         $h .= '<table class="sign" width="100%"><tr>'
             . '<td>Panitia Pemilihan<br><br><br><br><br>(................................)</td>'
             . '<td>Mengetahui,<br>Kepala Sekolah<br><br><br><br>(................................)</td></tr></table>';
-        $h .= '<div class="note">Suara bersifat rahasia. Sistem tidak menyimpan identitas pemilih pada data suara.</div>';
+        $h .= '<div class="note">' . ((int) ($e['is_demo'] ?? 0) === 1
+            ? 'Laporan ini berisi suara acak DEMO, bukan hasil pemungutan suara sebenarnya.'
+            : 'Suara bersifat rahasia. Sistem tidak menyimpan identitas pemilih pada data suara.') . '</div>';
 
         return self::pdf(self::wrap($h));
     }
@@ -313,7 +317,7 @@ tr{page-break-inside:avoid;}
     private static function infoRows(Worksheet $ws, array $e, array $pairs): int
     {
         $r = 1;
-        self::cell($ws, 1, $r, (string) $e['election_name'], true);
+        self::cell($ws, 1, $r, \App\Models\Election::displayName($e), true);
         $r++;
         $all = array_merge([
             ['Kode', (string) $e['election_code']],
@@ -362,9 +366,9 @@ tr{page-break-inside:avoid;}
         $n = 0;
         foreach (self::voterRows($eid) as $r) {
             $n++;
-            $rows[] = [$n, (string) $r['student_number'], (string) $r['full_name'], (string) ($r['class_name'] ?? ''), self::voterStatus($r)];
+            $rows[] = [$n, (string) ($r['student_number'] ?? '-'), (string) $r['full_name'], (string) ($r['class_name'] ?? ''), self::voterStatus($r)];
         }
-        self::table($w3, 1, ['No.', 'NIS', 'Nama', 'Kelas', 'Status'], $rows);
+        self::table($w3, 1, ['No.', 'NISN/NIP', 'Nama', 'Kelas', 'Status'], $rows);
         $w3->freezePane('A2');
         self::widths($w3, 5);
 

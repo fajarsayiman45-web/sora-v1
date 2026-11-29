@@ -88,22 +88,25 @@ final class Voter
         return $row ?: null;
     }
 
-    public static function numberExists(string $nis, ?int $exceptId): bool
+    public static function numberExists(?string $nis, ?int $exceptId): bool
     {
+        if ($nis === null) {
+            return false;
+        }
         $st = db()->prepare('SELECT id FROM voters WHERE student_number = :n LIMIT 1');
         $st->execute(['n' => $nis]);
         $id = $st->fetchColumn();
         return $id !== false && (int) $id !== (int) $exceptId;
     }
 
-    public static function create(string $nis, string $name, ?string $class): int
+    public static function create(?string $nis, string $name, ?string $class): int
     {
         $st = db()->prepare('INSERT INTO voters (student_number, full_name, class_name, is_active) VALUES (:n, :f, :c, 1)');
         $st->execute(['n' => $nis, 'f' => $name, 'c' => $class]);
         return (int) db()->lastInsertId();
     }
 
-    public static function update(int $id, string $nis, string $name, ?string $class): void
+    public static function update(int $id, ?string $nis, string $name, ?string $class): void
     {
         $st = db()->prepare('UPDATE voters SET student_number = :n, full_name = :f, class_name = :c WHERE id = :id');
         $st->execute(['n' => $nis, 'f' => $name, 'c' => $class, 'id' => $id]);
@@ -123,6 +126,33 @@ final class Voter
         );
         $st->execute(['id' => $id, 'id2' => $id]);
         return $st->rowCount() === 1;
+    }
+
+    /** Hapus seluruh data pemilih dan keterkaitannya, tetapi tidak menghapus suara pemilihan. */
+    public static function deleteAll(): array
+    {
+        $pdo = db();
+        $pdo->beginTransaction();
+        try {
+            $counts = [
+                'voters' => (int) $pdo->query('SELECT COUNT(*) FROM voters')->fetchColumn(),
+                'registrations' => (int) $pdo->query('SELECT COUNT(*) FROM election_voters')->fetchColumn(),
+                'qr_tokens' => (int) $pdo->query('SELECT COUNT(*) FROM qr_tokens')->fetchColumn(),
+                'participation' => (int) $pdo->query('SELECT COUNT(*) FROM voter_participation')->fetchColumn(),
+            ];
+
+            $pdo->exec('DELETE FROM voter_participation');
+            $pdo->exec('DELETE FROM qr_tokens');
+            $pdo->exec('DELETE FROM election_voters');
+            $pdo->exec('DELETE FROM voters');
+            $pdo->commit();
+            return $counts;
+        } catch (\Throwable $e) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            throw $e;
+        }
     }
 
     /** @return string 'added' | 'updated' | 'same' */

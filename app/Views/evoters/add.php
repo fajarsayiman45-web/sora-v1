@@ -5,12 +5,12 @@ $id = (int) $e['id'];
 
 <div class="mb-3"><a class="small" href="<?= e(url('/elections/' . $id . '/voters')) ?>">&larr; Kembali ke daftar pemilih</a></div>
 <h2 class="h3 mb-1">Tambah Pemilih ke Pemilihan</h2>
-<p class="text-secondary"><?= e($e['election_name']) ?>. Hanya pemilih aktif yang belum terdaftar yang tampil di sini (<?= (int) $allAvailable ?> orang).</p>
+<p class="text-secondary"><?= e(\App\Models\Election::displayName($e)) ?>. Hanya pemilih aktif yang belum terdaftar yang tampil di sini (<?= (int) $allAvailable ?> orang).</p>
 
 <div class="glass p-3 mb-3">
   <form method="get" action="<?= e(url('/elections/' . $id . '/voters/add')) ?>" class="row g-2 align-items-center">
     <div class="col-md">
-      <input type="search" class="form-control" name="q" value="<?= e($q) ?>" maxlength="100" placeholder="Cari nama atau NIS (hanya untuk daftar centang di bawah)">
+      <input type="search" class="form-control" name="q" value="<?= e($q) ?>" maxlength="100" placeholder="Cari nama atau NISN/NIP (hanya untuk daftar centang di bawah)">
     </div>
     <div class="col-md-3">
       <select class="form-select" name="class">
@@ -59,7 +59,7 @@ $id = (int) $e['id'];
         <thead>
           <tr>
             <th class="col-check"><input class="form-check-input" type="checkbox" data-check-all="ids[]" aria-label="Pilih semua"></th>
-            <th>NIS</th><th>Nama</th><th>Kelas</th>
+            <th>NISN/NIP</th><th>Nama</th><th>Kelas</th>
           </tr>
         </thead>
         <tbody>
@@ -69,7 +69,7 @@ $id = (int) $e['id'];
         <?php foreach ($available as $v): ?>
           <tr>
             <td class="col-check"><input class="form-check-input" type="checkbox" name="ids[]" value="<?= (int) $v['id'] ?>" aria-label="Pilih <?= e($v['full_name']) ?>"></td>
-            <td><code><?= e($v['student_number']) ?></code></td>
+            <td><code><?= e($v['student_number'] ?? '-') ?></code></td>
             <td><?= e($v['full_name']) ?></td>
             <td><?= e($v['class_name'] ?? '-') ?></td>
           </tr>

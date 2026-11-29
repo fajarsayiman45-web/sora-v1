@@ -1,6 +1,7 @@
 /* NESTA-FASE31 - tampilan editor geser bebas. Tanpa style="" di HTML karena diblokir CSP. */
 .vcard-editing { touch-action: none; -webkit-user-select: none; user-select: none; }
 .vcard-editing [data-role="logo"],
+.vcard-editing [data-role="photo2"],
 .vcard-editing [data-role="title"],
 .vcard-editing [data-role="subtitle"],
 .vcard-editing [data-role="name"],

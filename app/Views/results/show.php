@@ -17,7 +17,7 @@ $id = (int) $e['id'];
 <?php if ($locked): ?>
   <section class="glass res-head text-center">
     <div class="res-kicker">HASIL TERKUNCI</div>
-    <h1 class="h4 mb-2"><?= e($e['election_name']) ?></h1>
+    <h1 class="h4 mb-2"><?= e(\App\Models\Election::displayName($e)) ?></h1>
     <p class="text-secondary mb-0">Hasil belum dibuka. Hasil hanya dibuka oleh Kepala Sekolah setelah pemilihan ditutup.</p>
   </section>
 <?php else: ?>
@@ -25,8 +25,8 @@ $id = (int) $e['id'];
   <div id="confetti" class="confetti-layer" aria-hidden="true"></div>
 
   <section class="glass res-head">
-    <div class="res-kicker">HASIL RESMI</div>
-    <h1 class="h3 mb-1"><?= e($e['election_name']) ?></h1>
+    <div class="res-kicker"><?= (int) ($e['is_demo'] ?? 0) === 1 ? 'HASIL DEMO' : 'HASIL RESMI' ?></div>
+    <h1 class="h3 mb-1"><?= e(\App\Models\Election::displayName($e)) ?></h1>
     <div class="text-secondary small">
       Dibuka <?= $opened ? e(date('d/m/Y H:i', strtotime($opened))) : '-' ?> &middot;
       <?= (int) $t['voted'] ?> dari <?= (int) $t['active'] ?> pemilih ikut memilih (<?= e((string) $t['pct']) ?>%)

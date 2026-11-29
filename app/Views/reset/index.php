@@ -28,7 +28,7 @@
       <?php foreach ($rows as $r): ?>
         <?php $can = $allowed && \App\Services\ResetService::canReset($r); ?>
         <tr>
-          <td><?= e($r['election_name']) ?><div class="small text-secondary"><code><?= e($r['election_code']) ?></code></div></td>
+          <td><?= e(\App\Models\Election::displayName($r)) ?><div class="small text-secondary"><code><?= e($r['election_code']) ?></code></div></td>
           <td><span class="badge <?= e(\App\Models\Election::statusBadge($r['status'])) ?>"><?= e(\App\Models\Election::statusLabel($r['status'])) ?></span></td>
           <td class="text-center"><?= (int) $r['voted'] ?></td>
           <td class="text-center"><?= (int) $r['vote_rows'] ?></td>

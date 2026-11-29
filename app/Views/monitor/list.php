@@ -17,7 +17,7 @@ $title2 = $f === 'voted' ? 'Pemilih yang Sudah Memilih' : 'Semua Pemilih Aktif';
 <div class="mb-3">
   <h2 class="h3 mb-1"><?= e($title2) ?></h2>
   <p class="text-secondary mb-0">
-    <?= e($e['election_name']) ?> &middot;
+    <?= e(\App\Models\Election::displayName($e)) ?> &middot;
     <span class="badge <?= e(\App\Models\Election::statusBadge($e['status'])) ?>"><?= e(\App\Models\Election::statusLabel($e['status'])) ?></span>
     &middot; <span class="small">Diperbarui otomatis tiap 30 detik</span>
   </p>
@@ -48,7 +48,7 @@ $title2 = $f === 'voted' ? 'Pemilih yang Sudah Memilih' : 'Semua Pemilih Aktif';
     <input type="hidden" name="f" value="<?= e($f) ?>">
     <?php if ($class !== ''): ?><input type="hidden" name="class" value="<?= e($class) ?>"><?php endif; ?>
     <div class="col-md">
-      <input type="search" class="form-control" name="q" value="<?= e($q) ?>" maxlength="100" placeholder="Cari nama atau NIS">
+      <input type="search" class="form-control" name="q" value="<?= e($q) ?>" maxlength="100" placeholder="Cari nama atau NISN/NIP">
     </div>
     <div class="col-md-auto d-flex gap-2">
       <button type="submit" class="btn btn-nesta">Cari</button>
@@ -61,7 +61,7 @@ $title2 = $f === 'voted' ? 'Pemilih yang Sudah Memilih' : 'Semua Pemilih Aktif';
   <div class="small text-secondary mb-2 px-1"><?= count($rows) ?> pemilih ditampilkan<?= $class !== '' ? ' (kelas ' . e($class) . ')' : '' ?>.</div>
   <div class="table-responsive">
     <table class="table table-nesta table-sm align-middle mb-0">
-      <thead><tr><th class="text-center">No.</th><th>NIS</th><th>Nama</th><th>Kelas</th><th>Status</th><th>QR Code</th></tr></thead>
+      <thead><tr><th class="text-center">No.</th><th>NISN/NIP</th><th>Nama</th><th>Kelas</th><th>Status</th><th>QR Code</th></tr></thead>
       <tbody>
       <?php if (!$rows): ?>
         <tr><td colspan="6" class="text-center text-secondary py-4">Tidak ada data yang cocok.</td></tr>
@@ -69,7 +69,7 @@ $title2 = $f === 'voted' ? 'Pemilih yang Sudah Memilih' : 'Semua Pemilih Aktif';
       <?php foreach ($rows as $i => $r): ?>
         <tr>
           <td class="text-center text-secondary"><?= $i + 1 ?></td>
-          <td><code><?= e($r['student_number']) ?></code></td>
+          <td><code><?= e($r['student_number'] ?? '-') ?></code></td>
           <td><?= e($r['full_name']) ?></td>
           <td><?= e($r['class_name'] ?? '-') ?></td>
           <td>
@@ -89,4 +89,4 @@ $title2 = $f === 'voted' ? 'Pemilih yang Sudah Memilih' : 'Semua Pemilih Aktif';
 </div>
 <p class="small text-secondary mt-3 mb-0">Halaman ini hanya menunjukkan sudah atau belum memilih. Sistem tidak menyimpan dan tidak menampilkan siapa memilih siapa.</p>
 
-<script src="<?= e(url('/assets/js/pending.js')) ?>"></script>
+<script src="<?= e(url('/assets/js/pending.js')) ?>?v=2"></script>

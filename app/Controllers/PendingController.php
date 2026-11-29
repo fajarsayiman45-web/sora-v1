@@ -8,6 +8,7 @@ use App\Helpers\View;
 use App\Models\Election;
 use App\Services\AuditService;
 use App\Services\PendingService;
+use App\Services\QRService;
 use App\Services\ReportService;
 
 /** Pantau pemilih yang belum memilih (Super Admin dan Admin/Panitia; diatur di routes/web.php). */
@@ -33,6 +34,9 @@ final class PendingController
             $class = '';
         }
 
+        $batch = bin2hex(random_bytes(16));
+        $_SESSION['_qr_batch'] = $batch;
+
         View::render('pending/show', [
             'title'   => 'Belum Memilih',
             'e'       => $e,
@@ -41,6 +45,9 @@ final class PendingController
             'rows'    => PendingService::pendingList($eid, $q, $class, 1000),
             'q'       => $q,
             'class'   => $class,
+            'batch'      => $batch,
+            'baseUrl'    => QRService::defaultBaseUrl(),
+            'canIssueQr' => in_array((string) $e['status'], ['draft', 'scheduled', 'active'], true),
         ], 'main');
     }
 
@@ -51,7 +58,7 @@ final class PendingController
         $q   = self::get('q', 100);
         $class = self::get('class', 30);
 
-        $out = "\xEF\xBB\xBF" . "NIS;Nama;Kelas;QR Code\r\n";
+        $out = "\xEF\xBB\xBF" . "NISN/NIP;Nama;Kelas;QR Code\r\n";
         foreach (PendingService::pendingList($eid, $q, $class, 5000) as $r) {
             $out .= self::cell((string) $r['student_number']) . ';' . self::cell((string) $r['full_name']) . ';'
                 . self::cell((string) ($r['class_name'] ?? '')) . ';' . ((int) $r['has_qr'] === 1 ? 'Aktif' : 'Belum ada') . "\r\n";

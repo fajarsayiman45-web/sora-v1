@@ -30,7 +30,7 @@ if ($status === 'published') { $resultHref = url('/results/' . $eid); }
     <div class="bd-brand"><?= \App\Services\BrandService::identity('board') ?></div>
     <div class="bd-headtext">
       <div class="bd-kicker">DASHBOARD PEMILIHAN</div>
-      <h1 class="bd-title"><?= e($e['election_name']) ?></h1>
+      <h1 class="bd-title"><?= e(\App\Models\Election::displayName($e)) ?></h1>
       <?php $dsc2 = trim((string) ($e['description'] ?? '')); if ($dsc2 !== ''): ?><div class="bd-desc2" title="<?= e($dsc2) ?>"><?= e($dsc2) ?></div><?php endif; ?>
       <div class="bd-meta">
         <span id="bd-status" class="badge <?= e($live['status_badge']) ?>"><?= e($live['status_label']) ?></span>

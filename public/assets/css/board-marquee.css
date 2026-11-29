@@ -18,35 +18,51 @@
 }
 
 /* ---------- Kartu calon (ukuran huruf diatur board.js lewat --mq-fs) ---------- */
-.mq-cand { display: flex; width: 640px; }
-.mq-photos { position: relative; flex: 0 0 auto; height: 100%; aspect-ratio: 4 / 5; display: flex; background: #1b0e08; }
+.mq-cand {
+  display: flex; width: 640px;
+  border-radius: var(--nt-r, 22px);
+  border-color: rgba(var(--nt-glow-rgb, 217, 178, 95), .72);
+  background-color: var(--nt-dark, #1b2a45);
+  background-image: linear-gradient(135deg, rgba(var(--nt-p-rgb, 58, 27, 16), .42), rgba(var(--nt-s-rgb, 95, 50, 32), .42) 55%, rgba(var(--nt-dark-rgb, 27, 42, 69), .96));
+  box-shadow: inset 0 0 0 2px rgba(var(--nt-glow-rgb, 217, 178, 95), .15);
+}
+.mq-photos { position: relative; flex: 0 0 auto; height: 100%; aspect-ratio: 4 / 5; display: flex; background: var(--nt-dark, #1b0e08); }
 .mq-pair .mq-photos { aspect-ratio: 5 / 4; }
 .mq-photos img { flex: 1 1 0; min-width: 0; height: 100%; object-fit: cover; object-position: center 18%; }
-.mq-photos img + img, .mq-photos .mq-init + img { border-left: 2px solid #d9b25f; }
-.mq-init { flex: 1 1 0; display: grid; place-items: center; font: 800 4rem Georgia, serif; background: linear-gradient(135deg, #7f1d1d, #b91c1c); }
+.mq-photos img + img, .mq-photos .mq-init + img { border-left: 2px solid var(--nt-glow, #d9b25f); }
+.mq-init {
+  flex: 1 1 0; display: grid; place-items: center; font: 800 4rem Georgia, serif;
+  color: var(--nt-onps, #fff); background: linear-gradient(135deg, var(--nt-p, #7f1d1d), var(--nt-s, #b91c1c));
+}
 
-.mq-copy { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; overflow: hidden; padding: 18px 22px; font-size: var(--mq-fs, 18px); }
+.mq-copy {
+  flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; overflow: hidden; padding: 18px 22px;
+  color: #f8fafc; font-family: var(--nt-hf, system-ui, 'Segoe UI', sans-serif); font-size: var(--mq-fs, 18px);
+}
 .mq-in { margin: auto 0; display: flex; flex-direction: column; gap: .6em; min-width: 0; }
-.mq-kicker { font-size: .7em; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #f2cc76; }
+.mq-kicker { font-size: .7em; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--nt-glow2, #f2cc76); }
 
 /* Lencana nomor: besar dan jelas */
 .mq-no {
   align-self: flex-start; display: inline-flex; align-items: center; gap: .7em; padding: .3em .35em .3em 1.1em;
-  border-radius: 99px; font-size: .95em; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
-  color: #2a1604; background: linear-gradient(135deg, #fff1bf, #e2b650 60%, #c99a3c); box-shadow: 0 4px 14px rgba(0, 0, 0, .4);
+  border-radius: var(--nt-rb, 99px); font-size: .95em; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--nt-onbtn, #2a1604);
+  background: linear-gradient(135deg, var(--nt-p, #fff1bf), var(--nt-p2, #e2b650));
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .4);
 }
 .mq-no b {
   display: grid; place-items: center; min-width: 1.5em; height: 1.5em; padding: 0 .1em; box-sizing: border-box;
   border-radius: 50%; border: .07em solid #fff; letter-spacing: 0;
-  font: 900 2.3em/1 Georgia, 'Times New Roman', serif; color: #fff6d6; background: #3a1608;
+  font: 900 2.3em/1 var(--nt-hf, Georgia, 'Times New Roman', serif);
+  color: var(--nt-glow2, #fff6d6); background: var(--nt-dark, #3a1608); border-color: var(--nt-glow, #fff);
 }
 
 /* Nama: kata tidak dipecah; bila tidak muat, huruf dikecilkan oleh JS */
 .mq-names { display: flex; flex-direction: column; gap: .5em; }
 .mq-mem { display: flex; flex-direction: column; min-width: 0; }
-.mq-mem small { font-size: .65em; letter-spacing: .2em; text-transform: uppercase; color: #f2cc76; }
+.mq-mem small { font-size: .65em; letter-spacing: .2em; text-transform: uppercase; color: var(--nt-glow2, #f2cc76); }
 .mq-mem strong {
-  font: 800 1.75em/1.1 Georgia, 'Times New Roman', serif; text-transform: uppercase;
+  font: 800 1.75em/1.1 var(--nt-hf, Georgia, 'Times New Roman', serif); text-transform: uppercase;
   text-wrap: balance; overflow-wrap: normal; word-break: normal; hyphens: manual;
 }
 .mq-pair .mq-mem strong { font-size: 1.45em; }
@@ -54,12 +70,21 @@
 
 /* Visi dan misi: semua muat di dalam border */
 .mq-vm {
-  display: grid; gap: .6em 1.2em; padding-top: .7em; border-top: 1px solid rgba(217, 178, 95, .45);
-  font-size: .85em; line-height: 1.4;
+  display: grid; gap: .6em 1.2em; padding: .75em;
+  border: 1px solid rgba(var(--nt-glow-rgb, 184, 141, 64), .75); border-radius: var(--nt-r, 12px);
+  background: linear-gradient(135deg, var(--nt-panel2, #101827), var(--nt-panel, #101827)) !important;
+  color: #f8fafc !important; text-shadow: none;
+  font-size: .85em; font-weight: 500; line-height: 1.45;
 }
 .mq-vm.two { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
-.mq-vm section { min-width: 0; }
-.mq-vm h5 { margin: 0 0 .25em; font-size: .75em; letter-spacing: .2em; text-transform: uppercase; color: #f2cc76; }
+.mq-vm section { min-width: 0; color: #f8fafc !important; }
+.mq-vm h5 { margin: 0 0 .25em; font-size: .8em; letter-spacing: .16em; text-transform: uppercase; color: var(--nt-glow2, #ffe08a) !important; }
+.mq-vm .vm-li, .mq-vm .vm-p, .mq-vm .vm-t { color: #f8fafc !important; }
+.mq-vm .vm-n {
+  color: var(--nt-dark, #211a0a) !important;
+  background: var(--nt-glow2, #ffe08a) !important;
+  border-color: var(--nt-glow, #fff3c4) !important;
+}
 
 /* ---------- Judul pemilihan dan kategori ---------- */
 .mq-election, .mq-category {

@@ -146,7 +146,12 @@ final class CeremonyController
             AuditService::log('result_open_failed', 'election', (string) $eid, 'Pembukaan hasil gagal: ' . $err);
             $this->json(['ok' => false, 'message' => $err], 409);
         }
-        AuditService::log('result_opened', 'election', (string) $eid, 'Hasil resmi dibuka: ' . $e['election_code']);
+        AuditService::log(
+            'result_opened',
+            'election',
+            (string) $eid,
+            ((int) ($e['is_demo'] ?? 0) === 1 ? 'Hasil DEMO dibuka: ' : 'Hasil resmi dibuka: ') . $e['election_code']
+        );
         $this->json(['ok' => true, 'url' => url('/results/' . $eid) . '?c=1']);
     }
 

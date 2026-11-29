@@ -2,13 +2,19 @@
 $id     = (int) $e['id'];
 $status = (string) $e['status'];
 $isDraft = $status === 'draft';
+$isSuperAdmin = (auth_user()['role'] ?? '') === 'super_admin';
+$canEditCandidates = $isSuperAdmin && in_array($status, ['draft', 'active'], true);
+$scheduleMode = (string) ($_SESSION['_schedule_mode'] ?? 'real');
+unset($_SESSION['_schedule_mode']);
 $fmt = static fn(string $dt): string => date('d/m/Y H:i', strtotime($dt));
 
 // tombol perpindahan status: [nilai tujuan, teks tombol, kelas tombol, pesan konfirmasi]
 $moves = [
-    'draft'     => [['scheduled', 'Jadwalkan', 'btn-nesta', 'Jadwalkan pemilihan ini? Calon akan dikunci sampai Anda mengembalikannya ke Draf.']],
+    'draft'     => [],
     'scheduled' => [
-        ['active', 'Mulai Pemilihan', 'btn-success', 'Mulai pemilihan sekarang? Pemilih dapat mulai memberikan suara.'],
+        ['active', 'Mulai Pemilihan', 'btn-success', (int) ($e['is_demo'] ?? 0) === 1
+            ? 'Mulai pemilihan DEMO? QR tidak menerima suara nyata.'
+            : 'Mulai pemilihan sekarang? Pemilih dapat mulai memberikan suara.'],
         ['draft',  'Kembalikan ke Draf', 'btn-outline-light', 'Kembalikan ke Draf agar calon dapat diubah?'],
     ],
     'active'    => [['closed', 'Tutup Pemilihan', 'btn-warning', 'Tutup pemilihan? Setelah ditutup tidak ada suara yang dapat masuk dan tidak bisa dibuka kembali.']],
@@ -27,11 +33,12 @@ $settingLabels = [
 <div class="glass p-4 mb-3">
   <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
     <div>
-      <h2 class="h3 mb-1"><?= e($e['election_name']) ?></h2>
+      <h2 class="h3 mb-1"><?= e(\App\Models\Election::displayName($e)) ?></h2>
       <div class="text-secondary">
         <code><?= e($e['election_code']) ?></code> &middot;
         <?= count($categories) ?> kategori &middot;
         <span class="badge <?= e(\App\Models\Election::statusBadge($status)) ?>"><?= e(\App\Models\Election::statusLabel($status)) ?></span>
+        <?php if ((int) ($e['is_demo'] ?? 0) === 1): ?> <span class="badge text-bg-warning">DEMO</span><?php endif; ?>
       </div>
       <div class="small text-secondary mt-2">
         <?= e($fmt($e['start_at'])) ?> s/d <?= e($fmt($e['end_at'])) ?> &middot;
@@ -51,6 +58,18 @@ $settingLabels = [
       <?php if ($status !== 'published'): ?>
         <a class="btn btn-sm btn-outline-light" href="<?= e(url('/elections/' . $id . '/edit')) ?>">Ubah</a>
       <?php endif; ?>
+      <?php if ($status === 'draft'): ?>
+        <form method="post" action="<?= e(url('/elections/' . $id . '/status')) ?>" class="m-0 d-flex flex-wrap gap-2 align-items-center">
+          <?= csrf_field() ?>
+          <input type="hidden" name="to" value="scheduled">
+          <label for="schedule-mode" class="visually-hidden">Jenis pemilihan</label>
+          <select id="schedule-mode" name="mode" class="form-select form-select-sm w-auto" required>
+            <option value="real"<?= $scheduleMode === 'real' ? ' selected' : '' ?>>Pemilihan sebenarnya</option>
+            <option value="demo"<?= $scheduleMode === 'demo' ? ' selected' : '' ?>>Demo (DEMO)</option>
+          </select>
+          <button type="submit" class="btn btn-sm btn-nesta">Jadwalkan</button>
+        </form>
+      <?php endif; ?>
       <?php foreach (($moves[$status] ?? []) as $m): ?>
         <form method="post" action="<?= e(url('/elections/' . $id . '/status')) ?>" data-confirm="<?= e($m[3]) ?>" class="m-0">
           <?= csrf_field() ?>
@@ -58,7 +77,14 @@ $settingLabels = [
           <button type="submit" class="btn btn-sm <?= e($m[2]) ?>"><?= e($m[1]) ?></button>
         </form>
       <?php endforeach; ?>
-      <?php if ($isDraft): ?>
+      <?php if ($isSuperAdmin && $status === 'active' && (int) ($e['is_demo'] ?? 0) === 1): ?>
+        <form method="post" action="<?= e(url('/elections/' . $id . '/demo-election/randomize')) ?>"
+              data-confirm="<?= e($demoGenerated ? 'Acak ulang suara DEMO? Hasil sebelumnya diganti dan sekitar 10% pemilih tetap belum memilih.' : 'Acak suara DEMO dan sisakan sekitar 10% pemilih aktif belum memilih?') ?>" class="m-0">
+          <?= csrf_field() ?>
+          <button type="submit" class="btn btn-sm btn-outline-warning">Acak Suara DEMO (sisakan 10%)</button>
+        </form>
+      <?php endif; ?>
+      <?php if ($isDraft && !\App\Models\Election::isPramukaDemo($e)): ?>
         <form method="post" action="<?= e(url('/elections/' . $id . '/delete')) ?>" data-confirm="Hapus pemilihan ini beserta semua calonnya? Tindakan ini tidak dapat dibatalkan." class="m-0">
           <?= csrf_field() ?>
           <button type="submit" class="btn btn-sm btn-outline-danger">Hapus</button>
@@ -67,6 +93,17 @@ $settingLabels = [
     </div>
   </div>
 </div>
+
+<?php if ((int) ($e['is_demo'] ?? 0) === 1): ?>
+  <div class="alert alert-warning" role="status">
+    <strong>Pemilihan DEMO.</strong> QR tidak menerima suara nyata. Pengacakan memberi satu pilihan per kategori kepada sekitar 90% pemilih aktif; jumlah yang disisakan dibulatkan ke atas dan minimal satu suara dibuat.
+    <?php if ($demoGenerated): ?>
+      Suara DEMO sudah diacak.
+    <?php elseif ($status === 'active'): ?>
+      Acak suara sebelum pemilihan ditutup.
+    <?php endif; ?>
+  </div>
+<?php endif; ?>
 
 <?php if ($isDraft || $status === 'scheduled'): ?>
 <div class="glass p-4 mb-3">
@@ -91,7 +128,9 @@ $settingLabels = [
     <a class="btn btn-sm btn-nesta" href="<?= e(url('/elections/' . $id . '/categories/create')) ?>">+ Tambah Kategori</a>
   <?php endif; ?>
 </div>
-<?php if (!$isDraft): ?>
+<?php if ($status === 'active'): ?>
+  <p class="small text-secondary">Kategori dan jumlah calon terkunci. Super Admin dapat memperbaiki data calon selama pemilihan berlangsung; nomor urut tidak dapat diubah.</p>
+<?php elseif (!$isDraft): ?>
   <p class="small text-secondary">Kategori dan calon terkunci. Kembalikan pemilihan ke Draf bila perlu mengubahnya (hanya bisa dari status Terjadwal).</p>
 <?php endif; ?>
 
@@ -136,14 +175,18 @@ $settingLabels = [
                 <div class="ballot-no"><?= (int) $o['ballot_number'] ?></div>
                 <div class="fw-semibold"><?= e($o['option_name']) ?></div>
               </div>
-              <?php if ($isDraft): ?>
+              <?php if ($canEditCandidates || $isDraft): ?>
                 <div class="d-flex gap-2">
-                  <a class="btn btn-sm btn-outline-light" href="<?= e(url('/elections/' . $id . '/options/' . (int) $o['id'] . '/edit')) ?>">Ubah</a>
+                  <?php if ($canEditCandidates): ?>
+                    <a class="btn btn-sm btn-outline-light" href="<?= e(url('/elections/' . $id . '/options/' . (int) $o['id'] . '/edit')) ?>">Ubah</a>
+                  <?php endif; ?>
+                  <?php if ($isDraft): ?>
                   <form method="post" action="<?= e(url('/elections/' . $id . '/options/' . (int) $o['id'] . '/delete')) ?>"
                         data-confirm="Hapus pilihan nomor <?= (int) $o['ballot_number'] ?>?" class="m-0">
                     <?= csrf_field() ?>
                     <button type="submit" class="btn btn-sm btn-outline-danger">Hapus</button>
                   </form>
+                  <?php endif; ?>
                 </div>
               <?php endif; ?>
             </div>

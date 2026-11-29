@@ -57,7 +57,7 @@ final class ArenaController
         }
         ArenaService::setLive($eid, $on);
         AuditService::log($on ? 'arena_live_enabled' : 'arena_live_disabled', 'election', (string) $eid, ($on ? 'Live counting DIAKTIFKAN: ' : 'Live counting dimatikan: ') . $e['election_code']);
-        flash('success', $on ? 'Live counting diaktifkan untuk ' . $e['election_name'] . '. Hanya Super Admin dan Kepala Sekolah yang dapat membukanya.' : 'Live counting dimatikan.');
+        flash('success', $on ? 'Live counting diaktifkan untuk ' . Election::displayName($e) . '. Hanya Super Admin dan Kepala Sekolah yang dapat membukanya.' : 'Live counting dimatikan.');
         redirect('/arena-pengaturan');
     }
 

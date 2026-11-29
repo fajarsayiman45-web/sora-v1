@@ -45,7 +45,8 @@ final class VotingService
     {
         $sql = 'SELECT ev.id AS ev_id, t.expires_at, t.revoked_at,
                        v.full_name, v.class_name, v.is_active AS voter_active,
-                       e.id AS election_id, e.election_code, e.election_name, e.description AS election_desc, e.status AS election_status, e.start_at, e.end_at,
+                       e.id AS election_id, e.election_code, e.election_name, e.is_demo AS is_demo,
+                       e.description AS election_desc, e.status AS election_status, e.start_at, e.end_at,
                        EXISTS (SELECT 1 FROM voter_participation p WHERE p.election_voter_id = ev.id) AS has_voted
                 FROM qr_tokens t
                 JOIN election_voters ev ON ev.id = t.election_voter_id

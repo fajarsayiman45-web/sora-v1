@@ -10,6 +10,15 @@ use App\Services\MonitorService;
 
 final class MonitorController
 {
+    public function active(): void
+    {
+        $id = Election::firstActiveId();
+        if ($id === null) {
+            redirect('/dashboard');
+        }
+        redirect('/elections/' . $id . '/monitor');
+    }
+
     public function show(string $id): void
     {
         $e = $this->election($id);

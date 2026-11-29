@@ -6,6 +6,45 @@ document.addEventListener('DOMContentLoaded', function () {
     printBtn.addEventListener('click', function () { window.print(); });
   }
 
+  function fitName(el) {
+    if (!el || el.hidden || !el.textContent.trim()) { return; }
+    var card = el.closest('.vcard');
+    var width = el.clientWidth;
+    if (!card || width < 1) { return; }
+
+    el.style.removeProperty('font-size');
+    el.style.whiteSpace = 'nowrap';
+    el.style.overflowWrap = 'normal';
+    var baseSize = parseFloat(window.getComputedStyle(el).fontSize) || 0;
+    var cardSize = parseFloat(window.getComputedStyle(card).fontSize) || 0;
+    if (baseSize < 1 || cardSize < 1 || el.scrollWidth <= width) { return; }
+
+    var minScale = Math.min(1, (cardSize * 0.3) / baseSize);
+    el.style.fontSize = (baseSize * minScale) + 'px';
+    if (el.scrollWidth > width) {
+      el.style.whiteSpace = 'normal';
+      el.style.overflowWrap = 'anywhere';
+      return;
+    }
+
+    var low = minScale, high = 1;
+    for (var i = 0; i < 16; i++) {
+      var mid = (low + high) / 2;
+      el.style.fontSize = (baseSize * mid) + 'px';
+      if (el.scrollWidth <= width) { low = mid; } else { high = mid; }
+    }
+    el.style.fontSize = (baseSize * low) + 'px';
+  }
+
+  function fitAllNames() {
+    document.querySelectorAll('.vcard-name').forEach(fitName);
+  }
+
+  window.addEventListener('resize', fitAllNames);
+  window.addEventListener('beforeprint', fitAllNames);
+  window.addEventListener('afterprint', fitAllNames);
+  fitAllNames();
+
   var form = document.getElementById('card-form');
   var card = document.getElementById('vcard-preview');
   if (!form || !card) { return; }
@@ -48,6 +87,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     var nameEl = part('name');
     nameEl.hidden = !field('show_name').checked;
+    fitName(nameEl);
 
     var meta = [];
     if (field('show_class').checked && card.dataset.class) { meta.push(card.dataset.class); }
@@ -85,6 +125,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   watchImage('background', 'bgimg', 'remove_background');
   watchImage('logo', 'logo', 'remove_logo');
+  watchImage('photo2', 'photo2', 'remove_photo2');
 
   form.addEventListener('input', update);
   form.addEventListener('change', update);

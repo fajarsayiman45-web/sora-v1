@@ -187,7 +187,8 @@ final class QRService
         $st = db()->prepare(
             'SELECT t.expires_at, t.revoked_at, ev.id AS ev_id,
                     v.full_name, v.class_name, v.is_active AS voter_active,
-                    e.id AS election_id, e.election_name, e.status AS election_status, e.start_at, e.end_at,
+                    e.id AS election_id, e.election_name, e.is_demo AS is_demo,
+                    e.status AS election_status, e.start_at, e.end_at,
                     EXISTS (SELECT 1 FROM voter_participation p WHERE p.election_voter_id = ev.id) AS has_voted
              FROM qr_tokens t
              JOIN election_voters ev ON ev.id = t.election_voter_id
@@ -212,9 +213,6 @@ final class QRService
         if ((int) $r['voter_active'] !== 1) {
             return 'inactive';
         }
-        if ((int) $r['has_voted'] === 1) {
-            return 'voted';
-        }
         $s = (string) $r['election_status'];
         if (in_array($s, ['closed', 'published'], true)) {
             return 'closed';
@@ -224,6 +222,12 @@ final class QRService
         }
         if (time() > strtotime((string) $r['end_at'])) {
             return 'closed';
+        }
+        if ((int) ($r['is_demo'] ?? 0) === 1) {
+            return 'demo';
+        }
+        if ((int) $r['has_voted'] === 1) {
+            return 'voted';
         }
         return 'ok';
     }

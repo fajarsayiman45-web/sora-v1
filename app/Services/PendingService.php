@@ -56,7 +56,7 @@ final class PendingService
             $out[] = [
                 'id'         => $eid,
                 'code'       => (string) $e['election_code'],
-                'name'       => (string) $e['election_name'],
+                'name'       => Election::displayName($e),
                 'status'     => (string) $e['status'],
                 'categories' => count(Category::forElection($eid)),
                 'active'     => $s['active'],
@@ -111,7 +111,7 @@ final class PendingService
         }
         $limit = max(1, $limit);
         $st = db()->prepare(
-            'SELECT v.student_number, v.full_name, v.class_name, ' . self::HAS_QR . ' AS has_qr
+            'SELECT ev.id AS ev_id, v.student_number, v.full_name, v.class_name, ' . self::HAS_QR . ' AS has_qr
              FROM election_voters ev JOIN voters v ON v.id = ev.voter_id
              WHERE ' . implode(' AND ', $w) . " ORDER BY v.class_name, v.full_name LIMIT {$limit}"
         );

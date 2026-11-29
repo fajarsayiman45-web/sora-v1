@@ -185,10 +185,13 @@ final class BrandService
         // NESTA-FASE37: logo tanpa bingkai kaca + kilau (dimuat paling akhir agar menang atas CSS lain)
         $h .= '<link href="' . e(url('/assets/css/logo-shine.css')) . '?v=37" rel="stylesheet">' . "\n";
         $h .= '<script src="' . e(url('/assets/js/logo-shine.js')) . '?v=37" defer></script>' . "\n";
+        $h .= '<link href="' . e(url('/assets/css/brand-identity.css')) . '?v=39" rel="stylesheet">' . "\n";
+        $h .= '<script src="' . e(url('/assets/js/identity-fit.js')) . '?v=39" defer></script>' . "\n";
+        $h .= '<link href="' . e(url('/assets/css/responsive.css')) . '?v=6" rel="stylesheet">' . "\n";
         return $h;
     }
 
-    /** Logo kiri dan kanan dengan wordmark di tengah untuk halaman identitas utama. */
+    /** Logo kiri + wordmark & tagline di tengah + logo kanan. Logo 1 kosong = favicon di kiri; logo 2 kosong = kanan kosong. */
     public static function identity(string $variant): string
     {
         $mark = static fn(string $src, string $alt): string =>
@@ -196,35 +199,33 @@ final class BrandService
 
         $school = self::fileUrl('logo_school');
         $app    = self::fileUrl('logo_app');
-        $left   = $school !== null ? $mark($school, 'Logo sekolah') : '';
-        $right  = $app !== null
-            ? $mark($app, 'Logo aplikasi')
-            : $mark(url('/assets/images/sora.png'), 'Logo S');
+        $left   = $school !== null
+            ? $mark($school, 'Logo sekolah')
+            : $mark(url('/assets/images/sora.png'), 'Logo bawaan');
+        $right  = $app !== null ? $mark($app, 'Logo aplikasi') : '';
         $title  = $variant === 'login'
             ? '<h1 class="brand-title brand-identity-name">' . e(self::APP_NAME) . '</h1>'
             : '<span class="brand-identity-name">' . e(self::APP_NAME) . '</span>';
 
         return '<div class="brand-identity brand-identity-' . e($variant) . '">'
-            . '<span class="brand-identity-side">' . $left . '</span>'
+            . '<span class="brand-identity-side brand-identity-left">' . $left . '</span>'
             . '<span class="brand-identity-copy">' . $title
             . '<span class="brand-identity-tagline">' . e(self::APP_TAGLINE) . '</span></span>'
-            . '<span class="brand-identity-side">' . $right . '</span>'
+            . '<span class="brand-identity-side brand-identity-right">' . $right . '</span>'
             . '</div>';
     }
 
-    /** Logo kecil di bar atas: logo sekolah (jika ada) + logo aplikasi (atau logo S). */
+    /** Logo kecil di bar atas (dipakai halaman memilih). Logo 1 kosong = favicon di kiri. */
     public static function navMarks(): string
     {
-        $h = '';
         $s = self::fileUrl('logo_school');
-        if ($s !== null) {
-            $h .= '<span class="logo-shine"><img class="brand-logo-img" src="' . e($s) . '" alt="Logo sekolah"></span> ';
-        }
+        $h = '<span class="logo-shine"><img class="brand-logo-img" src="'
+            . e($s ?? url('/assets/images/sora.png')) . '" alt="' . ($s !== null ? 'Logo sekolah' : 'Logo bawaan') . '"></span>';
         $a = self::fileUrl('logo_app');
         if ($a !== null) {
-            return $h . '<span class="logo-shine"><img class="brand-logo-img" src="' . e($a) . '" alt="Logo aplikasi"></span>';
+            $h .= ' <span class="logo-shine"><img class="brand-logo-img" src="' . e($a) . '" alt="Logo aplikasi"></span>';
         }
-        return $h . '<span class="logo-shine"><img class="brand-logo-img" src="' . e(url('/assets/images/sora.png')) . '" alt="Logo S"></span>';
+        return $h;
     }
 
     /** Logo besar di halaman login. */

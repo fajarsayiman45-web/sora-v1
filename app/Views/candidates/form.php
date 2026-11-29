@@ -3,10 +3,11 @@ $isEdit = $option !== null;
 $hasOld = !empty($_SESSION['_old']);
 $val = static fn(string $k, string $d): string => $hasOld ? old($k) : $d;
 $isPair = $cat['category_type'] === 'pair';
+$numberLocked = $isEdit && $e['status'] === 'active';
 ?>
 <div class="row justify-content-center">
   <div class="col-lg-8">
-    <div class="mb-3"><a class="small" href="<?= e(url('/elections/' . (int) $e['id'])) ?>">&larr; Kembali ke <?= e($e['election_name']) ?></a></div>
+    <div class="mb-3"><a class="small" href="<?= e(url('/elections/' . (int) $e['id'])) ?>">&larr; Kembali ke <?= e(\App\Models\Election::displayName($e)) ?></a></div>
     <h2 class="h3 mb-1"><?= $isEdit ? 'Ubah Pilihan' : 'Tambah Pilihan' ?> <span class="text-secondary">&middot; <?= e($cat['category_name']) ?></span></h2>
     <p class="text-secondary">
       Pemilihan <?= $isPair ? 'berpasangan: isi data Ketua dan Wakil.' : 'perorangan: isi data satu calon.' ?>
@@ -19,7 +20,8 @@ $isPair = $cat['category_type'] === 'pair';
       <div class="glass p-4 mb-3">
         <label for="ballot_number" class="form-label">Nomor urut di surat suara</label>
         <input type="number" class="form-control w-input-sm" id="ballot_number" name="ballot_number" min="1" max="99" required
-               value="<?= e($val('ballot_number', (string) $nextNo)) ?>">
+               value="<?= e($numberLocked ? (string) $option['ballot_number'] : $val('ballot_number', (string) $nextNo)) ?>"<?= $numberLocked ? ' readonly aria-readonly="true"' : '' ?>>
+        <?php if ($numberLocked): ?><div class="form-text">Nomor urut terkunci selama pemilihan berlangsung.</div><?php endif; ?>
       </div>
 
       <?php foreach ($positions as $pos):

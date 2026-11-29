@@ -19,7 +19,7 @@ $isAdmin = in_array($role, ['super_admin', 'admin'], true);
         <tr>
           <th>Pemilihan</th><th>Status</th><th class="text-center">Sudah memilih</th>
           <?php if ($isAdmin): ?><th>Laporan partisipasi</th><?php endif; ?>
-          <th>Laporan hasil resmi</th>
+          <th>Laporan hasil</th>
           <th>Berita acara</th>
         </tr>
       </thead>
@@ -30,7 +30,7 @@ $isAdmin = in_array($role, ['super_admin', 'admin'], true);
       <?php foreach ($elections as $r): ?>
         <?php $id = (int) $r['id']; ?>
         <tr>
-          <td><?= e($r['election_name']) ?><div class="small text-secondary"><code><?= e($r['election_code']) ?></code></div></td>
+          <td><?= e(\App\Models\Election::displayName($r)) ?><div class="small text-secondary"><code><?= e($r['election_code']) ?></code></div></td>
           <td><span class="badge <?= e(\App\Models\Election::statusBadge($r['status'])) ?>"><?= e(\App\Models\Election::statusLabel($r['status'])) ?></span></td>
           <td class="text-center"><?= (int) $r['voted'] ?> / <?= (int) $r['voter_count'] ?></td>
           <?php if ($isAdmin): ?>

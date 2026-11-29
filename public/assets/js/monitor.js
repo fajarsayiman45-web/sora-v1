@@ -1,5 +1,6 @@
 // NESTA-FASE15
 document.addEventListener('DOMContentLoaded', function () {
+  if (document.body.classList.contains('panitia-no-auto-refresh')) { return; }
   var box = document.getElementById('monitor');
   if (!box) { return; }
   var url = box.getAttribute('data-url');

@@ -20,7 +20,7 @@
       <?php endif; ?>
       <?php foreach ($elections as $r): ?>
         <tr>
-          <td><?= e($r['election_name']) ?><div class="small text-secondary"><code><?= e($r['election_code']) ?></code></div></td>
+          <td><?= e(\App\Models\Election::displayName($r)) ?><div class="small text-secondary"><code><?= e($r['election_code']) ?></code></div></td>
           <td><span class="badge <?= e(\App\Models\Election::statusBadge($r['status'])) ?>"><?= e(\App\Models\Election::statusLabel($r['status'])) ?></span></td>
           <td class="text-center"><?= (int) $r['voted'] ?></td>
           <td class="small text-secondary"><?= $r['opened_at'] ? e(date('d/m/Y H:i', strtotime((string) $r['opened_at']))) : '-' ?></td>

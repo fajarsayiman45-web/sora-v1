@@ -11,6 +11,7 @@ $dlgs  = [];
 <link rel="stylesheet" href="<?= e(url('/assets/css/ballot-pramuka.css')) ?>?v=35.1">
 <link rel="stylesheet" href="<?= e(url('/assets/css/ballot-pramuka-fix.css')) ?>?v=37">
 <link rel="stylesheet" href="<?= e(url('/assets/css/vm-list.css')) ?>?v=37">
+<link rel="stylesheet" href="<?= e(url('/assets/css/ballot-mobile.css')) ?>?v=1">
 <div id="ballot" class="bl" data-total="<?= (int) $total ?>">
 
     <header class="bl-head bl-panel">
@@ -20,7 +21,7 @@ $dlgs  = [];
 
     <div class="bl-head-main">
       <div class="bl-kicker">Surat Suara Elektronik</div>
-      <h1 class="bl-title"><?= e($row['election_name']) ?></h1>
+      <h1 class="bl-title"><?= e(\App\Models\Election::displayName($row)) ?></h1>
       <?php if (!empty($row['election_desc'])): ?><p class="bl-desc" title="<?= e($row['election_desc']) ?>"><?= e(mb_strimwidth((string) $row['election_desc'], 0, 220, '...')) ?></p><?php endif; ?>
     </div>
 

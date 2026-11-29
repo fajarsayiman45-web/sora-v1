@@ -1,11 +1,12 @@
 <?php // NESTA-FASE05
 $name = $row['full_name'] ?? '';
-$elec = $row['election_name'] ?? '';
+$elec = $row ? \App\Models\Election::displayName($row) : '';
 $map = [
     'ok'         => ['ok',   '&#10003;', 'QR Code valid',          'Halo, ' . $name . '. QR Code Anda valid untuk pemilihan "' . $elec . '". Halaman pemungutan suara akan tersedia segera. Simpan kartu Anda dan ikuti arahan panitia.'],
     'voted'      => ['ok',   '&#10003;', 'Suara sudah tercatat',   'Hak pilih pada QR Code ini sudah digunakan. Terima kasih sudah berpartisipasi.'],
     'notstarted' => ['wait', '!',        'Pemilihan belum dibuka', 'QR Code valid, tetapi pemilihan "' . $elec . '" belum dimulai. Coba lagi saat pemilihan dibuka.'],
     'closed'     => ['wait', '!',        'Pemilihan sudah ditutup','Pemilihan "' . $elec . '" sudah ditutup. Suara tidak dapat diberikan lagi.'],
+    'demo'       => ['wait', '!',        'Pemilihan DEMO',          'Pemilihan "' . $elec . '" menggunakan suara acak. QR Code tidak menerima suara nyata.'],
     'revoked'    => ['bad',  '&#10007;', 'QR Code tidak berlaku',  'QR Code ini sudah diganti dengan yang baru. Gunakan kartu terbaru atau hubungi panitia.'],
     'expired'    => ['bad',  '&#10007;', 'QR Code kedaluwarsa',    'Masa berlaku QR Code ini sudah habis. Hubungi panitia.'],
     'inactive'   => ['bad',  '&#10007;', 'Akun pemilih nonaktif',  'Anda tidak terdaftar sebagai pemilih aktif. Hubungi panitia.'],

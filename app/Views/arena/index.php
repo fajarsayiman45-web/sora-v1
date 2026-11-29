@@ -72,7 +72,7 @@
       <?php foreach ($rows as $r): ?>
         <?php $id = (int) $r['id']; $on = !empty($live[$id]); ?>
         <tr>
-          <td><?= e($r['election_name']) ?><div class="small text-secondary"><code><?= e($r['election_code']) ?></code></div></td>
+          <td><?= e(\App\Models\Election::displayName($r)) ?><div class="small text-secondary"><code><?= e($r['election_code']) ?></code></div></td>
           <td><span class="badge <?= e(\App\Models\Election::statusBadge($r['status'])) ?>"><?= e(\App\Models\Election::statusLabel($r['status'])) ?></span></td>
           <td>
             <?php if ($r['status'] === 'published'): ?>

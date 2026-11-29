@@ -179,7 +179,7 @@ document.addEventListener('DOMContentLoaded', function () {
       x.v.textContent = fmt(cs[i]);
       x.p.textContent = (Math.round(pc * 10) / 10).toFixed(1) + '%';
       x.fill.style.width = pc + '%';
-      x.r.style.transform = 'translateY(' + (pos[i] * rowH) + 'px)';
+      x.r.style.transform = 'translate3d(0, ' + (pos[i] * rowH) + 'px, 0)';
       x.r.style.zIndex = String(100 - pos[i]);
       x.r.classList.toggle('lead', pos[i] === 0 && cs[i] > 0 && topClear);
       var dlt = prevPos[i] - pos[i];
@@ -208,11 +208,16 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function overtake(pos) {
     if (!ready) { return; }
-    var up = -1, dn = -1, i, j;
-    for (i = 0; i < pos.length; i++) { if (pos[i] < prevPos[i] && pos[i] <= 2 && (up < 0 || pos[i] < pos[up])) { up = i; } }
+    var up = -1, dn = -1, climb = 0, i, j;
+    for (i = 0; i < pos.length; i++) {
+      var movedUp = prevPos[i] - pos[i];
+      if (movedUp > climb) { up = i; climb = movedUp; }
+    }
     if (up < 0) { return; }
-    for (j = 0; j < pos.length; j++) { if (pos[j] > prevPos[j] && prevPos[j] >= pos[up] && (dn < 0 || prevPos[j] < prevPos[dn])) { dn = j; } }
-    var now = Date.now(); if (now - lastOver < 1900) { return; } lastOver = now;
+    for (j = 0; j < pos.length; j++) {
+      if (pos[j] > prevPos[j] && prevPos[j] >= pos[up] && (dn < 0 || prevPos[j] < prevPos[dn])) { dn = j; }
+    }
+    var now = Date.now(); if (now - lastOver < 1100) { return; } lastOver = now;
     var box = byId('ar-over'); box.textContent = '';
     box.appendChild(el('div', 'ar-over-h', 'PERUBAHAN PERINGKAT!'));
     var u = el('div', 'ar-over-up', '\u2191 #' + pad(opts[up].number) + ' ' + opts[up].name);
@@ -223,7 +228,9 @@ document.addEventListener('DOMContentLoaded', function () {
       w.appendChild(el('small', null, 'Turun dari posisi ' + (prevPos[dn] + 1) + ' ke posisi ' + (pos[dn] + 1)));
       box.appendChild(w);
     }
-    box.hidden = false; tone(660, 0.12, 0.05, 'triangle'); tone(990, 0.18, 0.05, 'triangle', 0.12);
+    box.hidden = false;
+    box.classList.remove('pulse'); void box.offsetWidth; box.classList.add('pulse');
+    tone(660, 0.12, 0.05, 'triangle'); tone(990, 0.18, 0.05, 'triangle', 0.12);
     window.clearTimeout(overT); overT = wait(3300, function () { box.hidden = true; });
   }
 
@@ -361,13 +368,6 @@ document.addEventListener('DOMContentLoaded', function () {
     ph.forEach(function (u) { var im = el('img', 'ar-w-ph'); im.alt = ''; im.addEventListener('error', function () { im.hidden = true; }); im.src = u; wrap.appendChild(im); });
     return wrap;
   }
-  // NESTA-FASE37: mahkota emas beranimasi untuk Juara 1
-  function crown() {
-    var w = el('div', 'ar-crown');
-    w.appendChild(el('span', 'ar-crown-shape'));
-    for (var k = 0; k < 3; k++) { w.appendChild(el('i', 'ar-crown-gem')); }
-    return w;
-  }
   // NESTA-FASE37: mahkota yang jatuh dan nyangkut di pojok kanan atas foto
   function crownEl() {
     var w = el('span', 'crown-drop');
@@ -377,7 +377,6 @@ document.addEventListener('DOMContentLoaded', function () {
   function putCard(label, o, tieCls, champ) {
     var card = byId('ar-rcard'); card.textContent = '';
     card.classList.toggle('ar-champ', !!champ);
-    if (champ) { card.appendChild(crown()); }
     var lb = el('div', 'ar-w-label' + (tieCls ? ' tie' : ''), label); card.appendChild(lb);
     var pb = photoBlock(o);
     if (label === 'PEMENANG') { pb.appendChild(crownEl()); }   // NESTA-FASE37
@@ -453,7 +452,7 @@ document.addEventListener('DOMContentLoaded', function () {
       var ws = sorted.filter(function (o) { return o.winner; });
       card.textContent = '';
       if (c.tie || ws.length > 1) {
-        card.classList.add('ar-champ'); card.appendChild(crown());   // NESTA-FASE37
+        card.classList.add('ar-champ');
         card.appendChild(el('div', 'ar-w-label tie', 'SERI'));
         var ph = el('div', 'ar-w-phs');
         ws.forEach(function (o) { ph.appendChild(photoBlock(o)); });
@@ -462,7 +461,7 @@ document.addEventListener('DOMContentLoaded', function () {
         card.appendChild(el('div', 'ar-w-votes', 'Perolehan suara sama'));
         fillPod(1, ws.map(function (o) { return o.name; }).join(' / '));
       } else {
-        putCard('PEMENANG', sorted[0], false, true);   // NESTA-FASE37: foto besar + mahkota
+        putCard('PEMENANG', sorted[0], false, true);   // NESTA-FASE37: foto besar + mahkota jatuh
         wait(1100, function () { thump(0.4); tone(1500, 0.12, 0.05, 'triangle'); });   // NESTA-FASE37: bunyi mahkota menumbuk
         fillPod(1, sorted[0].name);
         if (n === 2) { fillPod(2, sorted[1].name); }
@@ -530,8 +529,10 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   function selectCat(i) {
     idx = i; var c = cats[i];
-    setHead(c); setBadge('LIVE'); buildBoard(c); ready = true;
+    setHead(c); setBadge('LIVE'); buildBoard(c);
+    ready = false;
     view(c.options.map(function (o) { return o.votes; }));
+    ready = true;
     setMode(finalDiff(c));
     byId('ar-tabs').querySelectorAll('.ar-tab').forEach(function (b, k) { b.classList.toggle('active', k === i); });
   }

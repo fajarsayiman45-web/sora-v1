@@ -25,7 +25,7 @@ $defEnd = date('Y-m-d\TH:i', strtotime('+1 day'));
       <?php foreach ($rows as $r): ?>
         <?php $id = (int) $r['id']; ?>
         <tr>
-          <td><?= e($r['election_name']) ?><div class="small text-secondary"><code><?= e($r['election_code']) ?></code></div></td>
+          <td><?= e(\App\Models\Election::displayName($r)) ?><div class="small text-secondary"><code><?= e($r['election_code']) ?></code></div></td>
           <td><span class="badge <?= e(\App\Models\Election::statusBadge($r['status'])) ?>"><?= e(\App\Models\Election::statusLabel($r['status'])) ?></span></td>
           <td class="text-center"><?= (int) $r['voted'] ?> / <?= (int) $r['voter_count'] ?></td>
           <td class="small text-secondary text-nowrap"><?= e(date('d/m/Y H:i', strtotime((string) $r['start_at']))) ?><br>s/d <?= e(date('d/m/Y H:i', strtotime((string) $r['end_at']))) ?></td>

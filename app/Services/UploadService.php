@@ -103,6 +103,31 @@ final class UploadService
         return $name;
     }
 
+    public static function duplicatePhoto(?string $name): ?string
+    {
+        if ($name === null || $name === '') {
+            return null;
+        }
+        if (!self::isValidName($name)) {
+            throw new \RuntimeException('Nama berkas foto calon tidak valid.');
+        }
+
+        $source = self::path($name);
+        if (!is_file($source)) {
+            throw new \RuntimeException('Berkas foto calon tidak ditemukan.');
+        }
+
+        $copy = bin2hex(random_bytes(16)) . '.jpg';
+        $target = self::path($copy);
+        if (!copy($source, $target)) {
+            if (is_file($target)) {
+                @unlink($target);
+            }
+            throw new \RuntimeException('Foto calon gagal disalin.');
+        }
+        return $copy;
+    }
+
     public static function delete(?string $name): void
     {
         if ($name !== null && self::isValidName($name)) {

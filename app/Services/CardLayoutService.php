@@ -13,7 +13,7 @@ namespace App\Services;
 final class CardLayoutService
 {
     public const ORIENTATIONS = ['landscape', 'portrait'];
-    public const ROLES = ['logo', 'title', 'subtitle', 'name', 'meta', 'election', 'qr', 'footer'];
+    public const ROLES = ['logo', 'photo2', 'title', 'subtitle', 'name', 'meta', 'election', 'qr', 'footer'];
     public const TEXT  = ['title', 'subtitle', 'name', 'meta', 'election', 'footer'];
 
     /** kunci => [nama tampil, font-family CSS]. Huruf bawaan komputer, tidak butuh internet. */
@@ -46,6 +46,7 @@ final class CardLayoutService
         return [
             'landscape' => [
                 'logo'     => ['x' => 4.0,  'y' => 5.0,  'w' => 14.0],
+                'photo2'   => ['x' => 82.0, 'y' => 5.0,  'w' => 14.0],
                 'title'    => $t(22, 6, 60, 1.15, 1),
                 'subtitle' => $t(22, 17, 60, 0.8),
                 'name'     => $t(4, 36, 58, 1.25, 1),
@@ -55,7 +56,8 @@ final class CardLayoutService
                 'footer'   => $t(4, 88, 92, 0.62, 0, 'center'),
             ],
             'portrait' => [
-                'logo'     => ['x' => 38.0, 'y' => 3.0,  'w' => 24.0],
+                'logo'     => ['x' => 70.0, 'y' => 3.0,  'w' => 24.0],
+                'photo2'   => ['x' => 6.0,  'y' => 3.0,  'w' => 24.0],
                 'title'    => $t(6, 19, 88, 1.15, 1, 'center'),
                 'subtitle' => $t(6, 25, 88, 0.8, 0, 'center'),
                 'name'     => $t(6, 31, 88, 1.25, 1, 'center'),
@@ -224,7 +226,7 @@ final class CardLayoutService
         $o .= implode(',', $all) . '{position:absolute;margin:0;box-sizing:border-box;}' . "\n";
         $o .= implode(',', $text) . '{white-space:normal;overflow-wrap:anywhere;line-height:1.25;text-transform:none;letter-spacing:0;opacity:1;}' . "\n";
         $o .= $s . ' [data-role="qr"]{height:auto;aspect-ratio:1 / 1;}' . "\n";
-        $o .= $s . ' [data-role="logo"]{height:auto;max-width:none;object-fit:contain;}' . "\n";
+        $o .= $s . ' [data-role="logo"],' . $s . ' [data-role="photo2"]{height:auto;max-width:none;object-fit:contain;}' . "\n";
 
         $stored = self::stored($eid);
         foreach (self::ORIENTATIONS as $or) {
@@ -235,8 +237,8 @@ final class CardLayoutService
                 $e = $stored[$or]['els'][$r];
                 $p = 'left:' . $e['x'] . '%;top:' . $e['y'] . '%;width:' . $e['w'] . '%;';
                 if (in_array($r, self::TEXT, true)) {
-                    $p .= 'font-size:' . $e['s'] . 'em;font-weight:' . ($e['b'] ? 700 : 400) . ';font-style:' . ($e['i'] ? 'italic' : 'normal')
-                        . ';text-align:' . $e['a'] . ';';
+                    $p .= ($r === 'name' ? '--vcard-name-size:' : 'font-size:') . $e['s'] . 'em;font-weight:' . ($e['b'] ? 700 : 400)
+                        . ';font-style:' . ($e['i'] ? 'italic' : 'normal') . ';text-align:' . $e['a'] . ';';
                     if ($e['c'] !== '') {
                         $p .= 'color:' . $e['c'] . ';';
                     }
