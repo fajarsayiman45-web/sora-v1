@@ -138,7 +138,7 @@ $checked = static fn(string $key): string => !empty($m[$key]) ? ' checked' : '';
           </select>
           <div class="form-text">PDF memakai data asli pemilihan, bukan simulasi pada pratinjau. Simpan perubahan pengaturan sebelum membuka PDF.</div>
         </div>
-        <?php if (!$elections): ?><div class="col-md-4 small text-secondary">Belum ada pemilihan yang ditutup.</div><?php endif; ?>
+        <?php if (!$elections): ?><div class="col-md-4 small text-secondary">Belum ada pemilihan yang hasilnya dibuka.</div><?php endif; ?>
       </div>
     </section>
   </form>

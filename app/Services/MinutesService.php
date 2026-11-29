@@ -16,11 +16,11 @@ final class MinutesService
     private const BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 
     private const CSS = '@page{margin:40px 52px 56px 52px;}
-body{font-family:"DejaVu Serif",serif;font-size:11px;color:#111;line-height:1.5;}
+body{font-family:"Times New Roman",Times,serif;font-size:11pt;color:#111;line-height:1.5;}
 table{border-collapse:collapse;}
 .kopt{width:100%;page-break-inside:avoid;} .kopl,.kopr{white-space:nowrap;vertical-align:middle;} .kopl{text-align:left;} .kopr{text-align:right;} .kopc{text-align:center;vertical-align:middle;}
 .kt{font-size:12pt;font-weight:bold;line-height:16pt;}
-.doc-title{text-align:center;font-size:14px;font-weight:bold;margin:8px 0;}
+.doc-title{text-align:center;font-size:14pt;font-weight:bold;margin:8px 0;}
 .kopline{border-top:3px solid #111;border-bottom:1px solid #111;height:2px;margin:8px 0 12px;}
 .nomor{text-align:center;margin:0 0 10px;}
 p{margin:6px 0;text-align:justify;}
@@ -33,7 +33,7 @@ table.kv{margin-left:28px;} table.kv td{padding:1px 10px 1px 0;vertical-align:to
 .place{text-align:right;margin-top:16px;}
 table.sign{width:100%;margin-top:14px;} table.sign tr{page-break-inside:avoid;}
 table.sign td{width:33.333%;text-align:center;vertical-align:top;padding-top:12px;}
-.seal{margin-top:16px;font-size:8.5px;color:#555;}';
+.seal{margin-top:16px;font-size:8pt;color:#555;}';
 
     public static function tanggal(?string $dt, bool $withDay = true): string
     {
@@ -98,6 +98,11 @@ table.sign td{width:33.333%;text-align:center;vertical-align:top;padding-top:12p
 
     public static function pdf(array $e): string
     {
+
+        // SORA: berita acara hanya dibuat jika hasil sudah dibuka Kepala Sekolah
+        if ((string) $e['status'] !== 'published') {
+            throw new \RuntimeException('Berita acara hanya tersedia setelah hasil dibuka Kepala Sekolah.');
+        }
         $eid      = (int) $e['id'];
         $pub      = (string) $e['status'] === 'published';
         $ov       = MonitorService::overview($eid);
@@ -247,7 +252,7 @@ table.sign td{width:33.333%;text-align:center;vertical-align:top;padding-top:12p
         $o = new \Dompdf\Options();
         $o->setIsRemoteEnabled(false);
         $o->setIsPhpEnabled(false);
-        $o->setDefaultFont('DejaVu Serif');
+        $o->setDefaultFont('Times');
         $o->setTempDir(base_path('storage/cache'));
 
         $d = new \Dompdf\Dompdf($o);
@@ -259,7 +264,14 @@ table.sign td{width:33.333%;text-align:center;vertical-align:top;padding-top:12p
             $font = $d->getFontMetrics()->getFont('DejaVu Sans');
             if ($font !== null) {
                 $d->getCanvas()->page_text(245, 822, 'Halaman {PAGE_NUM} dari {PAGE_COUNT}', $font, 8, [0.4, 0.4, 0.4]);
-                $d->getCanvas()->page_text(48, 822, "\u{00A9} " . BrandService::FOOTER, $font, 8, [0.4, 0.4, 0.4]);
+                $d->getCanvas()->page_text(62, 822, "\u{00A9} " . BrandService::PDF_FOOTER, $font, 8, [0.4, 0.4, 0.4]);
+                // SORA: favicon di kiri tanda (c), dipasang di setiap halaman
+                $icon = base_path('public/assets/images/sora.png');
+                if (is_file($icon)) {
+                    $d->getCanvas()->page_script(function ($pageNumber, $pageCount, $canvas) use ($icon) {
+                        $canvas->image($icon, 48, 812, 11, 11);
+                    });
+                }
             }
         } catch (\Throwable $e) {
             // footer bersifat tambahan; abaikan jika gagal

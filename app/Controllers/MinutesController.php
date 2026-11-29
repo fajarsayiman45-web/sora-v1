@@ -18,8 +18,8 @@ final class MinutesController
         if (!$e) {
             abort(404, 'Pemilihan tidak ditemukan.');
         }
-        if (!in_array((string) $e['status'], ['closed', 'published'], true)) {
-            flash('error', 'Berita acara tersedia setelah pemilihan ditutup.');
+        if ((string) $e['status'] !== 'published') {
+            flash('error', 'Berita acara tersedia setelah hasil dibuka oleh Kepala Sekolah.');
             redirect('/reports');
         }
 

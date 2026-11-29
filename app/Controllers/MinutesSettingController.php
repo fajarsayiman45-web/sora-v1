@@ -21,7 +21,7 @@ final class MinutesSettingController
         $m = MinutesSettings::all();
         $elections = array_values(array_filter(
             Election::all(),
-            static fn(array $e): bool => in_array((string) $e['status'], ['closed', 'published'], true)
+            static fn(array $e): bool => (string) $e['status'] === 'published'
         ));
         View::render('minutes/settings', [
             'title'     => 'Atur Berita Acara',
@@ -222,8 +222,8 @@ final class MinutesSettingController
             flash('error', 'Pilih pemilihan untuk pratinjau.');
             redirect('/minutes-setting');
         }
-        if (!in_array((string) $e['status'], ['closed', 'published'], true)) {
-            flash('error', 'PDF Berita Acara tersedia setelah pemilihan ditutup.');
+        if ((string) $e['status'] !== 'published') {
+            flash('error', 'PDF Berita Acara tersedia setelah hasil dibuka oleh Kepala Sekolah.');
             redirect('/minutes-setting');
         }
         try {

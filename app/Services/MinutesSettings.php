@@ -151,6 +151,8 @@ final class MinutesSettings
             '{kode}'          => (string) $e['election_code'],
             '{tanggal_angka}' => MinutesService::tanggal($date),
         ] + $vars);
+        // SORA: ganti nama bergaya langka dengan huruf biasa agar tidak kotak-kotak di PDF
+        $out = str_replace(BrandService::APP_NAME, BrandService::PDF_NAME, $out);
         return (string) preg_replace('/[ \t]{2,}/u', ' ', $out);
     }
 

@@ -15,6 +15,10 @@ final class BrandService
     public const APP_TAGLINE = 'Sistem Organisasi Representasi Aspirasi';
     public const FOOTER = self::APP_NAME . ' Developed by 𝓕𝐒';
 
+    // SORA: versi huruf biasa khusus PDF (Dompdf tidak punya huruf langka)
+    public const PDF_NAME   = 'SORA';
+    public const PDF_FOOTER = 'SORA Developed by FS';
+
     /** kunci => [nama tampil, nilai CSS "background"]. Semua gelap agar tulisan tetap terbaca. */
     public const PRESETS = [
         'ocean'    => ['Samudra (bawaan)',   'linear-gradient(160deg, #0b1020, #14213d)'],

@@ -8,7 +8,7 @@ $isAdmin = in_array($role, ['super_admin', 'admin'], true);
   <?php endif; ?>
   <p class="text-secondary mb-0">
     Unduh laporan PDF atau Excel. Laporan tidak pernah memuat pilihan individu pemilih dan tidak memuat jam memilih.
-    Laporan hasil hanya tersedia setelah hasil dibuka oleh Kepala Sekolah. Berita acara tersedia setelah pemilihan ditutup.
+    Laporan hasil hanya tersedia setelah hasil dibuka oleh Kepala Sekolah. Berita acara juga tersedia setelah hasil dibuka oleh Kepala Sekolah.
   </p>
 </div>
 
@@ -48,10 +48,10 @@ $isAdmin = in_array($role, ['super_admin', 'admin'], true);
             <?php endif; ?>
           </td>
           <td class="text-nowrap">
-            <?php if (in_array($r['status'], ['closed', 'published'], true)): ?>
+            <?php if ($r['status'] === 'published'): ?>
               <a class="btn btn-sm btn-outline-light" href="<?= e(url('/reports/' . $id . '/minutes.pdf')) ?>">PDF</a>
             <?php else: ?>
-              <span class="small text-secondary">Setelah ditutup</span>
+              <span class="small text-secondary">Belum dibuka</span>
             <?php endif; ?>
           </td>
         </tr>
@@ -62,5 +62,5 @@ $isAdmin = in_array($role, ['super_admin', 'admin'], true);
 </div>
 <p class="small text-secondary mt-3 mb-0">
   Nama sekolah, kota, Kepala Sekolah, Ketua Panitia, dan logo pada kop diatur Super Admin di menu Tampilan.
-  Berita acara sebelum hasil dibuka hanya memuat pelaksanaan dan partisipasi (tanpa perolehan suara).
+  
 </p>
