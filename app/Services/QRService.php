@@ -1,5 +1,5 @@
 <?php
-// NESTA-FASE05
+// NESTA-FASE05 + NESTA-FASE39
 declare(strict_types=1);
 
 namespace App\Services;
@@ -18,11 +18,13 @@ use Endroid\QrCode\Writer\SvgWriter;
  */
 final class QRService
 {
-    private const QUIET = 3;   // lebar "pinggiran putih" di sekeliling QR (satuan kotak kecil)
+    // NESTA-FASE39: pinggiran putih di dalam gambar QR (satuan kotak kecil).
+    // Ditambah padding putih .vcard-qr (.35em = 1,12 mm) totalnya sekitar 4 kotak, sesuai anjuran.
+    private const QUIET = 2;
 
     public static function newToken(): string
     {
-        return bin2hex(random_bytes(max(16, (int) config('security.token_bytes', 32))));
+        return bin2hex(random_bytes(max(16, (int) config('security.token_bytes', 16))));
     }
 
     public static function isWellFormed(string $token): bool

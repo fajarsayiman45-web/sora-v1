@@ -110,6 +110,14 @@ final class CardDesign
     /** Gambar QR palsu (hanya contoh tampilan). QR asli dibuat di Fase 05. */
     public static function placeholderQr(): string
     {
+        // NESTA-FASE39: pakai QR asli dengan panjang isi yang sama seperti kartu sungguhan,
+        // agar ukuran dan kerapatan QR di pratinjau = hasil cetak di "Pemilih dan QR".
+        try {
+            $len = 2 * max(16, (int) config('security.token_bytes', 16));
+            return \App\Services\QRService::svg(\App\Services\QRService::defaultBaseUrl() . '/v/' . str_repeat('0', $len));
+        } catch (\Throwable $e) {
+            // library QR belum terpasang: pakai gambar contoh lama di bawah
+        }
         $n = 25;
         $path = '';
         for ($y = 0; $y < $n; $y++) {
