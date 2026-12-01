@@ -6,7 +6,8 @@
   will-change: transform; backface-visibility: hidden; transform: translate3d(0, 0, 0);
 }
 .bd-marquee-track.run { animation-play-state: running; }
-.bd-marquee:hover .bd-marquee-track, .bd-marquee:focus-within .bd-marquee-track { animation-play-state: paused; }
+/* NESTA-FASE40: berhenti hanya selama disentuh/ditekan (diatur board.js), bukan :hover yang lengket di layar sentuh */
+.bd-marquee-track.run.hold { animation-play-state: paused; }
 .bd-marquee-group { display: flex; flex: 0 0 auto; gap: 14px; padding-right: 14px; height: 100%; }
 @keyframes bd-marquee-scroll { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
 

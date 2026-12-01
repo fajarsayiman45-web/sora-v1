@@ -12,11 +12,11 @@
 <?= \App\Services\BrandService::head() ?>
 <link href="<?= e(url('/assets/css/plaque.css')) ?>?v=34" rel="stylesheet">
 <link href="<?= e(url('/assets/css/vm-list.css')) ?>?v=37" rel="stylesheet">
-<link href="<?= e(url('/assets/css/board-marquee.css')) ?>?v=40" rel="stylesheet">
+<link href="<?= e(url('/assets/css/board-marquee.css')) ?>?v=41" rel="stylesheet">
 </head>
 <body class="board-body">
 <?= $content ?>
-<script src="<?= e(url('/assets/js/board.js')) ?>?v=38"></script>
+<script src="<?= e(url('/assets/js/board.js')) ?>?v=41"></script>
 <script src="<?= e(url('/assets/js/board-marquee.js')) ?>?v=37"></script>
 </body>
 </html>

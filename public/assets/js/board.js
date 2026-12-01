@@ -54,6 +54,36 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!box || !track) { return; }
     var SPEED = 50;   // piksel per detik. Makin besar makin cepat.
 
+    // NESTA-FASE40 - banner berhenti HANYA selama benar-benar disentuh (jari menempel) atau tombol mouse ditahan,
+    // lalu berjalan lagi otomatis setelah dilepas. Sentuhan tidak sengaja / kursor yang diam di atas banner
+    // tidak lagi membuat banner berhenti terus.
+    (function () {
+      var RESUME_MS = 600;     // jeda sebelum jalan lagi setelah dilepas (milidetik)
+      var SAFETY_MS = 20000;   // pengaman: jika sinyal "dilepas" hilang, jalan lagi setelah 20 detik
+      var pressed = false, t = 0, safety = 0;
+      function stop() {
+        pressed = true;
+        window.clearTimeout(t);
+        window.clearTimeout(safety);
+        track.classList.add('hold');
+        safety = window.setTimeout(release0, SAFETY_MS);
+      }
+      function go(ms) {
+        window.clearTimeout(t);
+        t = window.setTimeout(function () {
+          if (!pressed) { window.clearTimeout(safety); track.classList.remove('hold'); }
+        }, ms);
+      }
+      function lift() { if (pressed) { pressed = false; go(RESUME_MS); } }
+      function release0() { pressed = false; go(0); }
+      box.addEventListener('pointerdown', stop);
+      ['pointerup', 'pointercancel', 'touchend', 'touchcancel', 'mouseup', 'dragend'].forEach(function (n) {
+        window.addEventListener(n, lift, { passive: true });
+      });
+      window.addEventListener('blur', release0);
+      document.addEventListener('visibilitychange', function () { if (document.hidden) { release0(); } });
+    })();
+
     function fits(c) { return c.scrollHeight <= c.clientHeight + 1 && c.scrollWidth <= c.clientWidth + 1; }
 
     function fitOne(s) {
