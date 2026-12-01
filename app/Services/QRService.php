@@ -18,9 +18,9 @@ use Endroid\QrCode\Writer\SvgWriter;
  */
 final class QRService
 {
-    // NESTA-FASE39: pinggiran putih di dalam gambar QR (satuan kotak kecil).
-    // Ditambah padding putih .vcard-qr (.35em = 1,12 mm) totalnya sekitar 4 kotak, sesuai anjuran.
-    private const QUIET = 2;
+    // NESTA-FASE39: pinggiran putih di dalam gambar QR = 1 kotak kecil.
+    // Ditambah padding putih .vcard-qr (.2em = 0,64 mm) totalnya sekitar 2 kotak.
+    private const QUIET = 1;
 
     public static function newToken(): string
     {

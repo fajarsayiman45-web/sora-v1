@@ -4,7 +4,7 @@ $v   = $design;
 $ver = rawurlencode((string) $v['updated_at']);
 $chk = static fn(string $k): string => (int) $v[$k] === 1 ? ' checked' : '';
 ?>
-<link rel="stylesheet" href="<?= e(url('/assets/css/card.css')) ?>?v=3">
+<link rel="stylesheet" href="<?= e(url('/assets/css/card.css')) ?>?v=39">
 <link rel="stylesheet" href="<?= e(url('/assets/css/card-editor.css')) ?>?v=33">
 <link rel="stylesheet" href="<?= e(url('/elections/' . $id . '/card.css')) ?>?v=<?= e($ver) ?>">
 

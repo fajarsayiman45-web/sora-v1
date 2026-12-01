@@ -30,8 +30,9 @@
 .vcard-meta { font-size: .9em; opacity: .9; margin-top: .2em; }
 .vcard-election { font-size: .78em; font-weight: 600; margin-top: .6em; color: #38bdf8; }
 
+/* NESTA-FASE39: padding putih QR .35em -> .2em agar jarak putih lebih tipis */
 .vcard-qr {
-  flex: 0 0 auto; box-sizing: border-box; width: 7.6em; height: 7.6em; padding: .35em;
+  flex: 0 0 auto; box-sizing: border-box; width: 7.6em; height: 7.6em; padding: .2em;
   background: #ffffff; border-radius: .4em; border-width: .15em; border-style: solid; border-color: #38bdf8;
 }
 .vcard-portrait .vcard-qr { width: 8.6em; height: 8.6em; }

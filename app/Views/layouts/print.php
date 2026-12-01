@@ -8,7 +8,7 @@
 <title><?= e($title ?? 'Cetak') ?> - <?= e(\App\Services\BrandService::APP_NAME) ?></title>
 <link rel="icon" type="image/png" href="<?= e(url('/assets/images/sora.png')) ?>">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="<?= e(url('/assets/css/card.css')) ?>?v=3" rel="stylesheet">
+<link href="<?= e(url('/assets/css/card.css')) ?>?v=39" rel="stylesheet">
 <?php if (!empty($designCss)): ?>
 <link href="<?= e($designCss) ?>" rel="stylesheet">
 <?php endif; ?>
