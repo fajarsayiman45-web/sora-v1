@@ -1,0 +1,61 @@
+/* NESTA-FASE41 - Daftar Hadir: A4 landscape, bentuk formulir KPU */
+@page { size: A4 landscape; margin: 0; }
+.sheet {
+  position: relative; box-sizing: border-box; width: 297mm; height: 210mm; margin: 14px auto; padding: 8mm 8mm 9mm;
+  background: #fff; overflow: hidden; page-break-after: always; break-after: page;
+  font-size: 10pt; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.sheet:last-of-type { page-break-after: auto; break-after: auto; }
+@media screen { .sheet { box-shadow: 0 6px 24px rgba(0, 0, 0, .5); } }
+@media print { .sheet { margin: 0; } }
+.sheet h1, .hd-form, .hd-stamp, .ident th, .att th, .sum .lbl, .sign { font-family: Cambria, Georgia, "Times New Roman", serif; }
+
+/* ---- kop halaman pertama ---- */
+.hd-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.hd-form { font-size: 10.5pt; font-weight: 700; line-height: 1.25; }
+.hd-stamp { min-width: 46mm; padding: 1.2mm 3mm; border: .5mm solid #000; text-align: center; font-size: 9.5pt; font-weight: 700; line-height: 1.2; }
+.hd-stamp small { font-size: 8pt; font-weight: 700; letter-spacing: .04em; }
+.hd-mid { display: flex; align-items: center; gap: 6mm; margin: 2mm 0 1mm; }
+.hd-logo { width: 24mm; height: 24mm; object-fit: contain; flex: 0 0 auto; }
+.hd-title { flex: 1 1 auto; text-align: center; }
+.hd-title h1 { margin: 0; font-size: 21pt; letter-spacing: .02em; }
+.hd-sub1 { margin-top: 1mm; font-size: 11pt; font-weight: 700; }
+.hd-sub2 { margin-top: .6mm; font-size: 8.5pt; font-weight: 700; }
+.hd-note { flex: 0 0 82mm; box-sizing: border-box; padding: 1.5mm 3mm; border: .3mm solid #000; font-size: 7.2pt; line-height: 1.3; }
+.hd-note ul { margin: .6mm 0 0; padding-left: 4mm; }
+.ident { border-collapse: collapse; font-size: 10pt; font-weight: 700; }
+.ident th { padding: .3mm 0; text-align: left; font-weight: 700; width: 38mm; }
+.ident td { padding: .3mm 0; }
+.hd-top-s { align-items: center; margin-bottom: 2mm; }
+.ident-s { font-size: 9.5pt; }
+
+/* ---- tabel ---- */
+.att { width: 100%; margin-top: 1.5mm; border-collapse: collapse; table-layout: fixed; border: .35mm solid #000; }
+.att col.c-no { width: 14mm; } .att col.c-nis { width: 38mm; } .att col.c-nama { width: 83mm; }
+.att col.c-kelas { width: 30mm; } .att col.c-ket { width: 25mm; } .att col.c-s1 { width: 45.5mm; } .att col.c-s2 { width: 45.5mm; }
+.att th, .att td { border: .25mm solid #000; padding: 0 1.6mm; vertical-align: middle; }
+.att th { background: #d9d9d9; font-size: 8.5pt; font-weight: 700; text-align: center; }
+.att tr.h1 th { height: 8.5mm; }
+.att tr.h2 th { height: 4.2mm; padding: 0; font-size: 7.5pt; background: #bfbfbf; }
+.att tr.row { height: 8mm; }
+.att tr.row.r5 td { border-bottom: .5mm solid #000; }
+.att td.no { text-align: center; }
+.att td.nis { font-size: 9.5pt; white-space: nowrap; overflow: hidden; }
+.att td.nama { font-size: 10pt; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.att td.kelas { text-align: center; font-size: 9.5pt; background: #efefef; white-space: nowrap; overflow: hidden; }
+.att td.s { padding: 0; position: relative; }
+.att td.s1 { border-right: none; }
+.att td.s2 { border-left: none; }
+.att .sn { position: absolute; left: 1mm; top: .6mm; font-size: 8.5pt; }
+.att tr.sum { height: 8mm; }
+.att tr.sum td { background: #d9d9d9; font-size: 9pt; text-align: center; }
+.att tr.sum td.lbl { text-align: left; font-weight: 700; font-size: 9.5pt; letter-spacing: .01em; }
+.att tr.sum td.dot { background: #fff; letter-spacing: .1em; }
+.att tr.prev td { border-bottom: .5mm solid #000; }
+.att tr.grand td.lbl { background: #bfbfbf; }
+
+/* ---- penutup + nomor halaman ---- */
+.closing { margin-top: 3mm; }
+.sign { display: flex; justify-content: space-around; text-align: center; font-size: 9.5pt; line-height: 1.3; }
+.sign .gap { display: block; height: 11mm; }
+.pg { position: absolute; left: 0; right: 0; bottom: 3.5mm; text-align: center; font-size: 8pt; color: #555; }

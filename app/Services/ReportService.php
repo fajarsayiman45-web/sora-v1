@@ -221,6 +221,86 @@ tr{page-break-inside:avoid;}
         return self::pdf(self::wrap($h));
     }
 
+    /** NESTA-FASE41 - Rekap kehadiran + hasil (hasil hanya jika sudah "published"). */
+    public static function recapPdf(array $e): string
+    {
+        $recap  = AttendanceService::recap($e);
+        $school = AttendanceService::school();
+        $ov     = $recap['overview'];
+        $t      = $recap['tally'];
+        $demo   = (int) ($e['is_demo'] ?? 0) === 1;
+
+        $logo = '';
+        $lf   = base_path('public/assets/images/sora.png');
+        if (is_file($lf)) {
+            $logo = '<img src="data:image/png;base64,' . base64_encode((string) file_get_contents($lf)) . '" width="52" height="52">';
+        }
+        $bar = static function (float $pct, bool $win = false): string {
+            $w = max(0.5, min(100.0, $pct));
+            return '<div class="barbg"><div class="' . ($win ? 'bar win' : 'bar') . '" style="width:' . $w . '%"></div></div>';
+        };
+
+        $h  = '<table width="100%" class="kop2"><tr><td width="60">' . $logo . '</td><td>';
+        if ($school['name'] !== '') {
+            $h .= '<div class="school">' . e(mb_strtoupper($school['name'])) . '</div>';
+        }
+        $h .= '<div class="title">REKAPITULASI ' . ($demo ? 'HASIL PEMILIHAN DEMO' : 'HASIL PEMILIHAN') . '</div>'
+            . '<div><b>' . e(\App\Models\Election::displayName($e)) . '</b> <span class="muted">(' . e((string) $e['election_code']) . ')</span></div>'
+            . '<div class="muted">Jadwal: ' . e(AttendanceService::dateId((string) $e['start_at'])) . ' s/d ' . e(AttendanceService::dateId((string) $e['end_at']))
+            . ' &middot; Status: ' . e((string) $ov['status_label']) . '</div></td></tr></table>';
+
+        $h .= '<h2>I. Rekapitulasi Kehadiran Pemilih</h2><table class="t u"><thead><tr><th class="c" width="8%">NO</th><th class="c">URAIAN</th><th class="c" width="22%">JUMLAH</th></tr></thead><tbody>'
+            . '<tr><td class="c">1</td><td>Jumlah seluruh pemilih terdaftar (aktif)</td><td class="c"><b>' . (int) $ov['active'] . '</b></td></tr>'
+            . '<tr><td class="c">2</td><td>Jumlah pemilih yang hadir dan menggunakan hak pilih</td><td class="c"><b>' . (int) $ov['voted'] . '</b></td></tr>'
+            . '<tr><td class="c">3</td><td>Jumlah pemilih yang tidak hadir</td><td class="c"><b>' . (int) $ov['not_voted'] . '</b></td></tr>'
+            . '<tr><td class="c">4</td><td>Persentase kehadiran</td><td class="c"><b>' . e((string) $ov['pct']) . '%</b></td></tr></tbody></table>';
+
+        $h .= '<h2>Kehadiran per Kelas / Status</h2><table class="t"><thead><tr><th>Kelas / Status</th><th class="r">Terdaftar</th><th class="r">Hadir</th><th class="r">Tidak hadir</th><th class="r">%</th><th width="30%">Grafik</th></tr></thead><tbody>';
+        foreach ($ov['classes'] as $c) {
+            $h .= '<tr><td>' . e((string) $c['name']) . '</td><td class="r">' . (int) $c['total'] . '</td><td class="r">' . (int) $c['voted']
+                . '</td><td class="r">' . ((int) $c['total'] - (int) $c['voted']) . '</td><td class="r">' . e((string) $c['pct']) . '</td><td>' . $bar((float) $c['pct']) . '</td></tr>';
+        }
+        $h .= '</tbody></table>';
+
+        $h .= '<h2>II. Rekapitulasi Hasil Pemilihan</h2>';
+        if (!$recap['published'] || $t === null) {
+            $h .= '<div class="box">Hasil pemilihan belum dibuka oleh Kepala Sekolah, sehingga perolehan suara belum ditampilkan.</div>';
+        } else {
+            $h .= '<div class="box">Hasil dibuka: <b>' . e(AttendanceService::dateId($recap['opened_at'])) . '</b> &middot; Pemilih yang memilih: <b>' . (int) $t['voted']
+                . '</b> dari <b>' . (int) $t['active'] . '</b> pemilih aktif (<b>' . e((string) $t['pct']) . '%</b>)</div>';
+            foreach ($t['categories'] as $c) {
+                $h .= '<h2>' . e((string) $c['name']) . ' <span class="muted">(' . (int) $c['total'] . ' suara sah)</span></h2>';
+                if ((int) $c['total'] === 0) {
+                    $h .= '<div class="box">Belum ada suara masuk di kategori ini.</div>';
+                } elseif ($c['tie']) {
+                    $h .= '<div class="box"><b>SERI:</b> ' . e(implode(' / ', $c['winner_names'])) . '</div>';
+                } else {
+                    $h .= '<div class="box"><b>PEMENANG:</b> ' . e((string) $c['winner_names'][0]) . '</div>';
+                }
+                $h .= '<table class="t"><thead><tr><th class="c" width="8%">No.</th><th>Calon</th><th class="r" width="10%">Suara</th><th class="r" width="9%">%</th><th width="30%">Grafik</th></tr></thead><tbody>';
+                foreach ($c['options'] as $o) {
+                    $h .= '<tr class="' . ($o['winner'] ? 'win' : '') . '"><td class="c">' . (int) $o['number'] . '</td><td>' . e((string) $o['name'])
+                        . '</td><td class="r">' . (int) $o['votes'] . '</td><td class="r">' . e((string) $o['pct']) . '</td><td>' . $bar((float) $o['pct'], (bool) $o['winner']) . '</td></tr>';
+                }
+                $h .= '</tbody></table>';
+            }
+        }
+
+        $city = $school['city'] !== '' ? $school['city'] : '................................';
+        $h .= '<table class="sign" width="100%"><tr>'
+            . '<td>Mengetahui,<br>Kepala Sekolah<br><br><br><br><b>' . ($school['principal'] !== '' ? e($school['principal']) : '(................................)') . '</b></td>'
+            . '<td>' . e($city) . ', ' . e(AttendanceService::dateId(date('Y-m-d'))) . '<br>Ketua Panitia Pemilihan<br><br><br><br><b>'
+            . ($school['chair'] !== '' ? e($school['chair']) : '(................................)') . '</b></td></tr></table>';
+        $h .= '<div class="note">' . ($demo
+            ? 'Pemilihan DEMO: suara dihasilkan acak oleh sistem, bukan hasil pemungutan suara sebenarnya.'
+            : 'Suara bersifat rahasia. Sistem tidak menyimpan identitas pemilih pada data suara.') . '</div>';
+
+        $css = self::CSS . '.kop2{border-bottom:2px solid #1f4e94;margin-bottom:10px;} .kop2 .school{font-size:11px;font-weight:bold;letter-spacing:1px;color:#1f4e94;}'
+            . '.kop2 .title{font-size:15px;font-weight:bold;margin-top:2px;} table.u td,table.u th{border:1px solid #444;} table.u th{background:#d9d9d9;color:#000;text-align:center;}'
+            . '.bar.win{background:#16a34a;} tr.win td{background:#f4fbf7;font-weight:bold;} h2{page-break-after:avoid;}';
+        return self::pdf('<!DOCTYPE html><html><head><meta charset="utf-8"><style>' . $css . '</style></head><body>' . $h . '</body></html>');
+    }
+
     // ------------------------------------------------------------------
     //  Excel
     // ------------------------------------------------------------------

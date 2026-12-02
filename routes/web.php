@@ -113,6 +113,10 @@ return [
     ['GET',  '/reports',                          'ReportController@index',             ['auth', 'role:super_admin,admin,kepala_sekolah']],
     ['GET',  '/reports/{id}/participation.pdf',   'ReportController@participationPdf',  ['auth', 'role:super_admin,admin']],
     ['GET',  '/reports/{id}/participation.xlsx',  'ReportController@participationXlsx', ['auth', 'role:super_admin,admin']],
+    // ---- Fase 41: daftar hadir (cetak) dan rekap hasil ----
+    ['GET',  '/elections/{id}/attendance', 'AttendanceController@sheet',    ['auth', 'role:super_admin,admin']],
+    ['GET',  '/elections/{id}/recap',      'AttendanceController@recap',    ['auth', 'role:super_admin,admin,kepala_sekolah']],
+    ['GET',  '/elections/{id}/recap.pdf',  'AttendanceController@recapPdf', ['auth', 'role:super_admin,admin,kepala_sekolah']],
     ['GET',  '/reports/{id}/results.pdf',         'ReportController@resultsPdf',        ['auth', 'role:super_admin,admin,kepala_sekolah']],
     ['GET',  '/reports/{id}/results.xlsx',        'ReportController@resultsXlsx',       ['auth', 'role:super_admin,admin,kepala_sekolah']],
 

@@ -21,11 +21,13 @@ $isAdmin = in_array($role, ['super_admin', 'admin'], true);
           <?php if ($isAdmin): ?><th>Laporan partisipasi</th><?php endif; ?>
           <th>Laporan hasil</th>
           <th>Berita acara</th>
+          <?php if ($isAdmin): ?><th>Daftar hadir</th><?php endif; ?>
+          <th>Rekap</th>
         </tr>
       </thead>
       <tbody>
       <?php if (!$elections): ?>
-        <tr><td colspan="6" class="text-center text-secondary py-4">Belum ada pemilihan.</td></tr>
+        <tr><td colspan="8" class="text-center text-secondary py-4">Belum ada pemilihan.</td></tr>
       <?php endif; ?>
       <?php foreach ($elections as $r): ?>
         <?php $id = (int) $r['id']; ?>
@@ -53,6 +55,13 @@ $isAdmin = in_array($role, ['super_admin', 'admin'], true);
             <?php else: ?>
               <span class="small text-secondary">Belum dibuka</span>
             <?php endif; ?>
+          </td>
+          <?php if ($isAdmin): // NESTA-FASE41 ?>
+            <td class="text-nowrap"><a class="btn btn-sm btn-outline-light" href="<?= e(url('/elections/' . $id . '/attendance')) ?>" target="_blank" rel="noopener">Cetak</a></td>
+          <?php endif; ?>
+          <td class="text-nowrap">
+            <a class="btn btn-sm btn-outline-light" href="<?= e(url('/elections/' . $id . '/recap')) ?>" target="_blank" rel="noopener">Lihat</a>
+            <a class="btn btn-sm btn-outline-light" href="<?= e(url('/elections/' . $id . '/recap.pdf')) ?>">PDF</a>
           </td>
         </tr>
       <?php endforeach; ?>

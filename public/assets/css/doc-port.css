@@ -1,0 +1,35 @@
+/* NESTA-FASE41 - Rekap hasil: A4 portrait */
+@page { size: A4 portrait; margin: 12mm; }
+.rp {
+  box-sizing: border-box; width: 210mm; margin: 14px auto; padding: 14mm 14mm 16mm; background: #fff; color: #111;
+  font-size: 10pt; line-height: 1.3; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+@media screen { .rp { box-shadow: 0 6px 24px rgba(0, 0, 0, .5); } }
+@media print { .rp { width: auto; margin: 0; padding: 0; box-shadow: none; } }
+.rp h1, .rp h2, .rp .school, .rp th { font-family: Cambria, Georgia, "Times New Roman", serif; }
+.kop { display: flex; align-items: center; gap: 5mm; padding-bottom: 3mm; border-bottom: .8mm double #1f3a5f; }
+.kop img { width: 16mm; height: 16mm; object-fit: contain; }
+.kop .school { font-size: 13pt; font-weight: 700; letter-spacing: .04em; color: #1f3a5f; }
+.kop h1 { margin: .5mm 0; font-size: 15pt; }
+.kop .meta { font-size: 9pt; color: #444; }
+.rp h2 { margin: 4.5mm 0 1.5mm; font-size: 12pt; color: #1f3a5f; break-after: avoid; }
+.rp table.t { width: 100%; border-collapse: collapse; }
+.rp table.t th { background: #1f3a5f; color: #fff; padding: 1.4mm 2mm; font-size: 9pt; text-align: left; }
+.rp table.t td { padding: .8mm 2mm; border-bottom: .25mm solid #c9ced6; font-size: 9.5pt; vertical-align: middle; }
+.rp table.t .r { text-align: right; } .rp table.t .c { text-align: center; }
+.rp table.t tr { break-inside: avoid; }
+.rp table.uraian th, .rp table.uraian td { border: .25mm solid #444; }
+.rp table.uraian th { background: #d9d9d9; color: #000; text-align: center; }
+.rp table.uraian td.no { width: 12mm; text-align: center; }
+.rp table.uraian td.num { width: 38mm; text-align: center; font-weight: 700; }
+.bar { display: block; width: 100%; height: 3.2mm; }
+.bar .bg { fill: #e5e7eb; } .bar .fg { fill: #2563eb; } .bar .win { fill: #16a34a; }
+.cat { break-inside: avoid; margin-bottom: 2mm; }
+.winner { margin: 0 0 2mm; padding: 1.5mm 3mm; border-left: 1.2mm solid #16a34a; background: #ecfdf3; font-size: 10pt; }
+.winner.tie { border-color: #d97706; background: #fffbeb; }
+tr.win td { font-weight: 700; background: #f4fbf7; }
+.note { margin-top: 3mm; padding: 2mm 3mm; border: .25mm solid #c9ced6; background: #f8fafc; font-size: 9pt; color: #444; }
+.closing { margin-top: 6mm; break-inside: avoid; }
+.sign { display: flex; justify-content: space-between; text-align: center; font-size: 10pt; line-height: 1.35; }
+.sign .gap { display: block; height: 11mm; }
+.foot { margin-top: 3mm; font-size: 8pt; color: #666; text-align: center; }

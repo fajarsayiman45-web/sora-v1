@@ -55,6 +55,8 @@ $settingLabels = [
       <a class="btn btn-sm btn-outline-light" href="<?= e(url('/elections/' . $id . '/pending')) ?>">Belum Memilih</a>
       <a class="btn btn-sm btn-outline-light" href="<?= e(url('/results/' . $id)) ?>">Hasil</a>
       <a class="btn btn-sm btn-outline-light" href="<?= e(url('/reports')) ?>">Laporan</a>
+      <a class="btn btn-sm btn-outline-light" href="<?= e(url('/elections/' . $id . '/attendance')) ?>" target="_blank" rel="noopener">Daftar Hadir</a>
+      <a class="btn btn-sm btn-outline-light" href="<?= e(url('/elections/' . $id . '/recap')) ?>" target="_blank" rel="noopener">Rekap</a>
       <?php if ($status !== 'published'): ?>
         <a class="btn btn-sm btn-outline-light" href="<?= e(url('/elections/' . $id . '/edit')) ?>">Ubah</a>
       <?php endif; ?>
